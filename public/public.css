@@ -107,9 +107,10 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .roadmap-phase:first-of-type { border-top: 3px solid #9ec6ad; }
 .roadmap-phase:target { border-color: #79a991; }
 .roadmap-phase-heading { margin-bottom: 1.1rem; }
-.roadmap-phase-heading h3 { margin: .22rem 0 .35rem; font-size: clamp(1.45rem, 2.8vw, 2rem); letter-spacing: -.035em; line-height: 1.15; }
+.roadmap-phase-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .5rem; }
+.roadmap-phase-title h3 { margin: 0; font-size: clamp(1.4rem, 2.8vw, 2rem); letter-spacing: -.035em; line-height: 1.15; }
 .roadmap-phase-heading p { margin: 0; color: var(--muted); }
-.roadmap-phase-heading .roadmap-period { color: var(--forest); font-size: .8rem; font-weight: 750; }
+.roadmap-period { padding: .22rem .65rem; border-radius: 999px; background: var(--pale); color: var(--forest); font-size: .8rem; font-weight: 750; white-space: nowrap; }
 .roadmap-groups, .roadmap-track .roadmap-module-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; align-items: start; }
 .roadmap-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "core pilot" "trace pilot"; }
 .roadmap-groups > :nth-child(1) { grid-area: core; }
@@ -121,7 +122,7 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .roadmap-groups li { padding: .55rem 0; border-top: 1px solid var(--line); }
 .roadmap-groups li:last-child { padding-bottom: 0; }
 .roadmap-track .roadmap-module-list { align-items: stretch; }
-.roadmap-module-name { display: flex; flex-wrap: wrap; gap: .28rem .6rem; align-items: baseline; font-size: .96rem; }
+.roadmap-module-name { display: flex; flex-wrap: wrap; gap: .32rem .65rem; align-items: center; font-size: .96rem; }
 .roadmap-module-name a { font-weight: 750; }
 .roadmap-module-list p { margin: .18rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
 .roadmap-status { padding: .08rem .48rem; border-radius: 999px; background: var(--pale); color: var(--forest); font-size: .73rem; font-weight: 700; }

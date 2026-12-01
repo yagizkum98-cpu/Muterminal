@@ -86,9 +86,9 @@ export default function ModuleRoadmap({ scanAvailable, dockAvailable, mobile }: 
   ];
   const phases: { title: string; period: string; overview: string; groups: ModuleGroup[] }[] = [
     { title: 'Mağaza pilotu', period: '0–3 ay',
-      overview: 'Mağaza ekiplerinin kullanabildiği kontrol, onay ve kayıt modülleri.', groups: pilotGroups },
+      overview: 'Mağaza ekipleri için ürün kontrolü, yönetici onayı ve karar kaydı.', groups: pilotGroups },
     { title: 'Saha kullanımı ve entegrasyon', period: '3–6 ay',
-      overview: 'Saha kontrollerini yaygınlaştırma ve yetkili kaynaklarla veri alışverişi.', groups: [{ modules: development }] },
+      overview: 'Saha kontrollerinin yaygınlaştırılması ve yetkili kaynaklarla veri alışverişi.', groups: [{ modules: development }] },
     { title: 'Depo ve lojistik', period: '6–12 ay',
       overview: 'MuTerminal Operations ile depo, sevkiyat ve transfer süreçlerine genişleme.', groups: [{ modules: operations }] },
     { title: 'Satış ve üretim zekâsı', period: '12–24 ay',
@@ -99,18 +99,20 @@ export default function ModuleRoadmap({ scanAvailable, dockAvailable, mobile }: 
   ];
 
   return <section className="wrap modules-overview" id="moduller" aria-labelledby="modules-title">
-    <h2 id="modules-title">{t('MuTerminal modülleri')}</h2>
+    <h2 id="modules-title">{t('MuTerminal Yol Haritası')}</h2>
     <nav className="roadmap-nav" aria-label={t('Ürün yol haritası')}>
-      {phases.map(({ title }, index) => <a key={title} href={`#asama-${index + 1}`}>
-        <span>{t('Aşama {number}', { number: index + 1 })}</span>
+      {phases.map(({ title, period }, index) => <a key={title} href={`#asama-${index + 1}`}>
+        <span>{t('Aşama {number}', { number: index + 1 })} · {t(period)}</span>
         <strong>{t(title)}</strong>
       </a>)}
     </nav>
     {phases.map(({ title, period, overview, groups }, index) => <section className="roadmap-phase" key={title}
       id={`asama-${index + 1}`} aria-labelledby={`asama-${index + 1}-title`}>
       <header className="roadmap-phase-heading">
-        <p className="roadmap-period">{t('Aşama {number}', { number: index + 1 })} · {t(period)}</p>
-        <h3 id={`asama-${index + 1}-title`}>{t(title)}</h3>
+        <div className="roadmap-phase-title">
+          <h3 id={`asama-${index + 1}-title`}>{t('Aşama {number}', { number: index + 1 })} · {t(title)}</h3>
+          <span className="roadmap-period">{t(period)}</span>
+        </div>
         <p>{t(overview)}</p>
       </header>
       <div className={groups.length > 1 ? 'roadmap-groups' : 'roadmap-track'}>
