@@ -22,7 +22,7 @@ a { color: var(--leaf); text-underline-offset: .17em; }
   gap: 12px 24px; min-height: 76px; max-width: var(--shell); padding: 10px var(--gutter); margin: auto;
 }
 .panel-brand { display: flex; align-items: center; gap: 11px; margin: 0; font-size: 1.2rem; letter-spacing: -.045em; white-space: nowrap; }
-.panel-brand img { display: block; border-radius: 12px; }
+.panel-brand img { display: block; height: auto; }
 .panel-brand b { margin-left: 3px; color: var(--leaf); font-size: .64em; letter-spacing: .095em; vertical-align: .17em; }
 .panel-identity { min-width: 0; border-inline-start: 1px solid var(--line); padding-inline-start: 18px; }
 .panel-identity p { margin: 0; overflow-wrap: anywhere; }
@@ -256,7 +256,7 @@ footer strong { color: var(--ink); }
   .header-inner { gap: 7px; }
   .panel-brand { gap: 6px; font-size: .99rem; }
   .panel-brand b { display: block; margin: 0; line-height: 1; }
-  .panel-brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .panel-brand img { width: 44px; }
   .header-actions { grid-row: 3; grid-column: 1 / -1; justify-content: flex-start; }
   .header-actions > form button, .header-settings > summary { padding-inline: 8px; }
   .settings-popover { inset: calc(100% + 5px) auto auto 0; }

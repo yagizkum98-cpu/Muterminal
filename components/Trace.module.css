@@ -21,8 +21,9 @@
 .shell[data-mobile="true"] :is(input, select, textarea) { font-size: 16px; }
 .header .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-block: 8px; }
 .header .actions { justify-content: flex-end; margin-inline-start: auto; }
-.brand { display: block; width: clamp(150px, 46vw, 255px); max-width: 100%; }
-.brand img { display: block; width: 100%; height: auto; }
+.brand { display: flex; align-items: center; gap: 6px; width: clamp(150px, 46vw, 255px); max-width: 100%; }
+.brandMark { display: block; width: clamp(40px, 12vw, 56px); height: auto; flex-shrink: 0; }
+.brandWordmark { display: block; width: 100%; min-width: 0; height: auto; }
 .back { font-size: .875rem; }
 .hero {
   margin: 20px 0 16px; padding: clamp(20px, 4vw, 38px); color: #fff; border-radius: 18px;

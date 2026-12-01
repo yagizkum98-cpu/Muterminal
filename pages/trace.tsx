@@ -422,7 +422,8 @@ export default function Trace({ role, access, email, displayName, challenge, log
     <header className={styles.header}>
       <div className={styles.wrap}>
         <a className={styles.brand} href={mobile ? (warehouseLogin ? '/mobil?panel=depo' : '/mobil') : signInHref}>
-          <img src="/mu-trace-logo.png" width="2172" height="724" alt={t("MU TRACE — Ürün İzlenebilirlik Platformu")} />
+          <img className={styles.brandMark} src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
+          <img className={styles.brandWordmark} src="/mu-trace-wordmark.png" width="1472" height="600" alt={t("MU TRACE — Ürün İzlenebilirlik Platformu")} />
         </a>
         <div className={styles.actions}>
           <LanguagePicker />

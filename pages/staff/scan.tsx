@@ -179,7 +179,10 @@ export default function StaffScan({ staff, initialBarcode, initialLot, mobile }:
     <Head><title>{t("MuTerminal Scan | Personel")}</title></Head>
     <header className={styles.header}>
       <div className={styles.wrap}>
-        <div><h1>MuTerminal Scan</h1><p>{staff}{" " + t("· Personel paneli")}</p></div>
+        <div className={styles.brand}>
+          <img src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
+          <div><h1>MuTerminal Scan</h1><p>{staff}{" " + t("· Personel paneli")}</p></div>
+        </div>
         <nav aria-label={t("Personel bağlantıları")}>
           <LanguagePicker />
           {mobile && <a href="/mobil">{t("Mobil ana ekran")}</a>}

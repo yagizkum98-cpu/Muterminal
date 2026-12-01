@@ -14,10 +14,11 @@
 .container { width: min(100% - 28px, 620px); margin: 0 auto; }
 .header { background: white; border-bottom: 1px solid #d5e0d7; padding-top: env(safe-area-inset-top); }
 .header .container { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 74px; padding-block: 5px; }
-.header img { display: block; width: clamp(156px, 46vw, 218px); max-width: 100%; height: auto; }
+.brand { display: flex; align-items: center; gap: 6px; width: clamp(156px, 46vw, 218px); min-width: 0; }
+.brandMark { display: block; width: clamp(40px, 12vw, 56px); height: auto; flex-shrink: 0; }
+.brandWordmark { display: block; width: 100%; min-width: 0; height: auto; }
 .headerActions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
 .headerActions form { margin: 0; }
-.header .container > a { min-width: 0; }
 .headerLink {
   display: inline-flex; align-items: center; min-height: 44px; padding: 5px 8px; color: #075d48; background: none;
   font: 650 .87rem system-ui, sans-serif; border: 0; white-space: nowrap; cursor: pointer;

@@ -40,7 +40,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels }
     <Script src="/app.js" strategy="afterInteractive" />
   <header className="admin-header">
     <div className="header-inner">
-      <h1 className="panel-brand"><img src="/muterminal-app-icon.png" width="44" height="44" alt="" /><span>MuTerminal <b>CORE</b></span></h1>
+      <h1 className="panel-brand"><img src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" /><span>MuTerminal <b>CORE</b></span></h1>
       <div className="panel-identity">
         <p id="panel-role">{t(title)}</p>
         <p id="panel-account"></p>

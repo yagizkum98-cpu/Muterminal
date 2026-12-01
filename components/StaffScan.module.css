@@ -3,6 +3,8 @@
 .wrap { width: min(71rem, calc(100% - 2rem)); margin-inline: auto; }
 .header { background: radial-gradient(ellipse at 100% 0%, #3a714f, transparent 68%), #15382d; color: white; }
 .header .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1rem; padding-block: 1.3rem; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand img { width: clamp(40px, 12vw, 56px); height: auto; flex-shrink: 0; }
 .header h1, .header p { margin: 0; }
 .header h1 { letter-spacing: -.045em; line-height: 1.1; }
 .header p { margin-top: .3rem; color: #dceee3; }

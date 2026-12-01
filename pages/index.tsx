@@ -59,7 +59,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
     </Head>
   <header className="site-header wrap">
     <a className="brand" href="/" aria-label={t("MuTerminal ana sayfa")}>
-      <img src="/muterminal-app-icon.png" width="44" height="44" alt="" />
+      <img src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
       <span>MuTerminal</span>
     </a>
     <nav className="login-links" aria-label={t("Panel girişleri")}>

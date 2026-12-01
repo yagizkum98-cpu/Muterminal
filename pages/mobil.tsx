@@ -60,7 +60,10 @@ export default function MobileHome({ account, approval, invalidCode }: Props) {
     </Head>
     <header className={styles.header}>
       <div className={styles.container}>
-        <a href="/mobil"><img src="/mu-trace-logo.png" width={2172} height={724} alt="MU TRACE" /></a>
+        <a className={styles.brand} href="/mobil">
+          <img className={styles.brandMark} src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
+          <img className={styles.brandWordmark} src="/mu-trace-wordmark.png" width="1472" height="600" alt="MU TRACE" />
+        </a>
         <div className={styles.headerActions}>
           <LanguagePicker />
           {account ? <form action="/admin/logout?mobil=1" method="post"><button className={styles.headerLink}>{t("Çıkış")}</button></form>
