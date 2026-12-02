@@ -12,8 +12,9 @@ import { getSession } from '../server/application';
 import { scanEnabled } from '../server/features';
 import { isPanel, panelTitles, type PanelRole } from '../server/panels';
 import { mobileStaffState } from '../server/mobile-access';
+import { mayViewSubscriptionRequests } from '../server/subscription-access';
 
-interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean }
+interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean; showSubscriptions: boolean }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
   const panel = params?.panel;
@@ -30,10 +31,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   const destination = session?.role === panel ? null : handoff ? `/?panel=manager&talep=${handoff}${mobileParam}#admin-giris`
     : !session ? `/?panel=${panel}${mobileParam}#admin-giris` : mobile ? '/mobil' : `/${session.role}`;
   if (destination) return { redirect: { destination, permanent: false } };
-  return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: session?.canSwitchPanels === true, language: languageFromCookie(req.headers.cookie) } };
+  return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: session?.canSwitchPanels === true,
+    showSubscriptions: mayViewSubscriptionRequests(session), language: languageFromCookie(req.headers.cookie) } };
 };
 
-export default function Panel({ title, role, showScan, mobile, canSwitchPanels }: Props) {
+export default function Panel({ title, role, showScan, mobile, canSwitchPanels, showSubscriptions }: Props) {
   const t = useTranslate();
   return <>
     <Head><title>{`${title} | MuTerminal Core`}</title><link rel="stylesheet" href="/panel.css" /></Head>
@@ -65,6 +67,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels }
         <button type="button" data-module="mudecision" aria-pressed="true">MuDecision</button>
       </nav>
       <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}</a>
+      {showSubscriptions && <a className="workspace-addon" href="/admin/subscriptions">{t('Abonelik başvuruları')}</a>}
       <details className="workspace-links">
         <summary>{t('Bağlantılar')}</summary>
         <nav aria-label={t('Bağlantılar')}>

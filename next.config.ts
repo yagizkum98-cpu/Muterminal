@@ -12,7 +12,10 @@ const config: NextConfig = {
     }];
   },
   async redirects() {
-    return [{ source: '/index.html', destination: '/', permanent: false }];
+    return [
+      { source: '/index.html', destination: '/', permanent: false },
+      { source: '/modules', destination: '/pricing#ek-moduller', permanent: false },
+    ];
   },
   async rewrites() {
     return [

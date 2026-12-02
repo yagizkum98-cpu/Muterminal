@@ -234,6 +234,11 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   async function serveApi(request, response, path) {
     try {
       const method = request.method;
+      if (path === '/api/subscription-requests' && method === 'POST') {
+        requireSameOrigin(request);
+        await submitSubscriptionRequest(request, response);
+        return;
+      }
       if (path === '/api/notifications/dispatch' && (method === 'GET' || method === 'POST')) {
         if (!notifications.authorizedDispatch(request.headers.authorization)) throw new RequestError(401, 'Yetkisiz istek.');
         json(response, 200, await notifications.dispatchNotifications());
@@ -566,6 +571,26 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
 
   function productStore(product) {
     return product.storeId ?? pilotStore.id;
+  }
+
+  async function submitSubscriptionRequest(request, response) {
+    if (request.headers['content-type']?.split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
+      throw new RequestError(415, 'Başvuru formunu kullanın.');
+    }
+    const fields = new URLSearchParams(await readBody(request));
+    const type = fields.get('type') === 'enterprise' ? 'enterprise' : 'trial';
+    const destination = type === 'enterprise' ? '/register?enterprise=1&' : '/register?';
+    const company = fields.get('company')?.trim() ?? '';
+    const email = fields.get('email')?.trim().toLowerCase() ?? '';
+    if (!company || company.length > 120 || company.includes('\u0000') || email.length > 160 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email) || email.includes('\u0000')) {
+      return redirect(response, destination + 'error=validation');
+    }
+    if (!await verifyChallenge(fields.get('challengeId'), fields.get('challengeAnswer'))) {
+      return redirect(response, destination + 'error=verification');
+    }
+    await query('INSERT INTO subscription_requests (type, email, company) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
+      [type, email, company]);
+    return redirect(response, destination + 'sent=1');
   }
 
   function traceKey(product) {

@@ -10,6 +10,15 @@ CREATE TABLE IF NOT EXISTS accounts (
 );
 CREATE INDEX IF NOT EXISTS accounts_store_idx ON accounts (store_id);
 
+CREATE TABLE IF NOT EXISTS subscription_requests (
+  type text NOT NULL CHECK (type IN ('trial', 'enterprise')),
+  email text NOT NULL,
+  company text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (type, email)
+);
+CREATE INDEX IF NOT EXISTS subscription_requests_recent_idx ON subscription_requests (created_at DESC, type, email);
+
 CREATE TABLE IF NOT EXISTS store_operation_settings (
   store_id text PRIMARY KEY,
   document jsonb NOT NULL DEFAULT '{}' CHECK (jsonb_typeof(document) = 'object')

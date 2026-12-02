@@ -1,0 +1,38 @@
+.page { min-height: 100vh; background: #f1f5ef; color: #172b24; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+.page, .page * { box-sizing: border-box; }
+:global(body):has(.page) { margin: 0; }
+.page a { color: #125b43; }
+.top, .content { width: min(1260px, 100%); margin: auto; padding: 20px clamp(16px, 4vw, 46px); }
+.top, .top nav, .brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.top { justify-content: space-between; }
+.brand { gap: 8px; font-weight: 800; text-decoration: none; }
+.intro { padding: clamp(22px, 5vw, 56px); border-radius: 20px; background: #15372f; color: #fff; }
+.intro h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0; letter-spacing: -.04em; }
+.intro p { margin: 18px 0; }
+.page .primary, .page button { display: inline-block; border-radius: 8px; padding: 10px 14px; font: inherit; font-weight: 650; cursor: pointer; }
+.page .primary { background: #c5f48c; color: #15372f; text-decoration: none; }
+.page button { background: #fff; color: #125b43; border: 1px solid #abc6bb; }
+.page button[aria-pressed="true"] { background: #e0f2e7; border-color: #247356; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 12px; }
+.card, .quote, .addon, .form { background: white; border: 1px solid #d9e4dc; border-radius: 14px; padding: 15px; }
+.card { display: flex; flex-direction: column; align-items: start; }
+.card[data-selected="true"] { border-color: #247356; }
+.card h3, .card p { margin: 0 0 6px; }
+.card p strong { font-size: 1.22rem; }
+.card ul { flex: 1; padding-left: 18px; }
+.quoteLayout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(245px, 1fr); gap: 20px; margin-top: 24px; align-items: start; }
+.addons { display: grid; gap: 7px; }
+.addon { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; cursor: pointer; }
+.addon small { display: block; color: #4e655b; }
+.page input[type="checkbox"] { accent-color: #125b43; }
+.quote h2 { margin-top: 0; }
+.quote label, .form label { display: grid; margin-block: 10px; gap: 4px; }
+.quote input, .quote select, .form input { font: inherit; min-width: 0; max-width: 100%; padding: 8px; border: 1px solid #9eb9aa; border-radius: 8px; background: #fff; }
+.quote dl div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #d9e4dc; }
+.quote dd { margin: 0; font-weight: 700; }
+.form { max-width: 540px; margin: 18px 0; }
+.form h1 { margin-top: 0; }
+.challenge { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 10px; }
+.requests { list-style: none; padding: 0; display: grid; gap: 8px; }
+.requests li { background: white; border: 1px solid #d9e4dc; border-radius: 10px; padding: 12px; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .quoteLayout { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,32 @@
+import { storeModules } from './store-operations';
+
+export const subscriptionPlans = [
+  { id: 'start', name: 'MuStart', price: 990, seats: 3, audience: 'Küçük mağazalar',
+    features: ['Barkod sorgulama', 'Ürün kartı', 'SKT kontrolü', 'Temel işlem geçmişi'] },
+  { id: 'core', name: 'MuCore', price: 1990, seats: 8, audience: 'Günlük ürün operasyonları',
+    features: ['MuStart özellikleri', 'MuBlock ve MuReturn', 'MuDifference', 'MuDecision ve MuLog', 'Yönetici onayı'] },
+  { id: 'pro', name: 'MuPro', price: 3490, seats: 20, audience: 'Büyüyen marketler',
+    features: ['MuCore özellikleri', 'MuDisplay Lite, MuHotSale Lite ve MuRecipe Lite', 'Fotoğraflı kanıt', 'Gelişmiş raporlar'] },
+  { id: 'business', name: 'MuBusiness', price: 5990, seats: 50, audience: 'Yoğun operasyonlu mağazalar',
+    features: ['MuPro özellikleri', 'MuTrace Lite', 'CSV veri aktarımı', 'Gelişmiş yetkiler', 'Öncelikli destek'] },
+] as const;
+
+const prices = {
+  temperature: 249, cashier: 349, warehouse: 399, price: 249, 'heat-map': 299,
+  'cold-chain': 299, queue: 249, 'pos-check': 199, shelf: 199, waste: 249,
+  task: 199, cleaning: 149, equipment: 199, receiving: 299, shift: 149, energy: 199, safety: 199,
+} as const;
+
+export const subscriptionAddOns = storeModules.map(module => ({
+  id: module.id, name: module.name, description: module.description, price: prices[module.id as keyof typeof prices],
+}));
+
+export const annualDiscount = 20;
+export const trial = { days: 30, seats: 3, stores: 1 };
+export const enterpriseFeatures = ['Merkezi yönetim', 'Çok mağazalı raporlama', 'Özel entegrasyon', 'Kurumsal destek'];
+
+export function subscriptionTotal(planPrice: number, extraPrice: number, stores: number, annually: boolean) {
+  const monthly = (planPrice + extraPrice) * stores;
+  const yearly = Math.round(monthly * 12 * (100 - annualDiscount)) / 100;
+  return { monthly: annually ? yearly / 12 : monthly, billed: annually ? yearly : monthly };
+}
