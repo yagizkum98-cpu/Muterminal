@@ -1247,5 +1247,7 @@
   "Paket sınırı mağaza başına {count} etkin kullanıcıdır.": "Your plan allows {count} active users per store.",
   "Mobil onay kodu oluştur": "Generate mobile approval code",
   "Mobil onay kodu {code}": "Mobile approval code {code}",
-  "CORE panelini aç": "Open the CORE panel"
+  "CORE panelini aç": "Open the CORE panel",
+  "Hesap": "Account",
+  "Yetki": "Role"
 }

@@ -9,7 +9,7 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import TraceCamera from '../components/TraceCamera';
 import { traceStages, type TraceControl, type TraceEvent, type TraceLot, type TraceOperation, type TraceReport, type TraceStage, type PersonalReport } from '../components/trace-model';
-import { traceChoices, traceRoles, warehouseChoice, type TraceAccess } from '../components/trace-policy';
+import { traceChoices, traceRoles, traceRoleSummaries, warehouseChoice, type TraceAccess } from '../components/trace-policy';
 import TraceManagement from '../components/TraceManagement';
 import MobileNav, { type MobileSection } from '../components/MobileNav';
 import NotificationSettings from '../components/NotificationSettings';
@@ -345,10 +345,13 @@ export default function Trace({ role, access, email, displayName, challenge, log
   const activeRecall = current?.events.find(event => event.activeRecall);
   const productId = current?.operations[0]?.id;
   const canLookup = Boolean(access && access.role !== 'super');
+  const warehouse = warehouseLogin || access?.role === 'warehouse';
+  const workspaceTitle = warehouse ? t("Depo paneli")
+    : access?.role === 'super' ? t("MU TRACE platform yönetimi") : t("Ürün izlenebilirliği");
   const mobileParam = mobile ? '&mobil=1' : '';
   const signInHref = warehouseLogin || access?.role === 'warehouse' ? `/trace?panel=depo${mobileParam}`
     : mobile ? '/trace?mobil=1' : '/trace';
-  const api = <T,>(path: string, body?: object) => traceApi<T>(path, body, warehouseLogin, mobile);
+  const api = <T,>(path: string, body?: object) => traceApi<T>(path, body, warehouse, mobile);
 
   async function loadLookup(value: string, filter: string, preferredStore?: string) {
     const params = new URLSearchParams({ code: value });
@@ -413,41 +416,54 @@ export default function Trace({ role, access, email, displayName, challenge, log
     return saved;
   };
 
-  return <div className={styles.shell} data-mobile={mobile}>
+  return <div className={styles.shell} data-mobile={mobile} data-workspace={warehouse ? 'warehouse' : 'trace'}>
     <Head>
-      <title>MU TRACE | MuTerminal</title>
+      <title>{warehouse ? `${t('Depo paneli')} | MU TRACE` : 'MU TRACE | MuTerminal'}</title>
       <meta name="description" content={t("MuTerminal ürün ve lot izlenebilirliği")} />
       {mobile && <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" key="viewport" />}
     </Head>
     <header className={styles.header}>
       <div className={styles.wrap}>
-        <a className={styles.brand} href={mobile ? (warehouseLogin ? '/mobil?panel=depo' : '/mobil') : signInHref}>
+        <a className={styles.brand} href={mobile ? (warehouse ? '/mobil?panel=depo' : '/mobil') : signInHref}>
           <img className={styles.brandMark} src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
           <img className={styles.brandWordmark} src="/mu-trace-wordmark.png" width="1472" height="600" alt={t("MU TRACE — Ürün İzlenebilirlik Platformu")} />
         </a>
-        <div className={styles.actions}>
+        <div className={`${styles.actions} ${styles.headerActions}`}>
           <LanguagePicker />
           {mobile ? !access && <a className={styles.back} href="/mobil">{t("Ana ekran")}</a>
             : (role !== 'trace' || canSwitchPanels) && <a className={styles.back} href={canSwitchPanels ? '/admin' : role ? `/${role}` : '/'}>{role ? t("MuTerminal paneli") : 'MuTerminal'}</a>}
-          {canSwitchPanels && <a className={styles.back} href={warehouseLogin ? (mobile ? '/trace?mobil=1' : '/trace') : `/trace?panel=depo${mobileParam}`}>
-            {warehouseLogin ? 'MU TRACE' : t("Depo paneli")}
+          {canSwitchPanels && <a className={styles.back} href={warehouse ? (mobile ? '/trace?mobil=1' : '/trace') : `/trace?panel=depo${mobileParam}`}>
+            {warehouse ? 'MU TRACE' : t("Depo paneli")}
           </a>}
+          {access && <details className={styles.accountSettings}>
+            <summary>{t("Hesap ayarları")}</summary>
+            <div className={styles.settingsPanel}>
+              <ChangePassword mobile={mobile} signIn={signInHref} />
+              {access.role !== 'super' && <NotificationSettings panel={warehouse ? 'depo' : 'trace'} mobile={mobile} />}
+            </div>
+          </details>}
           {access && <form method="post" action={mobile ? '/admin/logout?mobil=1' : '/admin/logout'}><button className={styles.secondary}>{t("Oturumu kapat")}</button></form>}
         </div>
       </div>
     </header>
-    <main className={styles.wrap}>
-      {access && <ChangePassword mobile={mobile} signIn={signInHref} />}
-      {access && access.role !== 'super' && <NotificationSettings panel={warehouseLogin ? 'depo' : 'trace'} mobile={mobile} />}
-      <div className={styles.hero}>
-        <h1>{access?.role === 'super' ? t("MU TRACE platform yönetimi") : t("Ürün izlenebilirliği")}</h1>
-        <p>{access ? `${t(traceRoles[access.role])} · ${displayName ?? email}` : t("Barkoddan lota, ürün hareketlerinden kontrol ve onay geçmişine.")}</p>
-      </div>
-      {!access ? <section className={styles.card} aria-labelledby="trace-login">
+    <main className={`${styles.wrap}${access ? '' : ` ${styles.guestLayout}`}`}>
+      <section className={styles.hero} aria-labelledby="trace-title">
+        <div className={styles.heroText}>
+          <h1 id="trace-title">{workspaceTitle}</h1>
+          <p>{access ? t(traceRoleSummaries[access.role]) : warehouse ? t(traceRoleSummaries.warehouse)
+            : t("Barkoddan lota, ürün hareketlerinden kontrol ve onay geçmişine.")}</p>
+        </div>
+        {access && <dl className={styles.accountIdentity}>
+          <div><dt>{t("Hesap")}</dt><dd>{displayName ?? email}</dd></div>
+          <div><dt>{t("Yetki")}</dt><dd>{t(traceRoles[access.role])}</dd></div>
+          {access.warehouseId && <div><dt>{t("Depo kodu")}</dt><dd>{access.warehouseId}</dd></div>}
+        </dl>}
+      </section>
+      {!access ? <section className={`${styles.card} ${styles.loginCard}`} aria-labelledby="trace-login">
         <h2 id="trace-login">{t("MuTerminal veya MU TRACE hesabınızla giriş yapın")}</h2>
         {loginError && <p className={styles.error} role="alert">{t(loginError)}</p>}
         {challenge ? <form className={`${styles.form} ${styles.loginForm}`} method="post" action="/api/trace/login">
-          <label>{t("Giriş paneli seçimi")}<select name="panel" defaultValue={warehouseLogin ? 'depo' : 'trace'}>
+          <label>{t("Giriş paneli seçimi")}<select name="panel" defaultValue={warehouse ? 'depo' : 'trace'}>
             <option value="trace">MU TRACE</option>
             <option value="depo">{t("Depo paneli")}</option>
           </select></label>
@@ -458,11 +474,13 @@ export default function Trace({ role, access, email, displayName, challenge, log
           {mobile && <input type="hidden" name="mobil" value="1" />}
           <button>{t("MU TRACE’e giriş yap")}</button>
         </form> : loginError !== loginErrors.limit && <p role="status">{t("Veritabanı bağlantısı kurulamadı.")}</p>}
-        <p>{t("MuTerminal panel girişleri")}</p>
-        <div className={styles.actions}>
-          <a className={styles.primaryLink} href={`/?panel=staff${mobileParam}#admin-giris`}>{t("Personel girişi")}</a>
-          <a className={styles.primaryLink} href={`/?panel=manager${mobileParam}#admin-giris`}>{t("Yönetici girişi")}</a>
-          <a className={styles.primaryLink} href={`/?panel=admin${mobileParam}#admin-giris`}>{t("Admin girişi")}</a>
+        <div className={styles.loginLinks}>
+          <p>{t("MuTerminal panel girişleri")}</p>
+          <div className={styles.actions}>
+            <a href={`/?panel=staff${mobileParam}#admin-giris`}>{t("Personel girişi")}</a>
+            <a href={`/?panel=manager${mobileParam}#admin-giris`}>{t("Yönetici girişi")}</a>
+            <a href={`/?panel=admin${mobileParam}#admin-giris`}>{t("Admin girişi")}</a>
+          </div>
         </div>
       </section> : <>
         {!mobile && <nav className={styles.tabs} aria-label={t("MU TRACE bölümleri")}>
@@ -477,10 +495,10 @@ export default function Trace({ role, access, email, displayName, challenge, log
         {error && <p className={styles.error} role="alert">{t(error)}</p>}
         <p className={styles.status} role="status">{busy ? t("İşlem sürüyor…") : t(notice)}</p>
         {tab === 'management' ? <TraceManagement access={access} /> : tab === 'report' ? report && <Reporting report={report} openLot={lookup} /> : <>
-          <section className={styles.card} aria-labelledby="trace-search">
+          <section className={`${styles.card} ${styles.searchCard}`} aria-labelledby="trace-search">
             <h2 id="trace-search">{t("Barkod veya QR sorgula")}</h2>
             <form className={styles.search} onSubmit={event => { event.preventDefault(); lookup(code.trim(), filterLot.trim()); }}>
-              <label>{t("Barkod, ürün kodu veya GS1 Digital Link")}<input value={code} onChange={event => setCode(event.target.value)} maxLength={512} autoComplete="off" required /></label>
+              <label>{t("Barkod, ürün kodu veya GS1 Digital Link")}<input type="search" value={code} onChange={event => setCode(event.target.value)} maxLength={512} autoComplete="off" required /></label>
               <label><span>{t("Lot") + " "}<small className={styles.muted}>{t("(isteğe bağlı)")}</small></span><input value={filterLot} onChange={event => setFilterLot(event.target.value)} maxLength={80} autoComplete="off" /></label>
               <button disabled={busy}>{t("Sorgula")}</button>
               <TraceCamera disabled={busy} onRead={value => lookup(value, '')} />
@@ -493,11 +511,11 @@ export default function Trace({ role, access, email, displayName, challenge, log
                 {lots.map(lot => <option key={lotKey(lot)} value={lotKey(lot)}>{lot.name} · {lot.lot} · {t(lot.storeName)}</option>)}
               </select></label>}
               <h2 id="trace-product">{current.name}</h2>
-              <dl className={styles.details}>
+              <dl className={`${styles.details} ${styles.lotDetails}`}>
                 <div><dt>{t("Barkod")}</dt><dd>{current.barcode}</dd></div><div><dt>{t("Lot")}</dt><dd>{current.lot}</dd></div>
                 <div><dt>{t("Mağaza")}</dt><dd>{t(current.storeName)}</dd></div>
                 <div><dt>{t("SKT")}</dt><dd>{current.expiryDates.length ? current.expiryDates.join(' / ') : t("Kayıt yok")}</dd></div>
-                <div><dt>{t("RKS")}</dt><dd>{current.rksBlocked ? t("Blokaj kayıtlı") : t("Blokaj kaydı bulunamadı")}</dd></div>
+                <div><dt>{t("RKS")}</dt><dd><span className={styles.tag} data-risk={current.rksBlocked || undefined}>{current.rksBlocked ? t("Blokaj kayıtlı") : t("Blokaj kaydı bulunamadı")}</span></dd></div>
               </dl>
               {activeRecall && <p className={styles.error}><strong>{t("Açık geri çağırma")}</strong><br />{activeRecall.note}</p>}
               {canScan && productId && <p><a href={`/staff/scan?code=${encodeURIComponent(current.barcode)}&lot=${encodeURIComponent(current.lot)}${mobileParam}`}>{t("MuTerminal Scan ile fiziksel kontrol")}</a></p>}
@@ -551,6 +569,6 @@ export default function Trace({ role, access, email, displayName, challenge, log
         </>}
       </>}
     </main>
-    {mobile && access && <MobileNav current={tab} canLookup={canLookup} canManage={access.canManage} personal={access.role === 'staff'} warehouse={warehouseLogin} />}
+    {mobile && access && <MobileNav current={tab} canLookup={canLookup} canManage={access.canManage} personal={access.role === 'staff'} warehouse={warehouse} />}
   </div>;
 }
