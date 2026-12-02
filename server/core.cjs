@@ -3,7 +3,7 @@ const { promisify } = require('node:util');
 const { operations, saleApproval, assessments, crossDock, hotSale, recipeControl, recipeCompliance } = require('../operations.cjs');
 const { CatalogError, catalogDetails, readCatalogCsv } = require('./pilot-catalog.cjs');
 
-function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications) {
+function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations) {
   const { Table, newRecordId, createSession, findSession, deleteSession, revokeSessions, ensureSchema, transaction, query } = database;
   const { createChallenge, challengeImage, verifyChallenge, allowLoginRequest } = challenge;
   const records = new Table('products');
@@ -327,7 +327,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       }
       await handleApi(request, response, path, session);
     } catch (error) {
-      if (error instanceof RequestError || error instanceof CatalogError || error instanceof trace.TraceError) {
+      if (error instanceof RequestError || error instanceof CatalogError || error instanceof trace.TraceError ||
+        error instanceof storeOperations.StoreOperationError) {
         json(response, error.status, { error: error.message });
         return;
       }
@@ -1591,9 +1592,40 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (!result.matchedCount) throw new RequestError(409, 'Kayıt durumu değişti. Güncel kaydı kontrol edin.');
   }
 
+  async function handleStoreOperations(request, response, session) {
+    const params = new URL(request.url, 'http://localhost').searchParams;
+    const selectedStore = params.get('store') ?? session.storeId;
+    if (session.role !== 'admin' && selectedStore !== session.storeId) {
+      throw new RequestError(403, 'Yalnızca kendi mağazanıza erişebilirsiniz.');
+    }
+    const store = await requiredStore(selectedStore);
+    if (request.method === 'GET') {
+      return json(response, 200, await storeOperations.storeOperationView(store, session, params));
+    }
+    if (request.method === 'POST') {
+      const body = await readJson(request);
+      if (body.action === 'create') {
+        const created = await storeOperations.saveStoreOperation(store, session, body);
+        return json(response, created ? 201 : 200, { id: body.id });
+      }
+      if (body.action === 'review') {
+        await storeOperations.reviewStoreOperation(store, session, body);
+        return json(response, 200, { id: body.id });
+      }
+      if (body.action === 'progress') {
+        await storeOperations.advanceStoreOperation(store, session, body);
+        return json(response, 200, { id: body.id });
+      }
+      return json(response, 200, { settings: await storeOperations.configureStoreOperations(store, session, body) });
+    }
+    response.setHeader('Allow', 'GET, POST');
+    throw new RequestError(405, 'Bu istek yöntemi desteklenmiyor.');
+  }
+
   async function handleApi(request, response, path, session) {
     if (path === '/api/trace' || path.startsWith('/api/trace/')) return handleTrace(request, response, path, session);
     if (session.role === 'trace') throw new RequestError(403, 'Bu hesap MU TRACE’e erişebilir.');
+    if (path === '/api/store-operations') return handleStoreOperations(request, response, session);
     if (path === '/api/scan-lite' || path === '/api/scan-lite/import') return scanLite(request, response, session, path.endsWith('/import'));
     if (path === '/api/scan' || path.startsWith('/api/scan/')) {
       if (!scanEnabled(session)) throw new RequestError(404, 'Bu modül şu anda kullanıma açık değil.');

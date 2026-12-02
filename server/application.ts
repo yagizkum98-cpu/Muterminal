@@ -7,5 +7,6 @@ import * as traceControls from './trace-controls';
 import * as mobileAccess from './mobile-access';
 import * as features from './features';
 import * as notifications from './notifications';
+import * as storeOperations from './store-operations';
 
-export const { getSession, serveApi, ensurePilotAccounts } = createCore(database, challenge, features, trace, traceAccess, traceControls, mobileAccess, notifications);
+export const { getSession, serveApi, ensurePilotAccounts } = createCore(database, challenge, features, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations);

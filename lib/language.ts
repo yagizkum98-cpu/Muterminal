@@ -14,6 +14,10 @@ export function translate(language: Language, text: string, values?: Values) {
     if (match) return translate(language, 'SKT’ye {days} gün', { days: match[1] });
     match = text.match(/^Sayım farkı ([+-]\d+)$/);
     if (match) return translate(language, 'Sayım farkı {delta}', { delta: match[1] });
+    match = text.match(/^(\d+) kişi$/);
+    if (match) return translate(language, '{count} kişi', { count: match[1] });
+    match = text.match(/^(.+?) alanını kontrol edin\.$/);
+    if (match) return translate(language, '{field} alanını kontrol edin.', { field: translate(language, match[1]) });
     match = text.match(/^(Aynı lot|Onaylandı|Onay bekliyor) · (.+)$/);
     if (match) {
       const field = match[1] === 'Aynı lot' ? 'risk' : 'status';

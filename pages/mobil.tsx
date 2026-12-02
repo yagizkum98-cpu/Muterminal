@@ -98,6 +98,9 @@ export default function MobileHome({ account, approval, invalidCode }: Props) {
           <span>{t("Kullanıcı ve lokasyon kapsamlarını yönetin.")}</span></a>}
         {account.corePath && <a href={account.corePath}><strong>MuTerminal CORE</strong>
           <span>{t("Operasyon kayıtlarını ve MuDecision dosyalarını açın.")}</span></a>}
+        {account.corePath && <a href={`/magaza-operasyonlari?mobil=1&panel=${account.corePath.split('?')[0].slice(1)}`}>
+          <strong>{t('Mağaza operasyonları')}</strong>
+          <span>{t('Sıcaklık, kasa, depo ve fiyat kontrollerini kaydedin.')}</span></a>}
         {account.corePath && <a href={`${account.corePath}#muscan-lite`}><strong>MuScan Lite</strong>
           <span>{t("Barkodla ürün sorgula.")}</span></a>}
         {account.corePath && <a href={`${account.corePath}#mudisplay-lite`}><strong>MuDisplay Lite</strong>

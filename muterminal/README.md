@@ -33,6 +33,12 @@ Giriş formunda **Admin**, **Yönetici**, **Personel** veya **Depo** girişini s
 
 Yeni personel hesaplarında dört iş unvanından biri seçilir. Yönetici **Personel Yönetimi**, admin ise **Sistem Yönetimi** bölümünden unvan atayabilir veya güncelleyebilir. Mevcut personel reyon atamaları iş unvanlarına karşılık gelir ve personel kendi unvanını panelinde görür.
 
+## Mağaza operasyonları
+
+CORE panellerinde ve mobil ana ekranda **Mağaza operasyonları** bağlantısını açın. MuTemp Lite, MuCashier Lite, MuWarehouse Lite ve MuPrice Lite başlangıçta etkindir. Admin, **Mağaza ayarları → Modül erişimi** bölümünden 17 ek modülü mağaza bazında açabilir veya kapatabilir. Modülü tekrar açtığınızda önceki kayıtlar görünür.
+
+Yönetici veya admin, **Mağaza ayarları** bölümünde sıcaklık aralıklarını ve kuyruk eşiğini tanımlar. MuTemp Lite ile kaydedilen ölçümler ve kayıt anındaki eşik sonuçları, MuHeatMap alan görünümünü besler. Personel kendi kontrol kayıtlarını, yönetici kendi mağazasının kayıtlarını görür. Admin mağaza seçebilir. Karar gerekçesiyle onay veya ret vermek için CORE onay yetkisi gerekir.
+
 ## İlk MVP’nin altı temel modülü
 
 **MuScan** geliştirme aşamasındadır. Pilot tester hesabı ekranı ve API'yi test edebilir. Prosedürler tamamlanıp açılış onayı verildiğinde sunucu ortamında `MUTERMINAL_SCAN_ENABLED=true` ile personel erişimi etkinleştirilebilir. Mevcut kontrol kayıtları Core işlem geçmişinde saklanır. Scan işlem geçmişindeki bekleyen ve sonuçlanan talepler, Türkçe veya İngilizce PDF, Excel ve JSON olarak indirilebilir.

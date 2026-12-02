@@ -1,0 +1,101 @@
+.main {
+  max-width: var(--shell);
+  margin: 24px auto;
+  padding: 0 var(--gutter);
+}
+.heading, .historyHeading, .recordHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.heading { margin-bottom: 18px; }
+.heading h2, .surface h2 { margin: 0; letter-spacing: -.035em; }
+.heading label { margin: 0; }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 238px) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.navigation { display: grid; gap: 3px; }
+.navigation button {
+  background: transparent;
+  color: var(--rail-text);
+  border-color: transparent;
+  text-align: start;
+  min-height: 40px;
+}
+.navigation button:hover { background: #1e4337; color: white; }
+.navigation button[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+.surface {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: clamp(14px, 3vw, 26px);
+  min-width: 0;
+}
+.surface h2 + p { margin-block: 6px 18px; color: var(--muted); }
+.surface fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 12px;
+}
+.surface legend { font-weight: 650; padding-inline: 5px; }
+.surface label, .heading label { font-weight: 600; }
+.surface :is(label, .create) { display: grid; gap: 6px; }
+.surface :is(input, textarea, select) { min-width: 0; }
+.create > button { justify-self: start; }
+.inputs, .switches, .heatmap, .records dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.surface .checklist { margin: 8px 0 0; }
+.surface :is(.checklist label, .switches label, .checkbox) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.surface .inlineFields, .paging {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.inlineFields label { margin: 0; }
+.observation {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #eef3ef;
+  color: var(--muted);
+  font-weight: 650;
+}
+.observation[data-state="alert"], .heatmap > [data-state="alert"] { background: #fff0e8; color: #823514; }
+.observation[data-state="normal"], .heatmap > [data-state="normal"] { background: #e8f6eb; color: #165337; }
+.heatmap > div, .records > li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.heatmap > div { display: grid; justify-items: start; gap: 6px; }
+.heatmap h4, .heatmap p { margin: 0; }
+.heatmap strong { font-size: 1.5rem; }
+.records { display: grid; gap: 10px; list-style: none; padding: 0; }
+.records dt, .recordHeading span, .review span { color: var(--muted); font-size: .9rem; }
+.records dd { margin: 0; }
+.records form, .review { margin-top: 12px; }
+.review { border-top: 1px solid var(--line); padding-top: 8px; }
+.review p { margin: 4px 0 0; }
+.progressLog { padding-inline-start: 24px; }
+.progressLog p { margin: 3px 0 8px; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .navigation { display: flex; flex-wrap: wrap; align-items: center; }
+  .navigation h2 { width: 100%; }
+}

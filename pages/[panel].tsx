@@ -64,6 +64,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels }
       <nav id="modules" className="modules" aria-labelledby="workspace-navigation-title">
         <button type="button" data-module="mudecision" aria-pressed="true">MuDecision</button>
       </nav>
+      <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}</a>
       <details className="workspace-links">
         <summary>{t('Bağlantılar')}</summary>
         <nav aria-label={t('Bağlantılar')}>

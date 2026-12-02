@@ -10,6 +10,33 @@ CREATE TABLE IF NOT EXISTS accounts (
 );
 CREATE INDEX IF NOT EXISTS accounts_store_idx ON accounts (store_id);
 
+CREATE TABLE IF NOT EXISTS store_operation_settings (
+  store_id text PRIMARY KEY,
+  document jsonb NOT NULL DEFAULT '{}' CHECK (jsonb_typeof(document) = 'object')
+);
+
+CREATE TABLE IF NOT EXISTS store_operation_records (
+  id uuid PRIMARY KEY,
+  store_id text NOT NULL,
+  module_id text NOT NULL,
+  actor text NOT NULL,
+  created_at timestamptz(3) NOT NULL DEFAULT clock_timestamp(),
+  fields jsonb NOT NULL CHECK (jsonb_typeof(fields) = 'object'),
+  checklist jsonb NOT NULL CHECK (jsonb_typeof(checklist) = 'array'),
+  note text NOT NULL,
+  observation jsonb,
+  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  review jsonb,
+  progress_log jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(progress_log) = 'array'),
+  CHECK ((status = 'pending' AND review IS NULL) OR (status <> 'pending' AND review IS NOT NULL))
+);
+CREATE INDEX IF NOT EXISTS store_operation_history_idx ON store_operation_records (store_id, module_id, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS store_operation_staff_idx ON store_operation_records (store_id, module_id, actor, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS store_operation_pending_idx ON store_operation_records (store_id, module_id, created_at DESC, id DESC)
+  WHERE status = 'pending';
+CREATE INDEX IF NOT EXISTS store_operation_temperature_idx ON store_operation_records (store_id, (fields->>'area'), created_at DESC, id DESC)
+  WHERE module_id = 'temperature';
+
 CREATE TABLE IF NOT EXISTS account_password_overrides (
   id text PRIMARY KEY,
   document jsonb NOT NULL CHECK (jsonb_typeof(document) = 'object')
