@@ -1,6 +1,6 @@
 import { useTranslate } from './LanguagePicker';
 
-type Module = { name: string; description: string; href?: string; status?: string; available?: boolean };
+type Module = { name: string; description: string; status?: string; available?: boolean };
 type ModuleGroup = { title?: string; modules: Module[] };
 
 const pilotGroups: ModuleGroup[] = [
@@ -31,21 +31,37 @@ const pilotGroups: ModuleGroup[] = [
       { name: 'MuTrace Lite', description: 'Ürünün lotlar arası karar geçmişi' },
     ],
   },
-  {
-    title: 'İzlenebilirlik ve mobil',
-    modules: [
-      { name: 'MU TRACE', description: 'Ürün hareketleri, lot takibi ve geri çağırma', href: '/trace' },
-      { name: 'MU TRACE Mobil', description: 'Mobil barkod sorgulama ve saha kontrolleri', href: '/mobil' },
-    ],
-  },
 ];
 
-function ModuleEntries({ modules, mobile = false }: { modules: Module[]; mobile?: boolean }) {
+function TraceDestinations({ mobile }: { mobile: boolean }) {
+  const t = useTranslate();
+  const destinations = [
+    { name: 'MU TRACE', description: 'Ürün hareketleri, lot takibi ve geri çağırma', href: mobile ? '/trace?mobil=1' : '/trace', icon: 'trace' },
+    { name: 'MU TRACE Mobil', description: 'Mobil barkod sorgulama ve saha kontrolleri', href: '/mobil', icon: 'mobile' },
+  ];
+  return <section id="izlenebilirlik-ve-mobil" className="roadmap-trace" aria-labelledby="roadmap-trace-title">
+    <h4 id="roadmap-trace-title">{t('İzlenebilirlik ve mobil')}</h4>
+    <ul className="roadmap-trace-links">
+      {destinations.map(({ name, description, href, icon }) => <li key={href}>
+        <a href={href} aria-labelledby={`roadmap-link-${icon}`} aria-describedby={`roadmap-description-${icon}`} data-icon={icon}>
+          <span className="roadmap-trace-icon" aria-hidden="true" />
+          <span className="roadmap-trace-copy">
+            <strong id={`roadmap-link-${icon}`}>{t(name)}</strong>{' '}
+            <span id={`roadmap-description-${icon}`}>{t(description)}</span>
+          </span>{' '}
+          <span className="roadmap-trace-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+function ModuleEntries({ modules }: { modules: Module[] }) {
   const t = useTranslate();
   return <ul className="roadmap-module-list">
-    {modules.map(({ name, description, href, status, available }) => <li key={name}>
+    {modules.map(({ name, description, status, available }) => <li key={name}>
       <div className="roadmap-module-name">
-        {href ? <a href={mobile && href === '/trace' ? `${href}?mobil=1` : href}>{name} <span aria-hidden="true">↗</span></a> : <strong>{t(name)}</strong>}
+        <strong>{t(name)}</strong>
         {status && <> <span className="roadmap-status" data-available={available || undefined}>{t(status)}</span></>}
       </div>
       <p>{t(description)}</p>
@@ -122,9 +138,10 @@ export default function ModuleRoadmap({ scanAvailable, dockAvailable, mobile }: 
       <div className={groups.length > 1 ? 'roadmap-groups' : 'roadmap-track'}>
         {groups.map(group => <div className="roadmap-group" key={group.title ?? title}>
           {group.title && <h4>{t(group.title)}</h4>}
-          <ModuleEntries modules={group.modules} mobile={mobile} />
+          <ModuleEntries modules={group.modules} />
         </div>)}
       </div>
+      {index === 0 && <TraceDestinations mobile={mobile} />}
     </section>)}
   </section>;
 }
