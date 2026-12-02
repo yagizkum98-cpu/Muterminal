@@ -78,11 +78,12 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
           <p className="hero-lead">{t("MuTerminal, mağaza ekiplerinin ürün ve lot bazında operasyonları takip etmesini, manuel kararları gerekçeleriyle kaydetmesini ve karar geçmişini incelemesini sağlar.")}</p>
           <div className="hero-actions">
             <a className="button hero-primary" href="#admin-giris">{t("Panel girişi")}<span aria-hidden="true">↓</span></a>
-            <a className="button hero-secondary" href="#urun-akisi">{t("Ürün akışını izle")}</a>
+            <a className="button hero-secondary" href="#video-anlatim">{t("Videoyu izle")}</a>
           </div>
           <div className="hero-links">
             <a href="/pricing">{t('Abonelik ve fiyatlar')} <span aria-hidden="true">↗</span></a>
             <a href="#moduller">{t('Ürün yol haritası')} <span aria-hidden="true">↓</span></a>
+            <a href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>
             <a href={mobile ? '/trace?mobil=1' : '/trace'}>MU TRACE <span aria-hidden="true">↗</span></a>
             {apkUrl && !mobile && <a href={apkUrl} download="muterminal.apk">{t("Android APK indir")} <span aria-hidden="true">↓</span></a>}
           </div>
@@ -94,6 +95,14 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
           </ol>
         </div>
       </div>
+    </section>
+    <section className="wrap video-section" id="video-anlatim" aria-labelledby="video-title">
+      <h2 id="video-title">{t("MuTerminal video anlatımı")}</h2>
+      <video className="intro-video" controls playsInline preload="none"
+        poster="/muterminal-video-poster.webp" aria-labelledby="video-title">
+        <source src="/muterminal-video-anlatim.mp4" type="video/mp4" />
+        <a href="/muterminal-video-anlatim.mp4">{t("Video dosyasını aç")}</a>
+      </video>
     </section>
     <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />
     <ProductJourney />

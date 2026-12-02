@@ -16,7 +16,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: var(--forest); text-underline-offset: .18em; }
-:is(a, button, input, select):focus-visible { outline: 3px solid #ad7b24; outline-offset: 3px; }
+:is(a, button, input, select, video):focus-visible { outline: 3px solid #ad7b24; outline-offset: 3px; }
 .wrap { width: min(74rem, calc(100% - 2 * clamp(1rem, 4vw, 3.5rem))); margin-inline: auto; }
 
 .site-header {
@@ -86,6 +86,15 @@ a { color: var(--forest); text-underline-offset: .18em; }
 }
 .hero-workflow li { display: flex; align-items: center; gap: .8rem; }
 .hero-workflow li + li::before { content: ''; width: .35rem; height: .35rem; border: solid #a3d7b1; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+
+.video-section { max-width: 60rem; padding-top: clamp(2.3rem, 5vw, 4rem); scroll-margin-top: .75rem; }
+.video-section h2 {
+  margin: 0 0 1.15rem; font-size: clamp(1.85rem, 3.7vw, 2.7rem); line-height: 1.1; letter-spacing: -.045em;
+}
+.intro-video {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  border: 1px solid var(--line); border-radius: 1.15rem; background: #10271f; object-fit: contain;
+}
 
 .modules-overview { padding-block: clamp(2.3rem, 5vw, 4rem); scroll-margin-top: .75rem; }
 .modules-overview h2 { margin: 0 0 1.15rem; font-size: clamp(1.85rem, 3.7vw, 2.7rem); line-height: 1.1; letter-spacing: -.045em; }
