@@ -22,6 +22,26 @@
 .sectionHeading { margin-bottom: 16px; }
 .sectionHeading h2, .quote h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.15; letter-spacing: -.04em; }
 .sectionHeading p { margin: 7px 0 0; color: #4e655b; }
+.planControls { display: flex; align-items: end; justify-content: space-between; gap: 12px 22px; flex-wrap: wrap; }
+.billingToggle { min-width: 0; margin: 0; padding: 0; border: 0; }
+.billingToggle legend { padding: 0; font-size: .8rem; font-weight: 700; color: #365849; }
+.billingTrack {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); isolation: isolate;
+  min-width: 190px; margin-top: 5px; padding: 4px; border: 1px solid #cadccf;
+  border-radius: 999px; background: #e5efe7;
+}
+.billingTrack::before {
+  content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px);
+  border-radius: 999px; background: #125b43; box-shadow: 0 2px 5px #173a2b20; transition: transform .2s ease;
+}
+.billingTrack[data-period="annual"]::before { transform: translateX(100%); }
+.billingTrack label {
+  position: relative; display: grid; place-items: center; min-height: 40px; padding: 4px 12px;
+  border-radius: 999px; color: #254939; font-weight: 700; cursor: pointer;
+}
+.billingTrack input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.billingTrack input:checked + span { color: #fff; }
+.billingTrack label:has(input:focus-visible) { outline: 3px solid #277759; outline-offset: 2px; }
 .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .card, .quote, .addon, .form { background: white; border: 1px solid #d9e4dc; border-radius: 14px; padding: 15px; }
 .card, .quote, .enterprise { padding: clamp(14px, 2.1vw, 23px); border-radius: 17px; }
@@ -36,10 +56,10 @@
   width: fit-content; margin-top: 9px; padding: 2px 8px; border-radius: 6px;
   background: #edf4ee; color: #254939; font-size: .79rem; font-weight: 650;
 }
-.priceLines { display: grid; gap: 6px; min-width: 0; font-variant-numeric: tabular-nums; }
 .priceLine {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1px 6px;
   min-width: 0; padding: 7px 8px; border: 1px solid #e0eae1; border-radius: 8px; background: #f5f8f5;
+  font-variant-numeric: tabular-nums;
 }
 .priceLabel { color: #365849; font-size: .76rem; font-weight: 650; }
 .priceAmount { font-size: clamp(.94rem, 1.45vw, 1.16rem); letter-spacing: -.02em; white-space: nowrap; }
@@ -66,7 +86,7 @@
 .quoteLayout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr); gap: clamp(12px, 3vw, 28px); align-items: start; }
 .addons { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
 .addon {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(235px, 1.25fr); align-items: center;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 170px); align-items: center;
   gap: 10px; min-width: 0; cursor: pointer;
 }
 .addon:hover, .addon:has(input:checked) { border-color: #78a891; background: #f7fbf8; }
@@ -74,22 +94,28 @@
 .addonDetails { display: grid; gap: 3px; }
 .addonDetails strong { line-height: 1.25; }
 .addonDetails > span { color: #4e655b; font-size: .84rem; line-height: 1.4; }
-.addon .priceLines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.addon .priceLine { grid-template-columns: minmax(0, 1fr); align-content: start; }
-.addon :is(.priceAmount, .priceTax) { text-align: start; }
 .addon .priceAmount { font-size: .91rem; }
 .page input[type="checkbox"] { accent-color: #125b43; }
 .quote h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
 .quoteNotes { color: #4e655b; font-size: .88rem; }
-.period { padding: 10px; border: 1px solid #d9e4dc; border-radius: 8px; }
-.period + .period { margin-top: 10px; }
-.period h3 { margin: 0; font-size: 1rem; }
-.period dl { margin: 4px 0 0; }
 .quote label, .form label { display: grid; margin-block: 10px; gap: 4px; }
 .quote input, .quote select, .form input { font: inherit; min-width: 0; max-width: 100%; padding: 8px; border: 1px solid #9eb9aa; border-radius: 8px; background: #fff; }
 .quote dl div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #d9e4dc; }
 .quote dd { margin: 0; font-weight: 700; }
 .quote dl .grandTotal { border: 0; color: #125b43; font-weight: 700; }
+.quote[id] { scroll-margin-top: 16px; }
+.page .checkoutAction {
+  display: inline-flex; justify-content: center; align-items: center; min-height: 44px; width: 100%;
+  padding: 8px 14px; border-radius: 8px; background: #125b43; color: #fff; font-weight: 700; text-decoration: none;
+}
+.page .checkoutAction:hover { background: #15372f; }
+.checkoutTitle { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; letter-spacing: -.045em; }
+.checkoutLayout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.checkoutItems { width: 100%; margin: 12px 0 16px; border-collapse: collapse; text-align: start; }
+.checkoutItems :is(th, td) { padding: 8px 0; border-bottom: 1px solid #d9e4dc; text-align: start; }
+.checkoutItems thead { color: #4e655b; font-size: .85rem; }
+.checkoutItems :is(th, td):last-child { padding-inline-start: 8px; text-align: end; white-space: nowrap; }
+.checkoutTotals dd, .checkoutItems td { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .form { max-width: 540px; margin: 18px 0; }
 .form h1 { margin-top: 0; }
 .challenge { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 10px; }
@@ -99,7 +125,8 @@
 @media (max-width: 65rem) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 54rem) { .quoteLayout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 37rem) {
-  .plans, .enterprise { grid-template-columns: minmax(0, 1fr); }
+  .plans, .enterprise, .checkoutLayout { grid-template-columns: minmax(0, 1fr); }
   .addon { grid-template-columns: auto minmax(0, 1fr); padding: 12px; }
-  .addon .priceLines { grid-column: 1 / -1; }
+  .addon .priceLine { grid-column: 1 / -1; }
 }
+@media (prefers-reduced-motion: reduce) { .billingTrack::before { transition: none; } }

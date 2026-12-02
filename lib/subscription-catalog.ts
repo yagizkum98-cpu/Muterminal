@@ -26,6 +26,10 @@ export const vatRate = 20;
 export const trial = { days: 30, seats: 3, stores: 1 };
 export const enterpriseFeatures = ['Merkezi yönetim', 'Çok mağazalı raporlama', 'Özel entegrasyon', 'Kurumsal destek'];
 
+const currencyFormat = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+export const formatSubscriptionPrice = (amount: number) => `${currencyFormat.format(amount)} TL`;
+
 function priceBreakdown(netKurus: number) {
   const vatKurus = Math.round(netKurus * vatRate / 100);
   return { net: netKurus / 100, vat: vatKurus / 100, gross: (netKurus + vatKurus) / 100 };

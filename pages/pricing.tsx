@@ -1,37 +1,39 @@
 import Head from 'next/head';
+import type { GetServerSideProps } from 'next';
 import { useState } from 'react';
-import { annualDiscount, enterpriseFeatures, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial, vatRate } from '../lib/subscription-catalog';
+import { annualDiscount, enterpriseFeatures, formatSubscriptionPrice, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial, vatRate } from '../lib/subscription-catalog';
+import { billingPeriods, maxSubscriptionStores, parseSubscriptionSelection, subscriptionSelectionHref,
+  type BillingPeriod, type PlanId, type SubscriptionSelection } from '../lib/subscription-selection';
 import styles from '../components/Pricing.module.css';
 
-const price = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const tryPrice = (amount: number) => `${price.format(amount)} TL`;
+const initialSelection: SubscriptionSelection = { plan: 'core', period: 'monthly', stores: 1, modules: [] };
 
-function PriceLines({ monthlyRate }: { monthlyRate: number }) {
-  const { monthly, annual } = subscriptionTotals(monthlyRate);
-  return <span className={styles.priceLines}>
-    {([{ label: 'Aylık', amount: monthly }, { label: 'Yıllık', amount: annual }]).map(({ label, amount }) =>
-      <span className={styles.priceLine} key={label}>
-        <span className={styles.priceLabel}>{label}</span>{' '}
-        <strong className={styles.priceAmount}>{tryPrice(amount.net)}</strong>{' '}
-        <span className={styles.priceTax}>+ {tryPrice(amount.vat)} KDV</span>
-      </span>)}
+export const getServerSideProps: GetServerSideProps<{ selection: SubscriptionSelection }> = async ({ query }) =>
+  ({ props: { selection: parseSubscriptionSelection(query) ?? initialSelection } });
+
+function PeriodPrice({ monthlyRate, period }: { monthlyRate: number; period: BillingPeriod }) {
+  const amount = subscriptionTotals(monthlyRate)[period];
+  return <span className={styles.priceLine}>
+    <span className={styles.priceLabel}>{billingPeriods[period]}</span>{' '}
+    <strong className={styles.priceAmount}>{formatSubscriptionPrice(amount.net)}</strong>{' '}
+    <span className={styles.priceTax}>+ {formatSubscriptionPrice(amount.vat)} KDV</span>
   </span>;
 }
 
-export default function PricingPage() {
-  const [planId, setPlanId] = useState<string>('core');
-  const [stores, setStores] = useState('1');
-  const [selected, setSelected] = useState<string[]>([]);
+export default function PricingPage({ selection }: { selection: SubscriptionSelection }) {
+  const [planId, setPlanId] = useState<PlanId>(selection.plan);
+  const [period, setPeriod] = useState<BillingPeriod>(selection.period);
+  const [stores, setStores] = useState(String(selection.stores));
+  const [selected, setSelected] = useState(selection.modules);
   const plan = subscriptionPlans.find(option => option.id === planId) ?? subscriptionPlans[1];
-  const quantity = Math.min(50, Math.max(1, Math.trunc(Number(stores) || 1)));
-  const addOnPrice = subscriptionAddOns.filter(module => selected.includes(module.id)).reduce((total, module) => total + module.price, 0);
-  const totals = subscriptionTotals(plan.price + addOnPrice, quantity);
+  const quantity = Math.min(maxSubscriptionStores, Math.max(1, Math.trunc(Number(stores) || 1)));
+  const checkout = subscriptionSelectionHref('/checkout', { plan: plan.id, period, stores: quantity, modules: selected });
   return <div className={`${styles.page} ${styles.pricing}`}>
     <Head><title>Abonelik paketleri | MuTerminal</title>
       <meta name="description" content="MuTerminal abonelik paketleri, ek modül kataloğu ve 30 günlük ücretsiz deneme başvurusu." /></Head>
     <header className={styles.top}>
       <a href="/" className={styles.brand}><img src="/muterminal-barcode-mark.svg" width="48" height="32" alt="" />MuTerminal</a>
-      <nav aria-label="Sayfa bağlantıları"><a href="#ek-moduller">Ek modüller</a><a href="/#admin-giris">Panel girişi</a></nav>
+      <nav aria-label="Sayfa bağlantıları"><a href="#ek-moduller">Ek modüller</a><a href="#abonelik-secimi">Abonelik seçimi</a><a href="/#admin-giris">Panel girişi</a></nav>
     </header>
     <main className={styles.content}>
       <section className={styles.intro}>
@@ -40,9 +42,20 @@ export default function PricingPage() {
         <a className={styles.primary} href="/register">Ücretsiz denemeye başvur</a>
       </section>
       <section className={styles.planSection} aria-labelledby="plans-heading">
-        <header className={styles.sectionHeading}>
-          <h2 id="plans-heading">Paketler</h2>
-          <p>Mağaza başına lansman fiyatları. Yıllık ödemede %{annualDiscount} indirim. KDV %{vatRate}.</p>
+        <header className={`${styles.sectionHeading} ${styles.planControls}`}>
+          <div>
+            <h2 id="plans-heading">Paketler</h2>
+            <p>Mağaza başına fiyatlar. Yıllık ödemede %{annualDiscount} indirim. KDV %{vatRate}.</p>
+          </div>
+          <fieldset className={styles.billingToggle}>
+            <legend>Ödeme dönemi</legend>
+            <div className={styles.billingTrack} data-period={period}>
+              {(['monthly', 'annual'] as const).map(option => <label key={option}>
+                <input type="radio" name="billing-period" value={option} checked={period === option} onChange={() => setPeriod(option)} />
+                <span>{billingPeriods[option]}</span>
+              </label>)}
+            </div>
+          </fieldset>
         </header>
         <div className={styles.plans}>
           {subscriptionPlans.map(option => <article key={option.id} className={styles.card} data-selected={option.id === plan.id}>
@@ -51,7 +64,7 @@ export default function PricingPage() {
               <p>{option.audience}</p>
               <p className={styles.seats}>{option.seats} kullanıcı</p>
             </div>
-            <PriceLines monthlyRate={option.price} />
+            <PeriodPrice monthlyRate={option.price} period={period} />
             <ul className={styles.features}>{option.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
             <button type="button" aria-pressed={option.id === plan.id} onClick={() => setPlanId(option.id)}>Teklife ekle</button>
           </article>)}
@@ -81,29 +94,22 @@ export default function PricingPage() {
                 <strong id={`module-${module.id}`}>{module.name}</strong>{' '}
                 <span id={`module-${module.id}-description`}>{module.description}</span>
               </span>{' '}
-              <PriceLines monthlyRate={module.price} />
+              <PeriodPrice monthlyRate={module.price} period={period} />
             </label>
           </li>)}</ul>
         </section>
-        <section className={styles.quote} aria-labelledby="quote-heading">
-          <h2 id="quote-heading">Abonelik hesaplayıcı</h2>
-          <label>Paket<select value={planId} onChange={event => setPlanId(event.target.value)}>
+        <section className={styles.quote} id="abonelik-secimi" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Abonelik seçimi</h2>
+          <label>Paket<select value={planId} onChange={event => {
+            const option = subscriptionPlans.find(item => item.id === event.target.value);
+            if (option) setPlanId(option.id);
+          }}>
             {subscriptionPlans.map(option => <option value={option.id} key={option.id}>{option.name}</option>)}
           </select></label>
-          <label>Mağaza sayısı<input type="number" min="1" max="50" step="1" value={stores}
+          <label>Mağaza sayısı<input type="number" min="1" max={maxSubscriptionStores} step="1" value={stores}
             onChange={event => setStores(event.target.value)} onBlur={() => setStores(String(quantity))} /></label>
-          <div aria-live="polite">
-            <p className={styles.quoteNotes}>Ek modüller · mağaza başına {tryPrice(addOnPrice)} / ay + KDV</p>
-            {(['monthly', 'annual'] as const).map(period => <div key={period} className={styles.period}>
-              <h3>{period === 'monthly' ? 'Aylık ödeme' : `Yıllık ödeme (%${annualDiscount} indirimli)`}</h3>
-              <dl>
-                <div><dt>KDV hariç</dt><dd>{tryPrice(totals[period].net)}</dd></div>
-                <div><dt>KDV (%{vatRate})</dt><dd>{tryPrice(totals[period].vat)}</dd></div>
-                <div className={styles.grandTotal}><dt>KDV dahil toplam</dt><dd>{tryPrice(totals[period].gross)}</dd></div>
-              </dl>
-            </div>)}
-          </div>
-          <p className={styles.quoteNotes}>Tutarlar teklif tahminidir.</p>
+          <p className={styles.quoteNotes} aria-live="polite">{billingPeriods[period]} ödeme · {selected.length} ek modül</p>
+          <a href={checkout} className={styles.checkoutAction}>Ödeme özetini gör</a>
         </section>
       </div>
     </main>
