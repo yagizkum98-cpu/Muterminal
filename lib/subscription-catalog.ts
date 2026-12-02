@@ -22,11 +22,17 @@ export const subscriptionAddOns = storeModules.map(module => ({
 }));
 
 export const annualDiscount = 20;
+export const vatRate = 20;
 export const trial = { days: 30, seats: 3, stores: 1 };
 export const enterpriseFeatures = ['Merkezi yönetim', 'Çok mağazalı raporlama', 'Özel entegrasyon', 'Kurumsal destek'];
 
-export function subscriptionTotal(planPrice: number, extraPrice: number, stores: number, annually: boolean) {
-  const monthly = (planPrice + extraPrice) * stores;
-  const yearly = Math.round(monthly * 12 * (100 - annualDiscount)) / 100;
-  return { monthly: annually ? yearly / 12 : monthly, billed: annually ? yearly : monthly };
+function priceBreakdown(netKurus: number) {
+  const vatKurus = Math.round(netKurus * vatRate / 100);
+  return { net: netKurus / 100, vat: vatKurus / 100, gross: (netKurus + vatKurus) / 100 };
+}
+
+export function subscriptionTotals(monthlyRate: number, stores = 1) {
+  const monthlyKurus = Math.round(monthlyRate * 100) * stores;
+  const annualKurus = Math.round(monthlyKurus * 12 * (100 - annualDiscount) / 100);
+  return { monthly: priceBreakdown(monthlyKurus), annual: priceBreakdown(annualKurus) };
 }
