@@ -45,8 +45,8 @@ function ModuleEntries({ modules, mobile = false }: { modules: Module[]; mobile?
   return <ul className="roadmap-module-list">
     {modules.map(({ name, description, href, status, available }) => <li key={name}>
       <div className="roadmap-module-name">
-        {href ? <a href={mobile && href === '/trace' ? `${href}?mobil=1` : href}>{name}</a> : <strong>{t(name)}</strong>}
-        {status && <span className="roadmap-status" data-available={available || undefined}>{t(status)}</span>}
+        {href ? <a href={mobile && href === '/trace' ? `${href}?mobil=1` : href}>{name} <span aria-hidden="true">↗</span></a> : <strong>{t(name)}</strong>}
+        {status && <> <span className="roadmap-status" data-available={available || undefined}>{t(status)}</span></>}
       </div>
       <p>{t(description)}</p>
     </li>)}
@@ -102,7 +102,9 @@ export default function ModuleRoadmap({ scanAvailable, dockAvailable, mobile }: 
     <h2 id="modules-title">{t('MuTerminal Yol Haritası')}</h2>
     <nav className="roadmap-nav" aria-label={t('Ürün yol haritası')}>
       {phases.map(({ title, period }, index) => <a key={title} href={`#asama-${index + 1}`}>
-        <span>{t('Aşama {number}', { number: index + 1 })} · {t(period)}</span>
+        <span className="roadmap-nav-meta">
+          <span>{t('Aşama {number}', { number: index + 1 })}</span>{' '}<span>{t(period)}</span>
+        </span>{' '}
         <strong>{t(title)}</strong>
       </a>)}
     </nav>
@@ -110,7 +112,9 @@ export default function ModuleRoadmap({ scanAvailable, dockAvailable, mobile }: 
       id={`asama-${index + 1}`} aria-labelledby={`asama-${index + 1}-title`}>
       <header className="roadmap-phase-heading">
         <div className="roadmap-phase-title">
-          <h3 id={`asama-${index + 1}-title`}>{t('Aşama {number}', { number: index + 1 })} · {t(title)}</h3>
+          <h3 id={`asama-${index + 1}-title`}>
+            <span>{t('Aşama {number}', { number: index + 1 })}</span>{' '}{t(title)}
+          </h3>{' '}
           <span className="roadmap-period">{t(period)}</span>
         </div>
         <p>{t(overview)}</p>

@@ -80,13 +80,13 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
             <a className="button hero-primary" href="#admin-giris">{t("Panel girişi")}<span aria-hidden="true">↓</span></a>
             <a className="button hero-secondary" href="#video-anlatim">{t("Videoyu izle")}</a>
           </div>
-          <div className="hero-links">
-            <a href="/pricing">{t('Abonelik ve fiyatlar')} <span aria-hidden="true">↗</span></a>
-            <a href="#moduller">{t('Ürün yol haritası')} <span aria-hidden="true">↓</span></a>
-            <a href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>
-            <a href={mobile ? '/trace?mobil=1' : '/trace'}>MU TRACE <span aria-hidden="true">↗</span></a>
-            {apkUrl && !mobile && <a href={apkUrl} download="muterminal.apk">{t("Android APK indir")} <span aria-hidden="true">↓</span></a>}
-          </div>
+          <nav className="hero-links" aria-label={t('MuTerminal bağlantıları')}>
+            <a href="/pricing"><span>{t('Abonelik ve fiyatlar')}</span> <span aria-hidden="true">↗</span></a>
+            <a href="#moduller"><span>{t('Ürün yol haritası')}</span> <span aria-hidden="true">↓</span></a>
+            <a href="#urun-akisi"><span>{t("Ürün akışını izle")}</span> <span aria-hidden="true">↓</span></a>
+            <a href={mobile ? '/trace?mobil=1' : '/trace'}><span>MU TRACE</span> <span aria-hidden="true">↗</span></a>
+            {apkUrl && !mobile && <a href={apkUrl} download="muterminal.apk"><span>{t("Android APK indir")}</span> <span aria-hidden="true">↓</span></a>}
+          </nav>
         </div>
         <div className="hero-visual">
           <img className="hero-image" src="/landing-stockroom.webp" alt="" width="960" height="1200" fetchPriority="high" />
