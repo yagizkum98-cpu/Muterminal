@@ -3,6 +3,7 @@ import { languageFromCookie } from '../lib/language';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import ProductJourney from '../components/ProductJourney';
+import LandingVideo from '../components/LandingVideo';
 import ModuleRoadmap from '../components/ModuleRoadmap';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
 import LoginChallenge from '../components/LoginChallenge';
@@ -96,14 +97,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         </div>
       </div>
     </section>
-    <section className="wrap video-section" id="video-anlatim" aria-labelledby="video-title">
-      <h2 id="video-title">{t("MuTerminal video anlatımı")}</h2>
-      <video className="intro-video" controls playsInline preload="none"
-        poster="/muterminal-video-poster.webp" aria-labelledby="video-title">
-        <source src="/muterminal-video-anlatim.mp4" type="video/mp4" />
-        <a href="/muterminal-video-anlatim.mp4">{t("Video dosyasını aç")}</a>
-      </video>
-    </section>
+    <LandingVideo />
     <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />
     <ProductJourney />
     <section className="wrap login-section" id="admin-giris" aria-labelledby="login-title">
