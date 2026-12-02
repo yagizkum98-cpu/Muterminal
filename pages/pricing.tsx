@@ -9,8 +9,12 @@ const tryPrice = (amount: number) => `${price.format(amount)} TL`;
 function PriceLines({ monthlyRate }: { monthlyRate: number }) {
   const { monthly, annual } = subscriptionTotals(monthlyRate);
   return <span className={styles.priceLines}>
-    <span>Aylık <b>{tryPrice(monthly.net)}</b> + {tryPrice(monthly.vat)} KDV</span>
-    <span>Yıllık <b>{tryPrice(annual.net)}</b> + {tryPrice(annual.vat)} KDV</span>
+    {([{ label: 'Aylık', amount: monthly }, { label: 'Yıllık', amount: annual }]).map(({ label, amount }) =>
+      <span className={styles.priceLine} key={label}>
+        <span className={styles.priceLabel}>{label}</span>{' '}
+        <strong className={styles.priceAmount}>{tryPrice(amount.net)}</strong>{' '}
+        <span className={styles.priceTax}>+ {tryPrice(amount.vat)} KDV</span>
+      </span>)}
   </span>;
 }
 
@@ -22,7 +26,7 @@ export default function PricingPage() {
   const quantity = Math.min(50, Math.max(1, Math.trunc(Number(stores) || 1)));
   const addOnPrice = subscriptionAddOns.filter(module => selected.includes(module.id)).reduce((total, module) => total + module.price, 0);
   const totals = subscriptionTotals(plan.price + addOnPrice, quantity);
-  return <div className={styles.page}>
+  return <div className={`${styles.page} ${styles.pricing}`}>
     <Head><title>Abonelik paketleri | MuTerminal</title>
       <meta name="description" content="MuTerminal abonelik paketleri, ek modül kataloğu ve 30 günlük ücretsiz deneme başvurusu." /></Head>
     <header className={styles.top}>
@@ -35,33 +39,51 @@ export default function PricingPage() {
         <p>{trial.days} gün ücretsiz MuCore denemesi. {trial.stores} mağaza, {trial.seats} kullanıcı ve kartsız başvuru.</p>
         <a className={styles.primary} href="/register">Ücretsiz denemeye başvur</a>
       </section>
-      <section aria-labelledby="plans-heading">
-        <h2 id="plans-heading">Paketler</h2>
-        <p>Mağaza başına lansman fiyatları. Yıllık ödemede %{annualDiscount} indirim. KDV %{vatRate}.</p>
+      <section className={styles.planSection} aria-labelledby="plans-heading">
+        <header className={styles.sectionHeading}>
+          <h2 id="plans-heading">Paketler</h2>
+          <p>Mağaza başına lansman fiyatları. Yıllık ödemede %{annualDiscount} indirim. KDV %{vatRate}.</p>
+        </header>
         <div className={styles.plans}>
           {subscriptionPlans.map(option => <article key={option.id} className={styles.card} data-selected={option.id === plan.id}>
-            <h3>{option.name}</h3><p>{option.audience}</p>
-            <p><PriceLines monthlyRate={option.price} /></p><p>{option.seats} kullanıcı</p>
-            <ul>{option.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <div className={styles.planHeader}>
+              <h3>{option.name}</h3>
+              <p>{option.audience}</p>
+              <p className={styles.seats}>{option.seats} kullanıcı</p>
+            </div>
+            <PriceLines monthlyRate={option.price} />
+            <ul className={styles.features}>{option.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
             <button type="button" aria-pressed={option.id === plan.id} onClick={() => setPlanId(option.id)}>Teklife ekle</button>
           </article>)}
-          <article className={styles.card}>
-            <h3>MuEnterprise</h3><p>5 ve üzeri mağaza</p><p><strong>Özel teklif</strong></p>
-            <ul>{enterpriseFeatures.map(feature => <li key={feature}>{feature}</li>)}</ul>
-            <a href="/register?enterprise=1">Kurumsal teklif iste</a>
-          </article>
         </div>
+        <article className={styles.enterprise}>
+          <div className={styles.planHeader}>
+            <h3>MuEnterprise</h3>
+            <p>5 ve üzeri mağaza</p>
+          </div>
+          <ul className={styles.features}>{enterpriseFeatures.map(feature => <li key={feature}>{feature}</li>)}</ul>
+          <div className={styles.enterpriseAction}>
+            <strong>Özel teklif</strong>
+            <a href="/register?enterprise=1">Kurumsal teklif iste</a>
+          </div>
+        </article>
       </section>
       <div className={styles.quoteLayout}>
         <section id="ek-moduller" aria-labelledby="addons-heading">
-          <h2 id="addons-heading">Ek modüller</h2>
-          <div className={styles.addons}>{subscriptionAddOns.map(module => <label key={module.id} className={styles.addon}>
-            <input type="checkbox" checked={selected.includes(module.id)} onChange={event => {
-              setSelected(previous => event.target.checked ? [...previous, module.id] : previous.filter(id => id !== module.id));
-            }} />
-            <span><strong>{module.name}</strong><small>{module.description}</small></span>
-            <PriceLines monthlyRate={module.price} />
-          </label>)}</div>
+          <header className={styles.sectionHeading}><h2 id="addons-heading">Ek modüller</h2></header>
+          <ul className={styles.addons}>{subscriptionAddOns.map(module => <li key={module.id}>
+            <label className={styles.addon}>
+              <input type="checkbox" checked={selected.includes(module.id)} aria-labelledby={`module-${module.id}`}
+                aria-describedby={`module-${module.id}-description`} onChange={event => {
+                  setSelected(previous => event.target.checked ? [...previous, module.id] : previous.filter(id => id !== module.id));
+                }} />
+              <span className={styles.addonDetails}>
+                <strong id={`module-${module.id}`}>{module.name}</strong>{' '}
+                <span id={`module-${module.id}-description`}>{module.description}</span>
+              </span>{' '}
+              <PriceLines monthlyRate={module.price} />
+            </label>
+          </li>)}</ul>
         </section>
         <section className={styles.quote} aria-labelledby="quote-heading">
           <h2 id="quote-heading">Abonelik hesaplayıcı</h2>
