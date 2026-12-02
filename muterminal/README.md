@@ -33,6 +33,14 @@ Giriş formunda **Admin**, **Yönetici**, **Personel** veya **Depo** girişini s
 
 Yeni personel hesaplarında dört iş unvanından biri seçilir. Yönetici **Personel Yönetimi**, admin ise **Sistem Yönetimi** bölümünden unvan atayabilir veya güncelleyebilir. Mevcut personel reyon atamaları iş unvanlarına karşılık gelir ve personel kendi unvanını panelinde görür.
 
+## Abonelik ve mağaza erişimi
+
+Fiyatlandırmada paket, ödeme dönemi, mağaza sayısı ve ek modüller seçilir. **Ödeme özeti → Abonelik başvurusu yap** bağlantısından firma ve yönetici hesabı bilgileri kaydedilir. PostgreSQL, başvuru anındaki tutarı saklar. Yönetici erişimi ödeme onayıyla açılır.
+
+Yetkili ana admin veya tester **Abonelik başvuruları** ekranında dış ödeme kaydını kontrol eder, referansı ve KDV dahil doğrulanmış tutarı girer. Onay, satın alınan mağazaları ve ilk mağazanın yönetici hesabını birlikte açar. Çok mağazalı paketlerde admin, diğer mağazaların yöneticilerini **Sistem Yönetimi** üzerinden tanımlar. Çevrimiçi tahsilat ve otomatik yenileme için ödeme sağlayıcısı bağlantısı gerekir.
+
+Yönetici **Personel Yönetimi** ekranından aynı mağazaya kullanıcı ekler. Yönetici dahil etkin hesaplar paket sınırına tabidir. Personel mobilde yöneticisinin oluşturduğu onay kodunu kullanır. Tester demo panelleri arasında geçebilir ve ücretli abonelikleri onaylayabilir. Müşteri mağazalarının operasyon kayıtları kendi mağaza kapsamındadır.
+
 ## Mağaza operasyonları
 
 CORE panellerinde ve mobil ana ekranda **Mağaza operasyonları** bağlantısını açın. MuTemp Lite, MuCashier Lite, MuWarehouse Lite ve MuPrice Lite başlangıçta etkindir. Admin, **Mağaza ayarları → Modül erişimi** bölümünden 17 ek modülü mağaza bazında açabilir veya kapatabilir. Modülü tekrar açtığınızda önceki kayıtlar görünür.

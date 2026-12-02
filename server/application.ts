@@ -8,5 +8,6 @@ import * as mobileAccess from './mobile-access';
 import * as features from './features';
 import * as notifications from './notifications';
 import * as storeOperations from './store-operations';
+import * as subscriptions from './subscriptions';
 
-export const { getSession, serveApi, ensurePilotAccounts } = createCore(database, challenge, features, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations);
+export const { getSession, serveApi, ensurePilotAccounts } = createCore(database, challenge, features, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions);

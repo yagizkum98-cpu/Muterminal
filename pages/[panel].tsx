@@ -12,9 +12,10 @@ import { getSession } from '../server/application';
 import { scanEnabled } from '../server/features';
 import { isPanel, panelTitles, type PanelRole } from '../server/panels';
 import { mobileStaffState } from '../server/mobile-access';
-import { mayViewSubscriptionRequests } from '../server/subscription-access';
+import { mayManagePaidSubscriptions } from '../server/subscription-access';
 
-interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean; showSubscriptions: boolean }
+interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean; showSubscriptions: boolean;
+  subscription: { plan: string; seats: number } | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
   const panel = params?.panel;
@@ -32,11 +33,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
     : !session ? `/?panel=${panel}${mobileParam}#admin-giris` : mobile ? '/mobil' : `/${session.role}`;
   if (destination) return { redirect: { destination, permanent: false } };
   return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: session?.canSwitchPanels === true,
-    showSubscriptions: mayViewSubscriptionRequests(session), language: languageFromCookie(req.headers.cookie) } };
+    showSubscriptions: mayManagePaidSubscriptions(session),
+    subscription: session?.subscription ? { plan: session.subscription.plan, seats: session.subscription.seats } : null,
+    language: languageFromCookie(req.headers.cookie) } };
 };
 
-export default function Panel({ title, role, showScan, mobile, canSwitchPanels, showSubscriptions }: Props) {
+export default function Panel({ title, role, showScan, mobile, canSwitchPanels, showSubscriptions, subscription }: Props) {
   const t = useTranslate();
+  const evidenceAvailable = !subscription || ['pro', 'business'].includes(subscription.plan);
   return <>
     <Head><title>{`${title} | MuTerminal Core`}</title><link rel="stylesheet" href="/panel.css" /></Head>
     <Script src="/app.js" strategy="afterInteractive" />
@@ -72,7 +76,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         <summary>{t('Bağlantılar')}</summary>
         <nav aria-label={t('Bağlantılar')}>
           {mobile && <a href="/mobil">{t('Mobil ana ekran')}</a>}
-          <a href={mobile ? '/trace?mobil=1' : '/trace'}>{t('MU TRACE · Ürün izlenebilirliği')}</a>
+          {(!subscription || subscription.plan === 'business') && <a href={mobile ? '/trace?mobil=1' : '/trace'}>{t('MU TRACE · Ürün izlenebilirliği')}</a>}
           {canSwitchPanels && <>
             {role !== 'admin' && <a href={mobile ? '/admin?mobil=1' : '/admin'}>Admin</a>}
             {role !== 'manager' && <a href={mobile ? '/manager?mobil=1' : '/manager'}>{t('Yönetici')}</a>}
@@ -131,7 +135,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
       </details>
     </section>
     <p id="sync-status" role="status">{t("Kayıtlar yükleniyor…")}</p>
-    <ScanLite role={role} mobile={mobile} />
+    <ScanLite role={role} mobile={mobile} allowImport={role === 'manager' && subscription?.plan === 'business'} />
     <section id="decision-files-panel" aria-labelledby="decision-files-title">
       <div className="panel-hero">
         <div>
@@ -254,6 +258,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
     <section id="staff-management-panel" hidden>
       <h2>{t("Personel yönetimi")}</h2>
       <p id="team-status" className="status" role="status"></p>
+      {subscription && <p>{t('Paket sınırı mağaza başına {count} etkin kullanıcıdır.', { count: subscription.seats })}</p>}
       <ul id="team-members"></ul>
       <form id="team-create" className="management-form">
         <h3>{t("Personel ekle")}</h3>
@@ -301,7 +306,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         </div>
         <p id="stock-preview" role="status" hidden></p>
         <label id="expired-field"><input id="expired" name="expired" type="checkbox" />{" " + t("Son kullanma tarihi geçmiş")}</label>
-        <EvidenceFields prefix="entry" />
+        <div hidden={!evidenceAvailable}><EvidenceFields prefix="entry" /></div>
         <p><button type="submit" id="save-product">{t("Ürünü kaydet")}</button> <button type="button" className="secondary" id="cancel-edit" hidden>{t("Vazgeç")}</button></p>
       </form>
       <p id="product-status" className="status" role="status"></p>
@@ -341,7 +346,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         </div>
         <label htmlFor="reason">{t("Karar gerekçesi")}</label>
         <textarea id="reason" name="reason" placeholder={t("Kontrol sonucu ve gerekçe")} maxLength={1000} required></textarea>
-        <EvidenceFields prefix="decision" />
+        <div hidden={!evidenceAvailable}><EvidenceFields prefix="decision" /></div>
         <label id="proposal-field" hidden><input id="submit-as-proposal" type="checkbox" />{" " + t("Onaya gönder")}</label>
         <p><button type="submit">{t("Kararı kaydet")}</button> <small>{t("Karar kayıtları ERP stok durumunu değiştirmez.")}</small></p>
         <p id="decision-status" className="status" role="status"></p>

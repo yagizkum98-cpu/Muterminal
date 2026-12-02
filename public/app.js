@@ -675,6 +675,7 @@ async function loadTeam() {
     ${panel.role === 'admin' ? ` · ${escapeHtml(panel.stores.find(store => store.id === member.storeId)?.name ?? member.storeId ?? '')}` : ''}
     ${member.active ? '' : ' · Devre dışı'}
     <button type="button" class="secondary" data-member="${escapeHtml(member.email)}">${escapeHtml(t("Şifreyi değiştir"))}</button>
+    ${panel.subscription && panel.role === 'manager' && member.active ? `<button type="button" class="secondary" data-mobile-member="${escapeHtml(member.email)}">${escapeHtml(t('Mobil onay kodu oluştur'))}</button>` : ''}
     <form class="department-assignment">
       <input type="hidden" name="email" value="${escapeHtml(member.email)}">
       <select name="staffDepartment" aria-label="${escapeHtml(member.displayName ?? member.email)} iş unvanı" required>${staffJobTitleOptions(member.staffDepartment)}</select>
@@ -916,7 +917,7 @@ async function writeApi(path, method, body) {
     options.body = JSON.stringify(body);
   }
   const response = await requestApi(path, options);
-  if (response.ok) return;
+  if (response.ok) return response;
   const result = await response.json().catch(() => ({}));
   throw new Error(result.error || 'Kayıt işlemi tamamlanamadı.');
 }
@@ -1319,7 +1320,21 @@ $('managed-users').addEventListener('click', async event => {
 });
 $('cancel-user-edit').addEventListener('click', () => editManagedUser());
 
-$('team-members').addEventListener('click', event => {
+$('team-members').addEventListener('click', async event => {
+  const mobileButton = event.target.closest('button[data-mobile-member]');
+  if (mobileButton) {
+    mobileButton.disabled = true;
+    try {
+      const response = await writeApi('/api/manager/staff/mobile', 'POST', { email: mobileButton.dataset.mobileMember, action: 'issue' });
+      const result = await response.json();
+      showStatus('team-status', t('Mobil onay kodu {code}', { code: result.code }));
+    } catch (error) {
+      showStatus('team-status', error.message, true);
+    } finally {
+      mobileButton.disabled = false;
+    }
+    return;
+  }
   const button = event.target.closest('button[data-member]');
   if (!button) return;
   $('team-password').reset();

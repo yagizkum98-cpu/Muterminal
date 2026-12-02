@@ -33,7 +33,7 @@ function productDraft(card?: CatalogProduct | null) {
   };
 }
 
-export default function ScanLite({ role, mobile }: { role: PanelRole; mobile: boolean }) {
+export default function ScanLite({ role, mobile, allowImport = false }: { role: PanelRole; mobile: boolean; allowImport?: boolean }) {
   const t = useTranslate();
   const locale = useLanguage() === 'en' ? 'en-GB' : 'tr-TR';
   const [barcode, setBarcode] = useState('');
@@ -270,7 +270,7 @@ export default function ScanLite({ role, mobile }: { role: PanelRole; mobile: bo
       </fieldset>
       <p><button type="submit" disabled={busy || !barcode.trim()}>{t('Kataloğa kaydet')}</button></p>
     </form>}
-    {role === 'admin' && <form onSubmit={event => { event.preventDefault(); if (csvFile) void submit(barcode, { csv: csvFile }); }}>
+    {(role === 'admin' || allowImport) && <form onSubmit={event => { event.preventDefault(); if (csvFile) void submit(barcode, { csv: csvFile }); }}>
       <h3>MuSync Lite</h3>
       <p><a href={`data:text/csv;charset=utf-8,${encodeURIComponent(csvHeader + '\n')}`} download="muterminal-pilot.csv">{t('CSV şablonunu indir')}</a></p>
       <label htmlFor="scan-lite-csv">{t('Yetkili katalog ve stok CSV dosyası')}</label>

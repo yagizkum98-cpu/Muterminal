@@ -3,7 +3,7 @@ const { promisify } = require('node:util');
 const { operations, saleApproval, assessments, crossDock, hotSale, recipeControl, recipeCompliance } = require('../operations.cjs');
 const { CatalogError, catalogDetails, readCatalogCsv } = require('./pilot-catalog.cjs');
 
-function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations) {
+function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions) {
   const { Table, newRecordId, createSession, findSession, deleteSession, revokeSessions, ensureSchema, transaction, query } = database;
   const { createChallenge, challengeImage, verifyChallenge, allowLoginRequest } = challenge;
   const records = new Table('products');
@@ -157,13 +157,17 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       const account = await traceAccess.activeTraceAccount(stored.payload.email);
       if (account && stored.credential_tag === traceCredentialTag(account)) {
         const { role, tenantId, storeId, warehouseId, control, review } = account;
+        if (tenantId?.startsWith('sub-')) return;
         return { ...stored.payload, scope: { role, tenantId, storeId, warehouseId, control, review } };
       }
       return;
     }
     const account = await activeAccount(stored.payload.email);
     if (account && stored.credential_tag === credentialTag(account)) {
-      return canSignInToWarehouse(account) ? pilotPanelSession(account, stored.payload, panel) : stored.payload;
+      if (canSignInToWarehouse(account)) return pilotPanelSession(account, stored.payload, panel);
+      const subscription = await subscriptions.storeSubscription(account.storeId);
+      if (subscription && (!subscription.active || (panel === 'trace' && subscription.plan !== 'business'))) return;
+      return subscription ? { ...stored.payload, subscription, canApprove: stored.payload.canApprove && subscription.plan !== 'start' } : stored.payload;
     }
   }
 
@@ -180,6 +184,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     return {
       ...payload, ...coreSessionPayload(account, Object.hasOwn(panels, panel) ? panel : role, payload.mobile),
       canSwitchPanels: true,
+      ...(account.email === testerEmail && { demoStoreIds: await subscriptions.demoStoreIds() }),
     };
   }
 
@@ -290,7 +295,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       const panel = request.headers['x-muterminal-panel']
         ?? (evidencePath ? new URL(request.url, 'http://localhost').searchParams.get('panel') : null);
       const corePanel = typeof panel === 'string' && Object.hasOwn(panels, panel) ? panel : undefined;
-      const session = await getSession(request, tracePath || (notificationPath && ['trace', 'depo'].includes(panel)) ? panel === 'depo' ? 'depo' : 'trace'
+      const session = await getSession(request, (tracePath && path !== '/api/trace/mobile/verify') || (notificationPath && ['trace', 'depo'].includes(panel)) ? panel === 'depo' ? 'depo' : 'trace'
         : scanPath ? 'staff' : corePanel);
       if (!session) throw new RequestError(401, 'MuTerminal paneline giriş yapın.');
       if (method === 'POST' || method === 'DELETE') requireSameOrigin(request);
@@ -333,7 +338,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       await handleApi(request, response, path, session);
     } catch (error) {
       if (error instanceof RequestError || error instanceof CatalogError || error instanceof trace.TraceError ||
-        error instanceof storeOperations.StoreOperationError) {
+        error instanceof storeOperations.StoreOperationError || error instanceof subscriptions.SubscriptionError) {
         json(response, error.status, { error: error.message });
         return;
       }
@@ -479,6 +484,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       redirect(response, loginDestination(chosenPanel, requestId, 'yetki', mobile));
       return;
     }
+    const subscription = await subscriptions.storeSubscription(account.storeId);
+    if (subscription && !subscription.active) return redirect(response, loginDestination(chosenPanel, null, 'abonelik', mobile));
     let destination = mobile ? '/mobil' : `/${role}`;
     if (scanEnabled({ email: account.email, canSwitchPanels: canSignInToWarehouse(account) })) {
       if (role === 'staff' && !mobile) destination = '/staff/scan';
@@ -530,7 +537,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const destination = warehouse ? (mobile ? '/mobil?panel=depo' : '/trace?panel=depo') : mobile ? '/mobil' : '/trace';
     const traceAccount = email && !accounts.has(email) && await traceAccess.activeTraceAccount(email);
     const validTracePassword = await matchesPassword(traceAccount, password);
-    if (validTracePassword && (!warehouse || traceAccount.role === 'warehouse')) {
+    if (validTracePassword && !traceAccount.tenantId?.startsWith('sub-') && (!warehouse || traceAccount.role === 'warehouse')) {
       const { email, displayName, storeId } = traceAccount;
       await signIn(request, response, destination,
         { email, displayName, role: 'trace', storeId: storeId ?? '', canApprove: false, mobile }, traceCredentialTag(traceAccount));
@@ -540,6 +547,10 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const role = account?.roles?.find(candidate => Object.hasOwn(panels, candidate));
     if (!role || !await matchesPassword(account, password)) {
       return redirect(response, `/trace?giris=${validTracePassword ? 'yetki' : 'bilgi'}${returnParams}`);
+    }
+    const subscription = await subscriptions.storeSubscription(account.storeId);
+    if (subscription && (!subscription.active || subscription.plan !== 'business')) {
+      return redirect(response, `/trace?giris=yetki${returnParams}`);
     }
     if (warehouse) {
       if (!canSignInToWarehouse(account)) return redirect(response, `/trace?giris=yetki${returnParams}`);
@@ -566,7 +577,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   }
 
   function accessScope(session) {
-    return session.role === 'admin' ? {} : storeScope(session.storeId);
+    if (session.role !== 'admin') return storeScope(session.storeId);
+    return session.demoStoreIds ? { storeId: { $in: [null, ...session.demoStoreIds] } } : {};
   }
 
   function productStore(product) {
@@ -578,8 +590,13 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       throw new RequestError(415, 'Başvuru formunu kullanın.');
     }
     const fields = new URLSearchParams(await readBody(request));
-    const type = fields.get('type') === 'enterprise' ? 'enterprise' : 'trial';
-    const destination = type === 'enterprise' ? '/register?enterprise=1&' : '/register?';
+    const type = fields.get('type') === 'subscription' ? 'subscription' : fields.get('type') === 'enterprise' ? 'enterprise' : 'trial';
+    const selection = type === 'subscription' ? subscriptions.parseSubscriptionSelection({
+      plan: fields.get('plan'), period: fields.get('period'), stores: fields.get('stores'), module: fields.getAll('module'),
+    }) : null;
+    if (type === 'subscription' && !selection) return redirect(response, '/pricing');
+    const destination = selection ? subscriptions.subscriptionSelectionHref('/register', selection) + '&'
+      : type === 'enterprise' ? '/register?enterprise=1&' : '/register?';
     const company = fields.get('company')?.trim() ?? '';
     const email = fields.get('email')?.trim().toLowerCase() ?? '';
     if (!company || company.length > 120 || company.includes('\u0000') || email.length > 160 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email) || email.includes('\u0000')) {
@@ -587,6 +604,26 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     }
     if (!await verifyChallenge(fields.get('challengeId'), fields.get('challengeAnswer'))) {
       return redirect(response, destination + 'error=verification');
+    }
+    if (selection) {
+      const managerName = fields.get('managerName')?.trim() ?? '';
+      const password = fields.get('password');
+      if (email.length > 100 || !managerName || managerName.length > 100 || managerName.includes('\u0000') ||
+        !password || password.length < 8 || password.length > 128 || !password.trim()) {
+        return redirect(response, destination + 'error=validation');
+      }
+      if (accounts.has(email) || [testerEmail, warehouseEmail, auditorEmail].includes(email) ||
+        await users.findOne({ _id: email }) || await traceAccess.activeTraceAccount(email)) {
+        return redirect(response, destination + 'error=existing');
+      }
+      let id;
+      try {
+        id = await subscriptions.submitSubscriptionOrder({ email, company, managerName, credentials: await passwordCredentials(password), selection });
+      } catch (error) {
+        if (error.code === '23505') return redirect(response, destination + 'error=existing');
+        throw error;
+      }
+      return redirect(response, `${destination}sent=1&order=${id}`);
     }
     await query('INSERT INTO subscription_requests (type, email, company) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
       [type, email, company]);
@@ -598,15 +635,17 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   }
 
   function coreRecallScope(session) {
-    return session.role === 'admin' ? null : session.storeId;
+    return session.role === 'admin' && !session.demoStoreIds ? null : session.storeId;
   }
 
-  async function storeList() {
+  async function storeList(session) {
     const list = await stores.find().sort({ name: 1 }).toArray();
-    return [pilotStore, ...list.map(({ _id, name }) => ({ id: _id, name }))];
+    return [pilotStore, ...list.filter(({ _id }) => !session?.demoStoreIds || session.demoStoreIds.includes(_id))
+      .map(({ _id, name }) => ({ id: _id, name }))];
   }
 
-  async function requiredStore(storeId) {
+  async function requiredStore(storeId, session) {
+    if (session?.demoStoreIds && !session.demoStoreIds.includes(storeId)) throw new RequestError(403, 'Bu mağaza demo kapsamı dışında.');
     if (storeId === pilotStore.id || (typeof storeId === 'string' && await stores.findOne({ _id: storeId }))) return storeId;
     throw new RequestError(400, 'Geçerli bir mağaza seçin.');
   }
@@ -667,11 +706,13 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     await departmentOptions.insertOne({ _id: id, parentId, name });
   }
 
-  async function accountPermissions(body) {
+  async function accountPermissions(body, session) {
     const { role } = body;
     if (typeof role !== 'string' || !Object.hasOwn(panels, role)) throw new RequestError(400, 'Geçerli bir rol seçin.');
     const assignment = role === 'staff' ? { staffDepartment: requiredStaffDepartment(body.staffDepartment) } : {};
-    return { roles: [role], storeId: await requiredStore(body.storeId), canApprove: role === 'admin' && body.canApprove === true, ...assignment };
+    const storeId = await requiredStore(body.storeId, session);
+    if (role === 'admin' && await subscriptions.storeSubscription(storeId)) throw new RequestError(400, 'Abonelik mağazası için yönetici veya personel seçin.');
+    return { roles: [role], storeId, canApprove: role === 'admin' && body.canApprove === true, ...assignment };
   }
 
   async function insertManagedAccount(body, permissions) {
@@ -680,7 +721,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const displayName = permissions.roles.includes('staff') || body.displayName
       ? requiredText(body, 'displayName', 'Ad soyad', 100) : undefined;
     const credentials = await passwordCredentials(body.password);
-    await users.insertOne({ _id: email, email, ...credentials, ...permissions, ...(displayName && { displayName }), active: true });
+    await users.insertOne({ _id: email, email, ...credentials, ...permissions, ...(displayName && { displayName }), active: true },
+      client => subscriptions.assertSubscriptionSeats(client, permissions.storeId));
   }
 
   function requiredStaffDepartment(value) {
@@ -691,7 +733,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   async function handleManagerAccounts(request, response, path, session) {
     const admin = session.role === 'admin';
     if (!admin && session.role !== 'manager') throw new RequestError(403, 'Personel yönetimi için admin veya yönetici yetkisi gerekir.');
-    const staffScope = { roles: ['staff'], builtIn: { $in: [null, false] }, ...(!admin && { storeId: session.storeId }) };
+    const staffScope = { roles: ['staff'], builtIn: { $in: [null, false] }, ...(admin ? accessScope(session) : { storeId: session.storeId }) };
     if (request.method === 'GET' && path === '/api/manager/staff') {
       const list = await users.find(staffScope, {
         projection: { _id: 0, email: 1, displayName: 1, active: 1, staffDepartment: 1, storeId: 1 },
@@ -703,8 +745,13 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const body = await readJson(request);
     if (path === '/api/manager/staff') {
       const staffDepartment = requiredStaffDepartment(body.staffDepartment);
-      const storeId = admin ? await requiredStore(body.storeId) : session.storeId;
+      const storeId = admin ? await requiredStore(body.storeId, session) : session.storeId;
       await insertManagedAccount(body, { roles: ['staff'], storeId, canApprove: false, staffDepartment });
+    } else if (path === '/api/manager/staff/mobile') {
+      if (admin || !session.subscription) throw new RequestError(403, 'Bu işlem mağaza yöneticisine aittir.');
+      const result = await mobileAccess.manageMobileCode({ role: 'manager', storeIds: [session.storeId], tenantId: session.subscription.tenantId },
+        session.email, { ...body, source: 'core' });
+      return json(response, 200, result);
     } else if (path === '/api/manager/staff/department') {
       const email = requiredUsername(body);
       const staffDepartment = requiredStaffDepartment(body.staffDepartment);
@@ -723,42 +770,61 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   async function handleManagement(request, response, path, session) {
     requireAdmin(session);
     if (request.method === 'GET' && path === '/api/admin/management') {
-      const savedUsers = await users.find({ builtIn: { $in: [null, false] } }, { projection: { passwordHash: 0, salt: 0, _id: 0 } }).sort({ email: 1 }).toArray();
+      const savedUsers = await users.find({ builtIn: { $in: [null, false] }, ...accessScope(session) }, { projection: { passwordHash: 0, salt: 0, _id: 0 } }).sort({ email: 1 }).toArray();
       const builtIns = [...accounts.values()].map(({ email, roles, canApprove, storeId }) => ({ email, roles, canApprove, storeId, active: true, builtIn: true }));
       const [locations, chains, settings, groups] = await Promise.all([
-        storeList(), traceAccess.retailChains(), getSettings(), departmentGroups(),
+        storeList(session), traceAccess.retailChains(), getSettings(), departmentGroups(),
       ]);
-      json(response, 200, { users: [...builtIns, ...savedUsers], stores: locations, chains, settings, departmentGroups: groups });
+      json(response, 200, { users: [...builtIns, ...savedUsers], stores: locations,
+        chains: session.demoStoreIds ? chains.filter(chain => !chain.id.startsWith('sub-')) : chains, settings, departmentGroups: groups });
       return;
     }
     if (request.method !== 'POST') throw new RequestError(404, 'Yönetim işlemi bulunamadı.');
     const body = await readJson(request);
-    if (path === '/api/admin/stores') {
+    if (path === '/api/admin/subscription-orders/approve') {
+      if (!subscriptions.mayManagePaidSubscriptions(session)) throw new RequestError(403, 'Abonelik onay yetkisi gerekir.');
+      if (body.confirmed !== true) throw new RequestError(400, 'Ödeme kaydını doğrulayın.');
+      await subscriptions.approveSubscriptionOrder(body.id, body.reference, body.amount, session.email);
+    } else if (path === '/api/admin/stores') {
       const name = requiredText(body, 'name', 'Mağaza adı', 100);
       const id = requiredText(body, 'id', 'Mağaza kodu', 50).toLowerCase();
-      if (!/^[a-z0-9-]+$/.test(id) || id === pilotStore.id) throw new RequestError(400, 'Benzersiz bir mağaza kodu girin.');
+      if (!/^[a-z0-9-]+$/.test(id) || id === pilotStore.id || id.startsWith('sub-')) throw new RequestError(400, 'Benzersiz bir mağaza kodu girin.');
       const tenantId = body.tenantId === undefined ? 'pilot' : requiredText(body, 'tenantId', 'Market zinciri', 50);
+      if (tenantId.startsWith('sub-')) throw new RequestError(403, 'Abonelik mağazaları paket üzerinden açılır.');
       const province = body.province === undefined || body.province === '' ? undefined : requiredText(body, 'province', 'İl', 50);
       const district = body.district === undefined || body.district === '' ? undefined : requiredText(body, 'district', 'İlçe', 100);
       await traceAccess.createRetailStore(id, tenantId, { name, province, district });
     } else if (path === '/api/admin/chains') {
       const id = requiredText(body, 'id', 'Zincir kodu', 50).toLowerCase();
-      if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) throw new RequestError(400, 'Geçerli bir zincir kodu girin.');
+      if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || id.startsWith('sub-')) throw new RequestError(400, 'Geçerli bir zincir kodu girin.');
       await traceAccess.createRetailChain(id, requiredText(body, 'name', 'Zincir adı', 100));
     } else if (path === '/api/admin/departments') {
       await createSubdepartment(body);
     } else if (path === '/api/admin/users') {
-      await insertManagedAccount(body, await accountPermissions(body));
+      await insertManagedAccount(body, await accountPermissions(body, session));
     } else if (path === '/api/admin/users/permissions') {
       const email = requiredText(body, 'email', 'E-posta', 100).toLowerCase();
       if (email === session.email) throw new RequestError(400, 'Kendi hesabınızın yetkilerini düzenleyemezsiniz.');
-      const result = await users.updateOne({ _id: email, builtIn: { $in: [null, false] } }, { $set: await accountPermissions(body) });
+      const scope = { _id: email, builtIn: { $in: [null, false] }, ...accessScope(session) };
+      const existing = await users.findOne(scope);
+      if (!existing) throw new RequestError(404, 'Yönetilebilir bir hesap bulunamadı.');
+      const permissions = await accountPermissions(body, session);
+      if (existing.storeId !== permissions.storeId && await subscriptions.storeSubscription(existing.storeId)) {
+        throw new RequestError(403, 'Abonelik hesabının mağaza ataması değiştirilemez.');
+      }
+      const result = await users.updateOne({ ...scope, storeId: existing.storeId ?? null }, { $set: permissions },
+        { afterWrite: client => subscriptions.assertSubscriptionSeats(client, permissions.storeId) });
       if (!result.matchedCount) throw new RequestError(404, 'Yönetilebilir bir hesap bulunamadı.');
       await revokeSessions(email);
     } else if (path === '/api/admin/users/status') {
       const email = requiredText(body, 'email', 'E-posta', 100).toLowerCase();
       if (email === session.email || typeof body.active !== 'boolean') throw new RequestError(400, 'Geçersiz hesap durumu.');
-      const result = await users.updateOne({ _id: email, builtIn: { $in: [null, false] } }, { $set: { active: body.active } });
+      const result = await users.updateOne({ _id: email, builtIn: { $in: [null, false] }, ...accessScope(session) },
+        { $set: { active: body.active } }, { afterWrite: async client => {
+          if (!body.active) return;
+          const { rows: [account] } = await client.query('SELECT store_id FROM accounts WHERE id = $1', [email]);
+          await subscriptions.assertSubscriptionSeats(client, account.store_id);
+        } });
       if (!result.matchedCount) throw new RequestError(404, 'Yönetilebilir bir hesap bulunamadı.');
       if (!body.active) await revokeSessions(email);
     } else if (path === '/api/admin/settings') {
@@ -827,12 +893,18 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     return type !== crossDock || crossDockEnabled();
   }
 
-  function requireEnabledOperation(type) {
+  function requireEnabledOperation(type, session) {
     if (!operationEnabled(type)) throw new RequestError(409, 'Cross-Dock sonraki geliştirme aşamasında kullanıma açılacak.');
+    if (type && !subscriptions.subscriptionAllowsOperation(session?.subscription?.plan, type)) {
+      throw new RequestError(403, 'Bu operasyon abonelik paketinizde yer almıyor.');
+    }
   }
 
   function readEvidence(value, session) {
     if (value === undefined) return;
+    if (session.subscription && !['pro', 'business'].includes(session.subscription.plan)) {
+      throw new RequestError(403, 'Fotoğraflı kanıt abonelik paketinizde yer almıyor.');
+    }
     if (!value || !evidenceCategories.has(value.category) || typeof value.photo !== 'string') {
       throw new RequestError(400, 'Geçerli bir kanıt türü ve fotoğrafı seçin.');
     }
@@ -865,13 +937,13 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     }).end(photo);
   }
 
-  async function newProduct(body) {
+  async function newProduct(body, session) {
     const name = requiredText(body, 'name', 'Ürün adı', 150);
     const code = requiredText(body, 'code', 'Barkod', 80);
     const lot = requiredText(body, 'lot', 'Lot', 80);
     const { type, expired } = body;
     if (!Object.hasOwn(operations, type)) throw new RequestError(400, 'Geçerli bir operasyon seçin.');
-    requireEnabledOperation(type);
+    requireEnabledOperation(type, session);
     const department = await requiredDepartment(body.department);
     const operation = operations[type];
     const details = operationDetails(operation, body.details ?? {});
@@ -1297,9 +1369,9 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   async function scanLite(request, response, session, importing) {
     const options = new URL(request.url, 'http://localhost').searchParams;
     const storeId = session.role === 'admin' && options.has('store')
-      ? await requiredStore(options.get('store')) : session.storeId;
+      ? await requiredStore(options.get('store'), session) : session.storeId;
     if (importing) {
-      requireAdmin(session);
+      if (session.role !== 'manager' || session.subscription?.plan !== 'business') requireAdmin(session);
       if (request.method !== 'POST') throw new RequestError(405, 'Bu yöntem desteklenmiyor.');
       const { csv } = await readJson(request, 512_000);
       const batch = readCatalogCsv(csv, trace.traceBarcode);
@@ -1417,7 +1489,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       const item = await newProduct({
         name: 'Örnek Süt 1 L', code: scanBarcode, lot: 'SUT-221126', type: 'SKT', department: 'sut',
         qty: 12, expired: false, details: { expiryDate: '2026-11-22' },
-      });
+      }, session);
       const id = hashText(`scan-example:${session.storeId}`).toString('hex').slice(0, 24);
       try {
         await records.insertOne({ ...item, _id: id, storeId: session.storeId, createdBy: session.email, scanExample: true });
@@ -1454,7 +1526,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const filter = { _id: id, ...accessScope(session) };
     const product = await records.findOne(filter);
     if (!product) throw new RequestError(404, 'Ürün kaydı bulunamadı.');
-    requireEnabledOperation(product.type);
+    requireEnabledOperation(product.type, session);
     const operation = operations[product.type];
     const returned = product.recheck;
     const workflow = operation.workflow;
@@ -1471,7 +1543,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       ? assessments.find(option => option.choice === choice)
       : operationAction(product, decisionChoice);
     if (!action) throw new RequestError(400, 'Bu operasyon için geçerli bir karar seçin.');
-    requireEnabledOperation(action.operation);
+    requireEnabledOperation(action.operation, session);
     const proposing = !session.canApprove || (!proposalId && (workflow || body.submitAsProposal === true));
     if (returned && (!proposing || returned.actor !== session.email || (returned.source === 'scan' && !scanCheck))) {
       throw new RequestError(409, 'Ek kontrolü talep sahibi kendi kontrol akışından yeniden göndermelidir.');
@@ -1573,7 +1645,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const filter = { _id: id, ...accessScope(session), 'proposal.id': body.proposalId };
     const product = await records.findOne(filter);
     if (!product) throw new RequestError(404, 'Bekleyen talep bulunamadı.');
-    requireEnabledOperation(product.type);
+    requireEnabledOperation(product.type, session);
     const { choice, kind, destination, actor, scanCheck, source, details, evidence, time: requestedAt } = product.proposal;
     if (body.outcome === 'approve') {
       await saveDecision(id, { choice, kind, destination, staff: session.email, reason }, session, body.proposalId);
@@ -1605,7 +1677,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (session.role === 'staff') filter.createdBy = session.email;
     const product = await records.findOne(filter);
     if (!product) throw new RequestError(409, 'Kayıt bulunamadı veya operasyon bilgileri tamamlanmış.');
-    requireEnabledOperation(product.type);
+    requireEnabledOperation(product.type, session);
     const operation = operations[product.type];
     const details = operationDetails(operation, body.details ?? {});
     const update = { details, status: operation.initial };
@@ -1623,7 +1695,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (session.role !== 'admin' && selectedStore !== session.storeId) {
       throw new RequestError(403, 'Yalnızca kendi mağazanıza erişebilirsiniz.');
     }
-    const store = await requiredStore(selectedStore);
+    const store = await requiredStore(selectedStore, session);
     if (request.method === 'GET') {
       return json(response, 200, await storeOperations.storeOperationView(store, session, params));
     }
@@ -1634,7 +1706,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
         return json(response, created ? 201 : 200, { id: body.id });
       }
       if (body.action === 'review') {
-        await storeOperations.reviewStoreOperation(store, session, body);
+        await storeOperations.reviewStoreOperation(store, session.subscription && session.role === 'manager'
+          ? { ...session, canApprove: true } : session, body);
         return json(response, 200, { id: body.id });
       }
       if (body.action === 'progress') {
@@ -1658,21 +1731,23 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     }
     if (request.method === 'GET' && path === '/api/context') {
       const { email, displayName, role, canApprove, canChangePassword, storeId } = session;
-      const locations = role === 'admin' ? await storeList() : [
+      const locations = role === 'admin' ? await storeList(session) : [
         storeId === pilotStore.id ? pilotStore : { id: storeId, name: (await stores.findOne({ _id: storeId }))?.name ?? storeId },
       ];
       const assignment = role === 'staff' ? (await users.findOne({ _id: email }))?.staffDepartment : undefined;
       const jobTitle = Object.hasOwn(staffJobTitles, assignment) ? staffJobTitles[assignment] : undefined;
       json(response, 200, { email, displayName, role, title: panels[role], canApprove, canChangePassword, storeId, stores: locations,
-        jobTitle, staffDepartments: role !== 'staff' ? staffJobTitles : undefined, scanEnabled: scanEnabled(session) });
+        jobTitle, staffDepartments: role !== 'staff' ? staffJobTitles : undefined, scanEnabled: scanEnabled(session),
+        subscription: session.subscription ? { plan: session.subscription.plan, seats: session.subscription.seats } : undefined });
       return;
     }
     if (path.startsWith('/api/admin/')) return handleManagement(request, response, path, session);
     if (path.startsWith('/api/manager/')) return handleManagerAccounts(request, response, path, session);
     if (request.method === 'GET' && path === '/api/operations') {
-      json(response, 200, crossDockEnabled() ? operations : {
-        ...operations, [crossDock]: { ...operations[crossDock], disabled: true },
-      });
+      json(response, 200, Object.fromEntries(Object.entries(operations).map(([type, operation]) => [
+        type, (type === crossDock && !crossDockEnabled()) || !subscriptions.subscriptionAllowsOperation(session.subscription?.plan, type)
+          ? { ...operation, disabled: true } : operation,
+      ])));
       return;
     }
     if (request.method === 'GET' && path === '/api/state') {
@@ -1691,8 +1766,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     }
     if (request.method === 'POST' && path === '/api/products') {
       const body = await readJson(request, evidenceBodyLimit);
-      const product = await newProduct(body);
-      product.storeId = session.role === 'admin' ? await requiredStore(body.storeId ?? session.storeId) : session.storeId;
+      const product = await newProduct(body, session);
+      product.storeId = session.role === 'admin' ? await requiredStore(body.storeId ?? session.storeId, session) : session.storeId;
       product.createdBy = session.email;
       if (product.type === recipeControl) {
         const catalog = await pilotCatalog.findOne({ _id: catalogKey(product) });
@@ -1727,7 +1802,9 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const product = path.match(/^\/api\/products\/([0-9a-f]{24})$/);
     if (request.method === 'DELETE' && product) {
       requireAdmin(session);
-      if (!crossDockEnabled()) requireEnabledOperation((await records.findOne({ _id: product[1] }))?.type);
+      const target = await records.findOne({ _id: product[1], ...accessScope(session) });
+      if (!target) throw new RequestError(404, 'Ürün kaydı bulunamadı.');
+      requireEnabledOperation(target.type);
       const result = await records.deleteOne({ _id: product[1] });
       if (!result.deletedCount) throw new RequestError(404, 'Ürün kaydı bulunamadı.');
       response.writeHead(204).end();

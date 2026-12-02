@@ -15,6 +15,8 @@ interface Session {
   coreWarehouseId?: string;
   mobileApproval?: string;
   canSwitchPanels?: boolean;
+  demoStoreIds?: string[];
+  subscription?: { tenantId: string };
 }
 
 const expiryMessages = {
@@ -112,7 +114,7 @@ export async function saveDevice(session: Session, token: string, body: Record<s
   }
   const { role, storeIds, tenantId, warehouseId } = await resolveTraceAccess(session);
   const personal = session.role === 'staff' || role === 'staff';
-  const coreStores = session.role === 'admin' ? null : session.role !== 'trace' ? [session.storeId] : [];
+  const coreStores = session.role === 'admin' ? session.demoStoreIds ?? null : session.role !== 'trace' ? [session.storeId] : [];
   const target = mobile ? '/mobil' : session.role !== 'trace' ? `/${session.role}` : warehouseId ? '/trace?panel=depo' : '/trace';
   const id = hashToken(endpoint);
   await ensureSchema();

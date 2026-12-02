@@ -1242,5 +1242,10 @@
   "MuTerminal video anlatımı": "MuTerminal video walkthrough",
   "Video dosyasını aç": "Open the video file",
   "MuTerminal bağlantıları": "MuTerminal links",
-  "32 saniye": "32 seconds"
+  "32 saniye": "32 seconds",
+  "Mağazanızın aboneliği sona erdi. Abonelik yöneticinizle iletişime geçin.": "Your store subscription has expired. Contact your subscription administrator.",
+  "Paket sınırı mağaza başına {count} etkin kullanıcıdır.": "Your plan allows {count} active users per store.",
+  "Mobil onay kodu oluştur": "Generate mobile approval code",
+  "Mobil onay kodu {code}": "Mobile approval code {code}",
+  "CORE panelini aç": "Open the CORE panel"
 }

@@ -14,19 +14,22 @@ import { scanEnabled } from '../server/features';
 import { mobileStaffState, type MobileStaffState } from '../server/mobile-access';
 
 interface Props {
-  account: { role: TraceRole; name: string; canManage: boolean; corePath: string | null; canScan: boolean } | null;
+  account: { role: TraceRole; name: string; canManage: boolean; corePath: string | null; canScan: boolean; coreOnly: boolean } | null;
   approval: MobileStaffState;
   invalidCode: boolean;
 }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, query }) => {
   res.setHeader('Cache-Control', 'no-store');
-  const session = await getSession(req, query.panel === 'depo' ? 'depo' : 'trace');
+  const session = await getSession(req, query.panel === 'depo' ? 'depo' : 'trace')
+    ?? (query.panel === 'depo' ? undefined : await getSession(req));
   const language = languageFromCookie(req.headers.cookie);
   if (!session) return { props: { account: null, approval: 'allowed', invalidCode: false, language } };
   const [access, approval] = await Promise.all([resolveTraceAccess(session), mobileStaffState(session)]);
   return { props: { account: {
-    role: access.role, name: session.displayName ?? session.email, canManage: access.canManage,
+    role: access.role, name: session.displayName ?? session.email,
+    coreOnly: Boolean(session.subscription && session.subscription.plan !== 'business'),
+    canManage: access.canManage && (!session.subscription || session.subscription.plan === 'business'),
     corePath: session.canSwitchPanels ? '/admin?mobil=1' : session.role === 'trace' ? null : `/${session.role}?mobil=1`,
     canScan: (session.role === 'staff' || session.canSwitchPanels === true) && scanEnabled(session),
   }, approval, invalidCode: query.onay === 'hata', language } };
@@ -35,7 +38,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
 export default function MobileHome({ account, approval, invalidCode }: Props) {
   const t = useTranslate();
   const [offline, setOffline] = useState(false);
-  const canLookup = Boolean(account && account.role !== 'super');
+  const canLookup = Boolean(account && !account.coreOnly && account.role !== 'super');
   const warehouse = account?.role === 'warehouse';
   const traceHref = warehouse ? '/trace?mobil=1&panel=depo' : '/trace?mobil=1';
   const personal = account?.role === 'staff';
@@ -83,14 +86,14 @@ export default function MobileHome({ account, approval, invalidCode }: Props) {
             <button className={styles.approvalButton}>{t("Mobil erişimi aç")}</button>
           </form>}
       </section> : <section className={styles.hero}>
-        <h1>{t("MU TRACE Mobil")}</h1>
+        <h1>{account?.coreOnly ? 'MuTerminal CORE' : t("MU TRACE Mobil")}</h1>
         <p>{account ? `${account.name} · ${t(traceRoles[account.role])}` : t("Barkod okutun, lotu inceleyin ve saha kontrollerinizi kaydedin.")}</p>
-        <a className={styles.primary} href={account?.role === 'super' ? `${traceHref}&bolum=yonetim` : traceHref}>
-          {canLookup ? t("Barkod veya QR tara") : account ? t("Firma yönetimini aç") : t("Giriş yap")}
+        <a className={styles.primary} href={account?.coreOnly ? account.corePath ?? '/' : account?.role === 'super' ? `${traceHref}&bolum=yonetim` : traceHref}>
+          {account?.coreOnly ? t("CORE panelini aç") : canLookup ? t("Barkod veya QR tara") : account ? t("Firma yönetimini aç") : t("Giriş yap")}
         </a>
       </section>}
       {offline && <p className={styles.notice} role="status">{t("Bağlantı kesildi. Ürün kayıtları ve işlemler için internet bağlantısı gerekiyor.")}</p>}
-      {account && !locked && account.role !== 'super' && <NotificationSettings panel={warehouse ? 'depo' : 'trace'} mobile />}
+      {account && !locked && !account.coreOnly && account.role !== 'super' && <NotificationSettings panel={warehouse ? 'depo' : 'trace'} mobile />}
       {account && !locked && <div className={styles.tiles}>
         {canLookup && <a href={`${traceHref}&bolum=rapor`}><strong>{personal ? t("Kontrollerim") : t("Raporlar")}</strong>
           <span>{personal ? t("Kendi taleplerinizi ve sonuçlarını görün.") : t("Riskli lotları, talepleri ve geri çağırma kayıtlarını inceleyin.")}</span></a>}

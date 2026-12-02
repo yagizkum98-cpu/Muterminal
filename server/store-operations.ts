@@ -5,6 +5,7 @@ import {
 } from '../lib/store-operations';
 import { ensureSchema, query, transaction, type Document } from './database';
 import type { PanelRole } from './panels';
+import { storeSubscription } from './subscriptions';
 
 type Session = { role: PanelRole; email: string; canApprove: boolean };
 type Module = (typeof storeModules)[number];
@@ -168,11 +169,16 @@ export async function reviewStoreOperation(store: string, session: Session, body
 
 export async function configureStoreOperations(store: string, session: Session, body: Document) {
   if (session.role === 'staff') throw new StoreOperationError(403, 'Mağaza ayarlarını değiştirme yetkisi gerekir.');
+  const subscription = session.role === 'admin' && body.action === 'module' && body.enabled === true
+    ? await storeSubscription(store) : undefined;
   return withSettings(store, async (client, settings) => {
     if (body.action === 'module') {
       if (session.role !== 'admin') throw new StoreOperationError(403, 'Modül erişimini admin yönetir.');
       const module = moduleById(body.module);
       if (typeof body.enabled !== 'boolean') return invalid('Modül durumunu seçin.');
+      if (subscription && !subscription.modules.includes(module.id)) {
+        throw new StoreOperationError(403, 'Bu ek modül mağazanın aboneliğinde yer almıyor.');
+      }
       settings.enabled[module.id] = body.enabled;
     } else if (body.action === 'range') {
       const area = temperatureAreas.find(item => item === body.area);

@@ -54,7 +54,8 @@ export default function Checkout({ selection, items, total }: Props) {
             <div><dt>KDV (%{vatRate})</dt><dd>{formatSubscriptionPrice(total.vat)}</dd></div>
             <div className={styles.grandTotal}><dt>KDV dahil toplam</dt><dd>{formatSubscriptionPrice(total.gross)}</dd></div>
           </dl>
-          <p className={styles.quoteNotes}>Çevrimiçi ödeme şu anda kullanılamıyor.</p>
+          <a className={styles.checkoutAction} href={subscriptionSelectionHref('/register', selection)}>Abonelik başvurusu yap</a>
+          <p className={styles.quoteNotes}>Erişim, ödeme doğrulandıktan sonra açılır.</p>
         </section>
       </div>
     </main>

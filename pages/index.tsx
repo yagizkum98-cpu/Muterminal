@@ -15,6 +15,7 @@ const errors: Record<string, string> = {
   bilgi: 'Kullanıcı adı veya şifre hatalı.',
   yetki: 'Bu hesap seçilen panele erişemiyor.',
   limit: 'Çok fazla giriş denemesi yapıldı. Birkaç dakika sonra tekrar deneyin.',
+  abonelik: 'Mağazanızın aboneliği sona erdi. Abonelik yöneticinizle iletişime geçin.',
 };
 
 function androidApkUrl() {

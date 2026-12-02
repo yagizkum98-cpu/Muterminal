@@ -121,6 +121,10 @@
 .challenge { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 10px; }
 .requests { list-style: none; padding: 0; display: grid; gap: 8px; }
 .requests li { background: white; border: 1px solid #d9e4dc; border-radius: 10px; padding: 12px; overflow-wrap: anywhere; }
+.orderApproval { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.orderApproval label { display: grid; gap: 4px; max-width: 100%; }
+.orderApproval input:not([type="checkbox"]) { max-width: 100%; font: inherit; padding: 8px; border: 1px solid #9eb9aa; border-radius: 8px; }
+.orderApproval label:has(input[type="checkbox"]) { display: flex; align-items: center; }
 @media (min-width: 54.01rem) and (min-height: 48rem) { .quote { position: sticky; top: 16px; } }
 @media (max-width: 65rem) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 54rem) { .quoteLayout { grid-template-columns: minmax(0, 1fr); } }

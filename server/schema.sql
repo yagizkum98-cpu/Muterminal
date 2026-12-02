@@ -19,6 +19,27 @@ CREATE TABLE IF NOT EXISTS subscription_requests (
 );
 CREATE INDEX IF NOT EXISTS subscription_requests_recent_idx ON subscription_requests (created_at DESC, type, email);
 
+CREATE TABLE IF NOT EXISTS subscription_orders (
+  id uuid PRIMARY KEY,
+  email text NOT NULL UNIQUE,
+  company text NOT NULL,
+  manager_name text NOT NULL,
+  credentials jsonb,
+  selection jsonb NOT NULL,
+  seats integer NOT NULL CHECK (seats > 0),
+  amount_kurus integer NOT NULL CHECK (amount_kurus > 0),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  approved_at timestamptz,
+  approved_by text,
+  payment_reference text UNIQUE,
+  expires_at timestamptz
+);
+CREATE TABLE IF NOT EXISTS subscription_stores (
+  store_id text PRIMARY KEY REFERENCES stores(id),
+  order_id uuid NOT NULL REFERENCES subscription_orders(id)
+);
+CREATE INDEX IF NOT EXISTS subscription_stores_order_idx ON subscription_stores (order_id);
+
 CREATE TABLE IF NOT EXISTS store_operation_settings (
   store_id text PRIMARY KEY,
   document jsonb NOT NULL DEFAULT '{}' CHECK (jsonb_typeof(document) = 'object')
@@ -292,6 +313,9 @@ CREATE OR REPLACE FUNCTION queue_notification(event_key text, event_category tex
   WITH recipients AS MATERIALIZED (
     SELECT ns.id FROM notification_subscriptions ns
     WHERE event_category = ANY(ns.categories)
+      AND (ns.account <> 'tester@muterminal.com' OR NOT EXISTS (
+        SELECT 1 FROM subscription_stores s WHERE s.store_id = event_store
+      ))
       AND ((is_trace IS NOT TRUE AND (ns.core_stores IS NULL OR event_store = ANY(ns.core_stores))) OR
         (is_trace IS NOT FALSE AND event_store = ANY(ns.trace_stores)
           AND ns.tenant_id = COALESCE((SELECT tenant_id FROM trace_stores WHERE store_id = event_store), 'pilot')))

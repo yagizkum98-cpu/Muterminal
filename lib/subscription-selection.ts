@@ -17,8 +17,9 @@ export function parseSubscriptionSelection(query: Record<string, string | string
   return { plan: plan.id, period, stores: Number(stores), modules: [...new Set(modules)] };
 }
 
-export function subscriptionSelectionHref(page: '/pricing' | '/checkout', selection: SubscriptionSelection) {
+export function subscriptionSelectionHref(page: '/pricing' | '/checkout' | '/register', selection: SubscriptionSelection) {
   const query = new URLSearchParams({ plan: selection.plan, period: selection.period, stores: String(selection.stores) });
+  if (page === '/register') query.set('subscription', '1');
   for (const id of selection.modules) query.append('module', id);
   return `${page}?${query}`;
 }

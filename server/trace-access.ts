@@ -235,6 +235,7 @@ export async function changeTraceManagement(access: TraceAccess, actor: string, 
     const role = text(body.role, 'Rol', 30) as TraceRole;
     if (!Object.hasOwn(traceRoles, role)) throw new TraceError(400, 'Geçerli bir rol seçin.');
     const tenantId = access.role === 'super' ? locationId(body.tenantId) : tenant;
+    if (tenantId?.startsWith('sub-')) throw new TraceError(403, 'Abonelik kullanıcıları CORE Personel Yönetimi üzerinden tanımlanır.');
     const storeId = body.storeId ? locationId(body.storeId) : null;
     const warehouseId = body.warehouseId ? locationId(body.warehouseId) : null;
     if (!mayManageRole(access, role, tenantId, storeId)) throw new TraceError(403, 'Bu rol veya kapsam atanamaz.');

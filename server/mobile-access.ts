@@ -4,12 +4,13 @@ import type { TraceAccess } from '../components/trace-policy';
 import { TraceError } from './trace';
 
 type Source = 'core' | 'trace';
-type Session = { role: string; email: string; storeId: string; scope?: { role: string; tenantId: string | null }; mobileApproval?: string; canSwitchPanels?: boolean };
+type Session = { role: string; email: string; storeId: string; scope?: { role: string; tenantId: string | null }; mobileApproval?: string; canSwitchPanels?: boolean;
+  subscription?: { tenantId: string } };
 export type MobileStaffState = 'allowed' | 'unassigned' | 'challenge';
 
 export function mobileStaffKey(session: Session) {
   if (session.canSwitchPanels) return null;
-  if (session.role === 'staff') return { tenant: 'pilot', source: 'core' as const, email: session.email, store: session.storeId };
+  if (session.role === 'staff') return { tenant: session.subscription?.tenantId ?? 'pilot', source: 'core' as const, email: session.email, store: session.storeId };
   if (session.role === 'trace' && session.scope?.role === 'staff' && session.scope.tenantId) {
     return { tenant: session.scope.tenantId, source: 'trace' as const, email: session.email, store: session.storeId };
   }
@@ -41,13 +42,14 @@ export async function verifyMobileStaffCode(session: Session, token: string, inp
   return Boolean(rowCount);
 }
 
-function canManageCodes(access: TraceAccess) {
+function canManageCodes(access: Pick<TraceAccess, 'role'>) {
   return access.role === 'company' || access.role === 'manager';
 }
 
 const traceStaff = "document->>'active' = 'true' AND document->>'role' = 'staff' AND document->>'tenantId' = $1";
-const coreStaff = "document->>'active' = 'true' AND document->'roles' ? 'staff' AND $1 = 'pilot'";
 const coreStore = "COALESCE(document->>'storeId', 'pilot')";
+const coreStaff = `document->>'active' = 'true' AND document->'roles' ? 'staff' AND
+  COALESCE((SELECT tenant_id FROM trace_stores WHERE store_id = ${coreStore}), 'pilot') = $1`;
 
 export async function listMobileStaff(access: TraceAccess) {
   if (!canManageCodes(access)) return [];
@@ -65,7 +67,7 @@ export async function listMobileStaff(access: TraceAccess) {
   return rows;
 }
 
-export async function manageMobileCode(access: TraceAccess, actor: string, body: Record<string, unknown>) {
+export async function manageMobileCode(access: Pick<TraceAccess, 'role' | 'storeIds' | 'tenantId'>, actor: string, body: Record<string, unknown>) {
   if (!canManageCodes(access)) throw new TraceError(403, 'Mobil onay kodu yönetimi yetkisi gerekir.');
   const { source, email, action } = body;
   if ((source !== 'trace' && source !== 'core') || typeof email !== 'string' || !email || email.length > 100 ||
