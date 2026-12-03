@@ -349,3 +349,7 @@ footer strong { color: var(--ink); }
 .entry-operations { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
 .entry-operations button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 650; }
 .entry-operations button[aria-pressed="true"] { border-color: var(--leaf); background: var(--leaf); color: #fff; }
+.coming-soon-page { padding: 24px var(--gutter, 24px); max-width: 1100px; margin: 0 auto; }
+.soon-badge { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: #e5f2eb; color: #126847; font-size: .72rem; font-weight: 750; animation: soon-pulse 2s ease-in-out infinite; }
+@keyframes soon-pulse { 50% { background: #c5f48c; } }
+@media (prefers-reduced-motion: reduce) { .soon-badge { animation: none; } }

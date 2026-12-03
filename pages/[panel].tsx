@@ -1,4 +1,5 @@
 import LanguagePicker, { useTranslate } from '../components/LanguagePicker';
+import { addOnsInDevelopment } from '../lib/addons';
 import ChangePassword from '../components/ChangePassword';
 import ReportDownload from '../components/ReportDownload';
 import NotificationSettings from '../components/NotificationSettings';
@@ -74,7 +75,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
       <nav id="modules" className="modules" aria-labelledby="workspace-navigation-title">
         <button type="button" data-module="mudecision" aria-pressed="true">MuDecision</button>
       </nav>
-      <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}</a>
+      <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}{addOnsInDevelopment && !canSwitchPanels && <span className="soon-badge">{t('Yakında')}</span>}</a>
       {showSubscriptions && <a className="workspace-addon" href="/admin/subscriptions">{t('Süper admin paneli')}</a>}
       {role !== 'staff' && <details className="workspace-links">
         <summary>{t('Bağlantılar')}</summary>

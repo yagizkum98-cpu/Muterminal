@@ -1,4 +1,6 @@
 import Head from 'next/head';
+import ComingSoon from '../components/ComingSoon';
+import { addOnsInDevelopment } from '../lib/addons';
 import type { GetServerSideProps } from 'next';
 import { useState } from 'react';
 import { annualDiscount, enterpriseFeatures, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial } from '../lib/subscription-catalog';
@@ -31,7 +33,7 @@ export default function PricingPage({ selection, notice }: Props) {
   const [planId, setPlanId] = useState<PlanId>(selection.plan);
   const [period, setPeriod] = useState<BillingPeriod>(selection.period);
   const [stores, setStores] = useState(String(selection.stores));
-  const [selected, setSelected] = useState(selection.modules);
+  const [selected, setSelected] = useState(addOnsInDevelopment ? [] : selection.modules);
   const plan = subscriptionPlans.find(option => option.id === planId) ?? subscriptionPlans[1];
   const quantity = Math.min(maxSubscriptionStores, Math.max(1, Math.trunc(Number(stores) || 1)));
   const checkout = subscriptionSelectionHref('/checkout', { plan: plan.id, period, stores: quantity, modules: selected });
@@ -40,7 +42,7 @@ export default function PricingPage({ selection, notice }: Props) {
       <meta name="description" content="MuTerminal abonelik paketleri, ek modül kataloğu ve 30 günlük ücretsiz deneme başvurusu." /></Head>
     <header className={styles.top}>
       <a href="/" className={styles.brand}><img src="/muterminal-barcode-mark.svg" width="48" height="32" alt="" />MuTerminal</a>
-      <nav aria-label="Sayfa bağlantıları"><a href="#ek-moduller">Ek modüller</a><a href="#abonelik-secimi">Abonelik seçimi</a><a href="/#admin-giris">Panel girişi</a></nav>
+      <nav aria-label="Sayfa bağlantıları">{!addOnsInDevelopment && <a href="#ek-moduller">Ek modüller</a>}<a href="#abonelik-secimi">Abonelik seçimi</a><a href="/#admin-giris">Panel girişi</a></nav>
     </header>
     <main className={styles.content}>
       {notice && <p className={styles.accessNotice} role="alert">{notice}</p>}
@@ -90,7 +92,9 @@ export default function PricingPage({ selection, notice }: Props) {
         </article>
       </section>
       <div className={styles.quoteLayout}>
-        <section id="ek-moduller" aria-labelledby="addons-heading">
+        {addOnsInDevelopment ? <div id="ek-moduller"><ComingSoon title="Ek modüller yakında"
+          text="Sıcaklık, kasa, depo, fiyat, raf ve fire takibi gibi ek modüller geliştiriliyor. Hazır olduğunda paketinize buradan ekleyebileceksiniz." /></div>
+        : <section id="ek-moduller" aria-labelledby="addons-heading">
           <header className={styles.sectionHeading}><h2 id="addons-heading">Ek modüller</h2></header>
           <ul className={styles.addons}>{subscriptionAddOns.map(module => <li key={module.id}>
             <label className={styles.addon}>
@@ -105,7 +109,7 @@ export default function PricingPage({ selection, notice }: Props) {
               <PeriodPrice monthlyRate={module.price} period={period} />
             </label>
           </li>)}</ul>
-        </section>
+        </section>}
         <section className={styles.quote} id="abonelik-secimi" aria-labelledby="quote-heading">
           <h2 id="quote-heading">Abonelik seçimi</h2>
           <label>Paket<select value={planId} onChange={event => {
@@ -116,7 +120,7 @@ export default function PricingPage({ selection, notice }: Props) {
           </select></label>
           <label>Mağaza sayısı<input type="number" min="1" max={maxSubscriptionStores} step="1" value={stores}
             onChange={event => setStores(event.target.value)} onBlur={() => setStores(String(quantity))} /></label>
-          <p className={styles.quoteNotes} aria-live="polite">{billingPeriods[period]} ödeme · {selected.length} ek modül</p>
+          <p className={styles.quoteNotes} aria-live="polite">{billingPeriods[period]} ödeme{!addOnsInDevelopment && ` · ${selected.length} ek modül`}</p>
           <a href={checkout} className={styles.checkoutAction}>Ödeme özetini gör</a>
         </section>
       </div>

@@ -3,12 +3,15 @@ import Head from 'next/head';
 import LanguagePicker, { useTranslate } from '../components/LanguagePicker';
 import StoreOperations from '../components/StoreOperations';
 import UpgradeDialog from '../components/UpgradeDialog';
+import ComingSoon from '../components/ComingSoon';
+import { addOnsInDevelopment } from '../lib/addons';
+import { isPlatformAdmin } from '../server/subscription-access';
 import { languageFromCookie } from '../lib/language';
 import { getSession } from '../server/application';
 import { mobileStaffState } from '../server/mobile-access';
 import { isPanel, panelTitles, type PanelRole } from '../server/panels';
 
-interface Props { role: PanelRole; mobile: boolean; subscribed: boolean }
+interface Props { role: PanelRole; mobile: boolean; subscribed: boolean; inDevelopment: boolean }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req, res }) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -24,10 +27,12 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
   if (!isPanel(session.role)) {
     return { redirect: { destination: session.role === 'company' ? '/firma' : mobile ? '/mobil' : '/trace', permanent: false } };
   }
-  return { props: { role: session.role, mobile, subscribed: Boolean(session.subscription), language: languageFromCookie(req.headers.cookie) } };
+  return { props: { role: session.role, mobile, subscribed: Boolean(session.subscription),
+    // While the add-ons are in development only the super admin works with them.
+    inDevelopment: addOnsInDevelopment && !isPlatformAdmin(session), language: languageFromCookie(req.headers.cookie) } };
 };
 
-export default function StoreOperationsPage({ role, mobile, subscribed }: Props) {
+export default function StoreOperationsPage({ role, mobile, subscribed, inDevelopment }: Props) {
   const t = useTranslate();
   const title = t('Mağaza operasyonları');
   return <>
@@ -48,7 +53,9 @@ export default function StoreOperationsPage({ role, mobile, subscribed }: Props)
         </div>
       </div>
     </header>
-    <StoreOperations role={role} mobile={mobile} showLocked={subscribed} />
-    {subscribed && <UpgradeDialog canUpgrade={role === 'manager'} />}
+    {inDevelopment ? <main className="coming-soon-page"><ComingSoon title={t('Mağaza operasyonları yakında')}
+      text={t('Sıcaklık, kasa, depo, fiyat, raf ve fire takibi gibi ek modüller geliştiriliyor. Hazır olduğunda paketinize göre bu alanda açılacak.')} /></main>
+      : <><StoreOperations role={role} mobile={mobile} showLocked={subscribed} />
+        {subscribed && <UpgradeDialog canUpgrade={role === 'manager'} />}</>}
   </>;
 }

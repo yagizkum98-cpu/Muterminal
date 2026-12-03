@@ -1328,5 +1328,8 @@
   "Mobil barkod sorgulama ve saha kontrolleri · MuBusiness paketinde panelden erişilir": "Mobile barcode lookup and field checks · in the MuBusiness package, from your panel",
   "Bu hesap süper admin girişini kullanır.": "This account signs in on the super admin page.",
   "Hesabınıza giriş yapın": "Sign in to your account",
-  "Firma admini, yönetici ve personel aynı formdan girer; hesabınız tanımlı olduğu panele otomatik açılır.": "Company admins, managers and staff use the same form; your account opens the panel it was set up for."
+  "Firma admini, yönetici ve personel aynı formdan girer; hesabınız tanımlı olduğu panele otomatik açılır.": "Company admins, managers and staff use the same form; your account opens the panel it was set up for.",
+  "Yakında": "Soon",
+  "Mağaza operasyonları yakında": "Store operations coming soon",
+  "Sıcaklık, kasa, depo, fiyat, raf ve fire takibi gibi ek modüller geliştiriliyor. Hazır olduğunda paketinize göre bu alanda açılacak.": "Add-on modules such as temperature, checkout, stockroom, price, shelf and waste tracking are in development. They will open here according to your package when ready."
 }
