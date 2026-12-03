@@ -402,3 +402,7 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .footer-talk .footer-talk-button:hover { transform: translateY(-1px); background: linear-gradient(135deg, #d4f8a6, #a5e9c0); box-shadow: 0 .6rem 1.4rem #0b2b2366; }
 .footer-talk :focus-visible { outline-color: var(--mint); }
 .site-footer .footer-talk { margin-top: 1.25rem; }
+.login-hint { margin: -.25rem 0 1rem; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.super-login { display: grid; place-items: center; min-height: 100vh; padding: 1.5rem; }
+.super-login .login-card { width: min(100%, 26rem); }
+.super-login h1 { margin: .2rem 0 .3rem; font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -.04em; }

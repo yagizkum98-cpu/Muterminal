@@ -241,6 +241,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
 
   function loginDestination(role, requestId, error, mobile = false) {
     const query = new URLSearchParams(error ? { giris: error, panel: role } : { panel: role });
+    if (role === 'auto') query.delete('panel');
     if (role === 'manager' && isRecordId(requestId)) query.set('talep', requestId);
     if (mobile) query.set('mobil', '1');
     return `/?${query}#admin-giris`;
@@ -500,30 +501,28 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       throw new RequestError(415, 'Giriş formunu kullanın.');
     }
     const fields = new URLSearchParams(await readBody(request));
-    const role = fields.get('role') || 'admin';
-    const chosenPanel = Object.hasOwn(panels, role) ? role : 'admin';
+    // One sign-in form: every account goes to the panel it was defined for. The super admin (tester)
+    // signs in only on its own page (/super-admin).
+    const superLogin = fields.get('role') === 'super';
+    const requested = fields.get('role');
     const requestId = fields.get('talep');
     const mobile = fields.get('mobil') === '1';
-    if (!await allowLoginRequest(request, 'attempt')) {
-      return redirect(response, loginDestination(chosenPanel, requestId, 'limit', mobile));
-    }
-    if (!await verifyChallenge(fields.get('challengeId'), fields.get('challengeAnswer'))) {
-      redirect(response, loginDestination(chosenPanel, requestId, 'dogrulama', mobile));
-      return;
-    }
+    const failure = error => superLogin ? `/super-admin?giris=${error}` : loginDestination('auto', requestId, error, mobile);
+    if (!await allowLoginRequest(request, 'attempt')) return redirect(response, failure('limit'));
+    if (!await verifyChallenge(fields.get('challengeId'), fields.get('challengeAnswer'))) return redirect(response, failure('dogrulama'));
     const email = fields.get('email')?.trim().toLowerCase();
     const password = fields.get('password') ?? '';
     const account = await activeAccount(email);
-    const validPassword = await matchesPassword(account, password);
-    if (!validPassword) {
-      redirect(response, loginDestination(chosenPanel, requestId, 'bilgi', mobile));
-      return;
+    if (!await matchesPassword(account, password)) return redirect(response, failure('bilgi'));
+    const superAdmin = account.builtIn && account.email === testerEmail;
+    if (superLogin !== superAdmin) return redirect(response, failure(superLogin ? 'yetki' : 'super'));
+    if (superAdmin) {
+      return signIn(request, response, '/admin/subscriptions', coreSessionPayload(account, 'admin', false), credentialTag(account));
     }
-    const companyAdmin = role === 'admin' && account.roles.includes('company');
-    if (!companyAdmin && (!Object.hasOwn(panels, role) || !account.roles.includes(role))) {
-      redirect(response, loginDestination(chosenPanel, requestId, 'yetki', mobile));
-      return;
-    }
+    const companyAdmin = account.roles.includes('company');
+    const role = companyAdmin ? 'company' : Object.hasOwn(panels, requested) && account.roles.includes(requested) ? requested
+      : ['admin', 'manager', 'staff'].find(candidate => account.roles.includes(candidate));
+    if (!role) return redirect(response, failure('yetki'));
     const { blocked } = await packageAccess(account);
     if (blocked) return redirect(response, `/pricing?erisim=${blocked}#paketler`);
     if (companyAdmin) {

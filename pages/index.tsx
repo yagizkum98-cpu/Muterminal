@@ -25,6 +25,7 @@ const errors: Record<string, string> = {
   yetki: 'Bu hesap seçilen panele erişemiyor.',
   limit: 'Çok fazla giriş denemesi yapıldı. Birkaç dakika sonra tekrar deneyin.',
   abonelik: 'Mağazanızın aboneliği sona erdi. Abonelik yöneticinizle iletişime geçin.',
+  super: 'Bu hesap süper admin girişini kullanır.',
 };
 
 const steps = [
@@ -159,20 +160,16 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         </div>
         {loginOpen ? <section className="login-card" id="admin-giris" aria-labelledby="login-title">
           <p className="login-kicker">{t("Panel girişi")}</p>
-          <nav className="login-panel-options" aria-label={t("Giriş paneli seçimi")}>
-            <a aria-current={role === 'admin' ? 'true' : undefined} href={`/?panel=admin${mobileParam}#admin-giris`}>{t("Firma admini")}</a>
-            <a aria-current={role === 'manager' ? 'true' : undefined} href={`/?panel=manager${mobileParam}#admin-giris`}>{t("Yönetici")}</a>
-            <a aria-current={role === 'staff' ? 'true' : undefined} href={`/?panel=staff${mobileParam}#admin-giris`}>{t("Personel")}</a>
-          </nav>
           <div className="login-content">
-            <h2 id="login-title">{t(loginTitle)}</h2>
+            <h2 id="login-title">{t("Hesabınıza giriş yapın")}</h2>
+            <p className="login-hint">{t("Firma admini, yönetici ve personel aynı formdan girer; hesabınız tanımlı olduğu panele otomatik açılır.")}</p>
             {handoff && <p role="status">{t("MuScan talebini incelemek için yönetici hesabınızla giriş yapın.") + " "}
               <a href={mobile ? '/staff/scan?mobil=1#islem-gecmisim' : '/staff/scan#islem-gecmisim'}>{t("Personel işlem geçmişine dön")}</a>
             </p>}
             {error && <p className="login-error" role="alert">{t(error)}</p>}
             {passwordChanged && <p role="status">{t("Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.")}</p>}
             {challenge ? <form method="post" action="/admin/login">
-              <input type="hidden" name="role" value={role} />
+              {handoff && <input type="hidden" name="role" value="manager" />}
               {mobile && <input type="hidden" name="mobil" value="1" />}
               {handoff && <input type="hidden" name="talep" value={handoff} />}
               <label htmlFor="email">{t("Kullanıcı adı veya e-posta")}</label>

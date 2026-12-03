@@ -25,7 +25,7 @@ type Props = { applications: Application[]; orders: Order[]; finance: Finance; m
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, query: params }) => {
   res.setHeader('Cache-Control', 'no-store');
   const session = await getSession(req, 'admin');
-  if (!session) return { redirect: { destination: '/?panel=admin#admin-giris', permanent: false } };
+  if (!session) return { redirect: { destination: '/super-admin', permanent: false } };
   if (!mayManagePaidSubscriptions(session)) return { notFound: true };
   const thisYear = new Date().getFullYear();
   const requested = typeof params.yil === 'string' && /^\d{4}$/.test(params.yil) ? Number(params.yil) : thisYear;
