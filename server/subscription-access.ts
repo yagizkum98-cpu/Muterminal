@@ -1,13 +1,13 @@
-import { testerEmail } from './features';
+import { superAdminEmails } from './features';
 
 type Session = { role: string; email: string; canSwitchPanels?: boolean };
 
 /** Panel switching (admin / manager / staff / warehouse links) belongs to the super admin only. */
 export function isPlatformAdmin(session?: Session) {
-  return session?.canSwitchPanels === true && session.email === testerEmail;
+  return session?.canSwitchPanels === true && superAdminEmails.includes(session.email);
 }
 
-/** For now the tester account is the only super admin; it signs in on its own page (/super-admin). */
+/** The super admins (tester and superadmin@muterminal.com) sign in on their own page (/super-admin). */
 export function isSuperAdmin(session?: Session) {
   return session?.role === 'admin' && isPlatformAdmin(session);
 }

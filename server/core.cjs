@@ -3,7 +3,7 @@ const { promisify } = require('node:util');
 const { operations, saleApproval, assessments, crossDock, hotSale, recipeControl, recipeCompliance } = require('../operations.cjs');
 const { CatalogError, catalogDetails, readCatalogCsv } = require('./pilot-catalog.cjs');
 
-function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact, payments, company) {
+function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail, superAdminEmail, superAdminEmails }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact, payments, company) {
   const { Table, newRecordId, createSession, findSession, deleteSession, revokeSessions, ensureSchema, transaction, query } = database;
   const { createChallenge, challengeImage, verifyChallenge, allowLoginRequest } = challenge;
   const records = new Table('products');
@@ -70,6 +70,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   };
   const accounts = new Map([
     [testerEmail, process.env.MUTERMINAL_TESTER_PASSWORD, 'tester123!', Object.keys(panels), true],
+    [superAdminEmail, process.env.MUTERMINAL_SUPERADMIN_PASSWORD, defaultPilotPassword, Object.keys(panels), true],
     [process.env.MUTERMINAL_ADMIN_EMAIL ?? 'admin@muterminal.com', process.env.MUTERMINAL_ADMIN_PASSWORD, defaultPilotPassword, Object.keys(panels), process.env.MUTERMINAL_ADMIN_CAN_APPROVE !== 'false'],
     ['yonetici@muterminal.com', process.env.MUTERMINAL_MANAGER_PASSWORD, defaultPilotPassword, ['manager'], false, true],
   ].filter(([, password]) => password || localPilotDefaults).map(([email, configuredPassword, fallback, roles, canApprove, changeable = false]) => [email.trim().toLowerCase(), {
@@ -514,7 +515,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const password = fields.get('password') ?? '';
     const account = await activeAccount(email);
     if (!await matchesPassword(account, password)) return redirect(response, failure('bilgi'));
-    const superAdmin = account.builtIn && account.email === testerEmail;
+    const superAdmin = account.builtIn && superAdminEmails.includes(account.email);
     if (superLogin !== superAdmin) return redirect(response, failure(superLogin ? 'yetki' : 'super'));
     if (superAdmin) {
       return signIn(request, response, '/admin/subscriptions', coreSessionPayload(account, 'admin', false), credentialTag(account));
