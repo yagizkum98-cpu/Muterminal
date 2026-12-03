@@ -3,24 +3,14 @@ import { useTranslate } from './LanguagePicker';
 import styles from './Advantages.module.css';
 
 const advantages = [
-  ['⏱️', 'Zaman Tasarrufu', 'Manuel kontrol süreçlerini hızlandırır.'],
-  ['💰', 'Maliyet Avantajı', 'Operasyonel maliyetlerin azaltılmasına yardımcı olur.'],
-  ['📦', 'Ürün Kaybının Azaltılması', 'SKT ve stok kontrolleriyle ürün kayıplarını önlemeyi hedefler.'],
-  ['🥗', 'Gıda İsrafının Azaltılması', 'Son kullanma tarihi yaklaşan ürünlerin erken tespitini sağlar.'],
-  ['👥', 'Personel Verimliliği', 'Çalışanların iş yükünü azaltır.'],
-  ['🎯', 'Hata Oranının Azaltılması', 'Manuel işlemlerden kaynaklanan hataları en aza indirmeyi hedefler.'],
-  ['⚡', 'Hızlı Karar Alma', 'Operasyonel karar süreçlerini kolaylaştırır.'],
-  ['🔎', 'Dijital İzlenebilirlik', 'Tüm işlemlerin kayıt altına alınmasını sağlar.'],
-  ['🏢', 'Merkezi Yönetim', 'Mağaza ve depo operasyonlarını tek platformda birleştirir.'],
-  ['📱', 'Kolay Kullanım', 'Barkod ve QR tabanlı işlem deneyimi sunar.'],
-  ['🧩', 'Modüler Yapı', 'İşletmelerin ihtiyaçlarına göre modül seçmesine olanak tanır.'],
-  ['🔗', 'Entegrasyon', 'Mevcut ERP ve WMS sistemleriyle uyumlu çalışacak şekilde tasarlanır.'],
-  ['📈', 'Ölçeklenebilirlik', 'Küçük marketlerden büyük perakende zincirlerine uyarlanabilir.'],
-  ['🏷️', 'Uygun Maliyetli Abonelik', 'Farklı işletme bütçelerine uygun paketler sunar.'],
-  ['📊', 'Veriye Dayalı Yönetim', 'Raporlama ve analizlerle yöneticilerin kararlarını destekler.'],
-  ['🌱', 'Sürdürülebilirlik', 'Kâğıt tüketiminin ve kaynak israfının azaltılmasına katkı sağlar.'],
-  ['🤖', 'Yapay Zekâ Potansiyeli', 'Gelecekte risk analizi, tahminleme ve akıllı karar desteği sunabilir.'],
-  ['🏆', 'Rekabet Avantajı', 'İşletmelerin daha hızlı, kontrollü ve verimli çalışmasını destekler.'],
+  ['⏱️', 'Zaman Tasarrufu', 'Kontrol süreçlerini hızlandırır.'],
+  ['📦', 'Daha Az Ürün Kaybı', 'Ürün kayıplarını ve gıda israfını azaltmayı hedefler.'],
+  ['⚡', 'Hızlı Karar', 'Karar ve onay süreçlerini kolaylaştırır.'],
+  ['🔎', 'Dijital İzlenebilirlik', 'Ürün kararlarını kayıt altına alır.'],
+  ['🏢', 'Merkezi Yönetim', 'Operasyonları tek platformda yönetir.'],
+  ['📱', 'Kolay Kullanım', 'Barkod ve QR tabanlı işlemler sunar.'],
+  ['🔗', 'Entegrasyon', 'ERP ve WMS uyumuna yönelik tasarlanır.'],
+  ['📈', 'Ölçeklenebilirlik', 'Farklı büyüklükteki işletmelere uyarlanabilir.'],
 ] as const;
 
 export default function Advantages() {
@@ -44,7 +34,7 @@ export default function Advantages() {
       <h2 id="advantages-title">{t('Avantajlar')}</h2>
     </header>
     <ul ref={grid} className={styles.grid}>
-      {advantages.map(([icon, title, text], index) => <li key={title} className={styles.card} style={{ '--delay': `${(index % 6) * 70}ms` } as React.CSSProperties}>
+      {advantages.map(([icon, title, text], index) => <li key={title} className={styles.card} style={{ '--delay': `${(index % 4) * 80}ms` } as React.CSSProperties}>
         <span className={styles.icon} aria-hidden="true">{icon}</span>
         <h3>{t(title)}</h3>
         <p>{t(text)}</p>

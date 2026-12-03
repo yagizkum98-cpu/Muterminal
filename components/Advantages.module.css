@@ -3,7 +3,7 @@
 .heading h2 { margin: .3rem 0 0; font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -.05em; line-height: 1.1; }
 .kicker { margin: 0; color: #126847; font-size: .8rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
 .grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); grid-auto-rows: 1fr;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;
   gap: clamp(.75rem, 1.6vw, 1.1rem); margin: 0; padding: 0; list-style: none;
 }
 .card {
@@ -35,3 +35,5 @@
   .card, .card::before, .icon { transition: none; }
   .card[data-animate] { opacity: 1; transform: none; }
 }
+@media (max-width: 62rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
