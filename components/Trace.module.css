@@ -29,7 +29,7 @@
 
 .shell * { box-sizing: border-box; }
 .shell a { color: var(--green); text-underline-offset: 3px; }
-.wrap { width: min(1232px, calc(100% - 40px)); margin: 0 auto; }
+.wrap { width: min(1600px, calc(100% - 2 * clamp(14px, 2.5vw, 32px))); margin: 0 auto; }
 .header { background: #fff; border-bottom: 1px solid var(--line); }
 .shell[data-mobile="true"] .header { padding-top: env(safe-area-inset-top); }
 .shell[data-mobile="true"] main { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
@@ -201,4 +201,7 @@
   .headerActions :is(.back, button, summary) { min-height: 40px; }
   .stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fields, .operation .details { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 761px) {
+  .header { position: sticky; top: 0; z-index: 5; }
 }

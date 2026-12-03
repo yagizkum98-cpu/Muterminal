@@ -20,6 +20,10 @@
   gap: 20px;
 }
 .navigation { display: grid; gap: 3px; }
+.layout > .navigation {
+  top: calc(var(--header-h) + 16px); height: auto; max-height: calc(100vh - var(--header-h) - 32px);
+  border-radius: 16px;
+}
 .navigation button {
   background: transparent;
   color: var(--rail-text);
@@ -97,5 +101,6 @@
 @media (max-width: 800px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .navigation { display: flex; flex-wrap: wrap; align-items: center; }
+  .layout > .navigation { top: 0; border-radius: 13px; }
   .navigation h2 { width: 100%; }
 }

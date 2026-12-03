@@ -18,6 +18,12 @@ const errors: Record<string, string> = {
   abonelik: 'Mağazanızın aboneliği sona erdi. Abonelik yöneticinizle iletişime geçin.',
 };
 
+const steps = [
+  { title: 'Ürünü kontrol edin', text: 'Barkodla ürünü bulun; lot, SKT ve fotoğraf kanıtını kaydedin.' },
+  { title: 'Gerekçeyle karar verin', text: 'Personel gerekçeli talep oluşturur, yönetici tek ekrandan onaylar veya reddeder.' },
+  { title: 'Geçmişi izleyin', text: 'Her karar ürün ve lot geçmişine işlenir; raporlar tek tıkla indirilir.' },
+];
+
 function androidApkUrl() {
   const configured = process.env.MUTERMINAL_ANDROID_APK_URL?.trim();
   if (configured === '/mobil/muterminal.apk') return configured;
@@ -53,23 +59,32 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
 export default function Landing({ role, loginTitle, error, passwordChanged, challenge, handoff, mobile, apkUrl, dockAvailable, scanAvailable }: Props) {
   const t = useTranslate();
   const mobileParam = mobile ? '&mobil=1' : '';
+  const traceHref = mobile ? '/trace?mobil=1' : '/trace';
   return <>
     <Head>
       <title>{t("MuTerminal | Mağaza operasyonları ve ürün kararları")}</title>
       <meta name="description" content={t("MuTerminal, mağaza operasyonlarını ve ürün kararlarını tek bir çalışma alanında bir araya getirir.")} />
       <link rel="stylesheet" href="/public.css" />
     </Head>
-  <header className="site-header wrap">
-    <a className="brand" href="/" aria-label={t("MuTerminal ana sayfa")}>
-      <img src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
-      <span>MuTerminal</span>
-    </a>
-    <nav className="login-links" aria-label={t("Panel girişleri")}>
-      <a className="header-link" href={`/?panel=admin${mobileParam}#admin-giris`}>{t("Admin girişi")}</a>
-      <a className="header-link" href={`/?panel=manager${mobileParam}#admin-giris`}>{t("Yönetici girişi")}</a>
-      <a className="button" href={`/?panel=staff${mobileParam}#admin-giris`}>{t("Personel girişi")}</a>
-    </nav>
-    <div className="header-language"><LanguagePicker /></div>
+  <a className="skip-link" href="#admin-giris">{t("Girişe geç")}</a>
+  <header className="site-header">
+    <div className="wrap site-header-inner">
+      <a className="brand" href="/" aria-label={t("MuTerminal ana sayfa")}>
+        <img src="/muterminal-barcode-mark.svg" width="56" height="38" alt="" />
+        <span>MuTerminal</span>
+      </a>
+      <nav className="site-nav" aria-label={t("Ana menü")}>
+        <a href="#nasil-calisir">{t("Nasıl çalışır")}</a>
+        <a href="#video-anlatim">{t("Video")}</a>
+        <a href="#moduller">{t("Yol haritası")}</a>
+        <a href="/pricing">{t("Fiyatlar")}</a>
+        <a href={traceHref}>MU TRACE</a>
+      </nav>
+      <div className="header-tools">
+        <LanguagePicker />
+        <a className="button" href="#admin-giris">{t("Giriş yap")}</a>
+      </div>
+    </div>
   </header>
   <main>
     <section className="hero-surface" aria-labelledby="hero-title">
@@ -78,66 +93,80 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
           <p className="eyebrow">{t("Mağaza operasyonları")}</p>
           <h1 id="hero-title">{t("Operasyon kayıtları ve ürün kararları tek yerde")}</h1>
           <p className="hero-lead">{t("MuTerminal, mağaza ekiplerinin ürün ve lot bazında operasyonları takip etmesini, manuel kararları gerekçeleriyle kaydetmesini ve karar geçmişini incelemesini sağlar.")}</p>
+          <ul className="hero-points">
+            <li>{t("Admin, yönetici ve personel için ayrı paneller")}</li>
+            <li>{t("Lot ve SKT bazında gerekçeli kayıt")}</li>
+            <li>{t("Masaüstünde ve mobilde çalışır")}</li>
+          </ul>
           <div className="hero-actions">
-            <a className="button hero-primary" href="#admin-giris">{t("Panel girişi")}<span aria-hidden="true">↓</span></a>
             <a className="button hero-secondary" href="#video-anlatim">{t("Videoyu izle")}</a>
+            <a className="button hero-secondary" href="/pricing">{t("Abonelik ve fiyatlar")}</a>
+            {apkUrl && !mobile && <a className="button hero-secondary" href={apkUrl} download="muterminal.apk">{t("Android APK indir")}</a>}
           </div>
-          <nav className="hero-links" aria-label={t('MuTerminal bağlantıları')}>
-            <a href="/pricing"><span>{t('Abonelik ve fiyatlar')}</span> <span aria-hidden="true">↗</span></a>
-            <a href="#moduller"><span>{t('Ürün yol haritası')}</span> <span aria-hidden="true">↓</span></a>
-            <a href="#urun-akisi"><span>{t("Ürün akışını izle")}</span> <span aria-hidden="true">↓</span></a>
-            <a href={mobile ? '/trace?mobil=1' : '/trace'}><span>MU TRACE</span> <span aria-hidden="true">↗</span></a>
-            {apkUrl && !mobile && <a href={apkUrl} download="muterminal.apk"><span>{t("Android APK indir")}</span> <span aria-hidden="true">↓</span></a>}
-          </nav>
         </div>
-        <div className="hero-visual">
-          <img className="hero-image" src="/landing-stockroom.webp" alt="" width="960" height="1200" fetchPriority="high" />
-          <ol className="hero-workflow" aria-label={t("Dijital işlem akışı")}>
-            <li>{t("Kontrol")}</li><li>{t("Karar")}</li><li>{t("Kayıt")}</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-    <LandingVideo />
-    <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />
-    <ProductJourney />
-    <section className="wrap login-section" id="admin-giris" aria-labelledby="login-title">
-      <div className="login-card">
-        <div className="login-side">
-          <p>{t("Panel girişi")}</p>
+        <section className="login-card" id="admin-giris" aria-labelledby="login-title">
+          <p className="login-kicker">{t("Panel girişi")}</p>
           <nav className="login-panel-options" aria-label={t("Giriş paneli seçimi")}>
             <a aria-current={role === 'admin' ? 'true' : undefined} href={`/?panel=admin${mobileParam}#admin-giris`}>Admin</a>
             <a aria-current={role === 'manager' ? 'true' : undefined} href={`/?panel=manager${mobileParam}#admin-giris`}>{t("Yönetici")}</a>
             <a aria-current={role === 'staff' ? 'true' : undefined} href={`/?panel=staff${mobileParam}#admin-giris`}>{t("Personel")}</a>
           </nav>
-        </div>
-        <div className="login-content">
-          <h2 id="login-title">{t(loginTitle)}</h2>
-          {handoff && <p role="status">{t("MuScan talebini incelemek için yönetici hesabınızla giriş yapın.") + " "}
-            <a href={mobile ? '/staff/scan?mobil=1#islem-gecmisim' : '/staff/scan#islem-gecmisim'}>{t("Personel işlem geçmişine dön")}</a>
-          </p>}
-          {error && <p className="login-error" role="alert">{t(error)}</p>}
-          {passwordChanged && <p role="status">{t("Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.")}</p>}
-          {challenge ? <form method="post" action="/admin/login">
-            <input type="hidden" name="role" value={role} />
-            {mobile && <input type="hidden" name="mobil" value="1" />}
-            {handoff && <input type="hidden" name="talep" value={handoff} />}
-            <label htmlFor="email">{t("Kullanıcı adı veya e-posta")}</label>
-            <input id="email" name="email" type="text" maxLength={100} autoComplete="username" autoCapitalize="none" spellCheck="false" required />
-            <label htmlFor="password">{t("Şifre")}</label>
-            <input id="password" name="password" type="password" autoComplete="current-password" maxLength={128} required />
-            <LoginChallenge key={challenge.id} initial={challenge} imageClassName="login-challenge"
-              refreshHref={`/admin/login?panel=${role}${mobileParam}${handoff ? `&talep=${handoff}` : ''}`} />
-            <button className="button" type="submit">{t("Giriş yap")}</button>
-          </form> : error !== errors.limit && <p role="status">{t("Veritabanı bağlantısı kurulamadı. Giriş için bağlantıyı kontrol edin.")}</p>}
-        </div>
+          <div className="login-content">
+            <h2 id="login-title">{t(loginTitle)}</h2>
+            {handoff && <p role="status">{t("MuScan talebini incelemek için yönetici hesabınızla giriş yapın.") + " "}
+              <a href={mobile ? '/staff/scan?mobil=1#islem-gecmisim' : '/staff/scan#islem-gecmisim'}>{t("Personel işlem geçmişine dön")}</a>
+            </p>}
+            {error && <p className="login-error" role="alert">{t(error)}</p>}
+            {passwordChanged && <p role="status">{t("Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.")}</p>}
+            {challenge ? <form method="post" action="/admin/login">
+              <input type="hidden" name="role" value={role} />
+              {mobile && <input type="hidden" name="mobil" value="1" />}
+              {handoff && <input type="hidden" name="talep" value={handoff} />}
+              <label htmlFor="email">{t("Kullanıcı adı veya e-posta")}</label>
+              <input id="email" name="email" type="text" maxLength={100} autoComplete="username" autoCapitalize="none" spellCheck="false" required />
+              <label htmlFor="password">{t("Şifre")}</label>
+              <input id="password" name="password" type="password" autoComplete="current-password" maxLength={128} required />
+              <LoginChallenge key={challenge.id} initial={challenge} imageClassName="login-challenge"
+                refreshHref={`/admin/login?panel=${role}${mobileParam}${handoff ? `&talep=${handoff}` : ''}`} />
+              <button className="button" type="submit">{t("Giriş yap")}</button>
+            </form> : error !== errors.limit && <p role="status">{t("Veritabanı bağlantısı kurulamadı. Giriş için bağlantıyı kontrol edin.")}</p>}
+          </div>
+        </section>
       </div>
     </section>
+    <section className="wrap how-it-works" id="nasil-calisir" aria-labelledby="how-title">
+      <div className="how-visual">
+        <img src="/landing-stockroom.webp" alt="" width="960" height="1200" loading="lazy" />
+        <ol className="hero-workflow" aria-label={t("Dijital işlem akışı")}>
+          <li>{t("Kontrol")}</li><li>{t("Karar")}</li><li>{t("Kayıt")}</li>
+        </ol>
+      </div>
+      <div className="how-copy">
+        <p className="section-kicker">{t("Nasıl çalışır")}</p>
+        <h2 id="how-title">{t("Üç adımda mağaza operasyonu")}</h2>
+        <ol className="how-steps">
+          {steps.map((step, index) => <li key={step.title}>
+            <span className="how-number" aria-hidden="true">{index + 1}</span>
+            <div><h3>{t(step.title)}</h3><p>{t(step.text)}</p></div>
+          </li>)}
+        </ol>
+        <a className="how-link" href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <LandingVideo />
+    <ProductJourney />
+    <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />
   </main>
-  <footer className="wrap site-footer">
-    <strong>MuTerminal</strong>
-    <span>{t("Pilot uygulama")}</span>
+  <footer className="site-footer">
+    <div className="wrap site-footer-inner">
+      <div><strong>MuTerminal</strong> <span>{t("Pilot uygulama")}</span></div>
+      <nav aria-label={t("Alt menü")}>
+        <a href="/pricing">{t("Fiyatlar")}</a>
+        <a href={traceHref}>MU TRACE</a>
+        <a href="/mobil">{t("Mobil")}</a>
+        <a href="#admin-giris">{t("Giriş yap")}</a>
+      </nav>
+    </div>
   </footer>
-
   </>;
 }
