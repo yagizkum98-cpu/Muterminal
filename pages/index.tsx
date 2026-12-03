@@ -5,7 +5,6 @@ import Head from 'next/head';
 import { useEffect, useState, type MouseEvent } from 'react';
 import ProductJourney from '../components/ProductJourney';
 import LandingVideo from '../components/LandingVideo';
-import ModuleRoadmap from '../components/ModuleRoadmap';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
 import LoginChallenge from '../components/LoginChallenge';
 import { isPanel, loginTitles, type PanelRole } from '../server/panels';
@@ -68,36 +67,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
     contactStatus: typeof query.iletisim === 'string' && Object.hasOwn(contactNotices, query.iletisim) ? query.iletisim as ContactStatus : null } };
 };
 
-const roadmapHash = /^#(moduller|asama-[0-9]|izlenebilirlik-ve-mobil)$/;
 const loginHash = /^#admin-giris$/;
-
-/** A landing section that opens from its header tab (or a link to its anchor) and closes again. */
-function useFold(anchor: string, pattern: RegExp, initiallyOpen = false) {
-  const [open, setOpen] = useState(initiallyOpen);
-  useEffect(() => {
-    const openFromHash = () => { if (pattern.test(location.hash)) setOpen(true); };
-    openFromHash();
-    window.addEventListener('hashchange', openFromHash);
-    return () => window.removeEventListener('hashchange', openFromHash);
-  }, [pattern]);
-  useEffect(() => {
-    if (open && pattern.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' });
-  }, [open, pattern]);
-  function toggle(event: MouseEvent<HTMLElement>) {
-    event.preventDefault();
-    const next = !open;
-    setOpen(next);
-    history.replaceState(null, '', next ? `#${anchor}` : location.pathname + location.search);
-    if (next) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }));
-  }
-  return [open, toggle] as const;
-}
 
 export default function Landing({ role, loginTitle, error, passwordChanged, challenge, handoff, mobile, apkUrl, dockAvailable, scanAvailable, contactStatus, loginRequested }: Props) {
   const t = useTranslate();
   const mobileParam = mobile ? '&mobil=1' : '';
-  // The roadmap and the contact form stay folded away until their tab opens them.
-  const [roadmapOpen, toggleRoadmap] = useFold('moduller', roadmapHash);
   // The login card opens only for defined panel accounts (panel links and redirects). The contact form stays
   // hidden until the Görüşelim or İletişime geç button opens it as a dialog.
   const [loginOpen, setLoginOpen] = useState(loginRequested);
@@ -151,7 +125,6 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       <nav className="site-nav" aria-label={t("Ana menü")}>
         <a href="#nasil-calisir">{t("Nasıl çalışır")}</a>
         <a href="#video-anlatim">{t("Video")}</a>
-        <a href="#moduller" onClick={toggleRoadmap} aria-expanded={roadmapOpen} aria-controls="yol-haritasi">{t("Yol haritası")}</a>
         <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
       </nav>
       <div className="header-tools">
@@ -250,10 +223,6 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       </div>
     </section>
     <ProductJourney />
-    <div id="yol-haritasi" hidden={!roadmapOpen}>
-      {roadmapOpen && <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />}
-      {roadmapOpen && <p className="wrap roadmap-close"><button type="button" className="button" onClick={toggleRoadmap}>{t("Yol haritasını kapat")}</button></p>}
-    </div>
   </main>
   <footer className="site-footer">
     <div className="wrap footer-talk">
