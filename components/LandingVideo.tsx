@@ -23,12 +23,8 @@ export default function LandingVideo() {
     requestAnimationFrame(() => video.focus({ preventScroll: true }));
   }
 
-  return <section className="wrap video-section" id="video-anlatim" aria-labelledby="video-title">
-    <div className="video-showcase">
-      <header className="video-heading">
-        <h2 id="video-title">{t("MuTerminal video anlatımı")}</h2>
-        <time className="video-duration" dateTime="PT32S" aria-label={t("32 saniye")}>0:32</time>
-      </header>
+  // Shown beside the hero text: one simple video area instead of a separate video section.
+  return <figure className="hero-video" id="video-anlatim" aria-labelledby="video-title">
       <div className="video-frame">
         <div className="video-player">
           <video ref={player} className="intro-video" controls playsInline preload="none" inert={showCover}
@@ -42,6 +38,9 @@ export default function LandingVideo() {
           </button>}
         </div>
       </div>
-    </div>
-  </section>;
+      <figcaption className="video-heading">
+        <span id="video-title">{t("MuTerminal'i 32 saniyede izleyin")}</span>
+        <time className="video-duration" dateTime="PT32S" aria-label={t("32 saniye")}>0:32</time>
+      </figcaption>
+  </figure>;
 }

@@ -162,7 +162,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
   </header>
   <main>
     <section className="hero-surface" aria-labelledby="hero-title">
-      <div className={loginOpen ? 'wrap hero' : 'wrap hero hero-solo'}>
+      <div className="wrap hero">
         <div className="hero-copy">
           <p className="eyebrow">{t("Mağaza operasyonları")}</p>
           <h1 id="hero-title">{t("Operasyon kayıtları ve ürün kararları tek yerde")}</h1>
@@ -173,7 +173,6 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
             <li>{t("Masaüstünde ve mobilde çalışır")}</li>
           </ul>
           <div className="hero-actions">
-            <a className="button hero-secondary" href="#video-anlatim">{t("Videoyu izle")}</a>
             {apkUrl && !mobile && <a className="button hero-secondary" href={apkUrl} download="muterminal.apk">{t("Android APK indir")}</a>}
           </div>
         </div>
@@ -202,6 +201,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
           </div>
           <p className="login-switch"><a href="#goruselim" onClick={show(false)}>{t("Hesabınız yok mu? Görüşelim")}</a></p>
         </section>}
+        {!loginOpen && <LandingVideo />}
       </div>
     </section>
     {contactOpen && <div className="talk-overlay" onClick={event => { if (event.target === event.currentTarget) closeContact(); }}>
@@ -249,7 +249,6 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         <a className="how-link" href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <LandingVideo />
     <ProductJourney />
     <div id="yol-haritasi" hidden={!roadmapOpen}>
       {roadmapOpen && <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />}
@@ -262,7 +261,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       <a className="button footer-talk-button" href="#goruselim" onClick={show(false)}>{t("İletişime geç")} <span aria-hidden="true">→</span></a>
     </div>
     <div className="wrap site-footer-inner">
-      <div><strong>MuTerminal</strong> <span>{t("Pilot uygulama")}</span></div>
+      <div>{t("Telif Hakkı")} © 2026 - <strong>MuTerminal</strong></div>
       <nav aria-label={t("Alt menü")}>
         <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
         <a href="/mobil">{t("Mobil")}</a>
