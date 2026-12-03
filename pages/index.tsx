@@ -130,7 +130,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         <a href="#nasil-calisir">{t("Nasıl çalışır")}</a>
         <a href="#avantajlar">{t("Avantajlar")}</a>
         <a href="#video-anlatim">{t("Video")}</a>
-        <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
+        <a href="/pricing#paketler">{t("Fiyatlandırma")}</a>
       </nav>
       <div className="header-tools">
         <LanguagePicker />
@@ -238,7 +238,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
     <div className="wrap site-footer-inner">
       <div>{t("Telif Hakkı")} © 2026 - <strong>MuTerminal</strong></div>
       <nav aria-label={t("Alt menü")}>
-        <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
+        <a href="/pricing#paketler">{t("Fiyatlandırma")}</a>
         <a href="/mobil">{t("Mobil")}</a>
         <a href="#goruselim" onClick={show(false)}>{t("Görüşelim")}</a>
         <a href={`/?panel=admin${mobileParam}#admin-giris`} onClick={show(true)}>{t("Panel girişi")}</a>
