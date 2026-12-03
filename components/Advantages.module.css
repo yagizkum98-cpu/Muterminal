@@ -1,0 +1,37 @@
+.section { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.heading { margin-bottom: clamp(1.2rem, 3vw, 2rem); text-align: center; }
+.heading h2 { margin: .3rem 0 0; font-size: clamp(1.8rem, 3.6vw, 2.7rem); letter-spacing: -.05em; line-height: 1.1; }
+.kicker { margin: 0; color: #126847; font-size: .8rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); grid-auto-rows: 1fr;
+  gap: clamp(.75rem, 1.6vw, 1.1rem); margin: 0; padding: 0; list-style: none;
+}
+.card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .45rem; min-height: 12.5rem;
+  padding: 1.3rem 1.25rem; border: 1px solid #dce7e0; border-radius: 1.1rem; background: #fff;
+  box-shadow: 0 .4rem 1.2rem #15382d0d; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: .25rem;
+  background: linear-gradient(90deg, #126847, #8fe0b0, #c5f48c); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s ease;
+}
+.card:hover { transform: translateY(-6px); border-color: #a5d9bb; box-shadow: 0 1rem 2rem #15382d1f; }
+.card:hover::before { transform: scaleX(1); }
+.card:hover .icon { transform: scale(1.12) rotate(-6deg); background: #c5f48c; }
+.icon {
+  display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: .9rem; background: #e5f2eb;
+  font-size: 1.5rem; transition: transform .3s ease, background .3s ease;
+}
+.card h3 { margin: .35rem 0 0; font-size: 1.05rem; letter-spacing: -.02em; line-height: 1.25; color: #18352d; }
+.card p { margin: 0; color: #486558; font-size: .92rem; line-height: 1.55; }
+.card[data-animate] { opacity: 0; transform: translateY(24px); }
+.card[data-animate][data-visible] {
+  opacity: 1; transform: none;
+  transition: opacity .6s ease var(--delay, 0ms), transform .6s ease var(--delay, 0ms), box-shadow .25s ease, border-color .25s ease;
+}
+.card[data-animate][data-visible]:hover { transform: translateY(-6px); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::before, .icon { transition: none; }
+  .card[data-animate] { opacity: 1; transform: none; }
+}

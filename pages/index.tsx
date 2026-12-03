@@ -5,6 +5,7 @@ import Head from 'next/head';
 import { useEffect, useState, type MouseEvent } from 'react';
 import ProductJourney from '../components/ProductJourney';
 import LandingVideo from '../components/LandingVideo';
+import Advantages from '../components/Advantages';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
 import LoginChallenge from '../components/LoginChallenge';
 import { isPanel, loginTitles, type PanelRole } from '../server/panels';
@@ -124,6 +125,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       </a>
       <nav className="site-nav" aria-label={t("Ana menü")}>
         <a href="#nasil-calisir">{t("Nasıl çalışır")}</a>
+        <a href="#avantajlar">{t("Avantajlar")}</a>
         <a href="#video-anlatim">{t("Video")}</a>
         <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
       </nav>
@@ -222,6 +224,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         <a className="how-link" href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>
       </div>
     </section>
+    <Advantages />
     <ProductJourney />
   </main>
   <footer className="site-footer">
