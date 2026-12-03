@@ -426,3 +426,7 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .hero-video .video-heading { max-width: none; margin: .7rem .3rem .2rem; font-weight: 650; font-size: .95rem; }
 .hero:has(.hero-video) { grid-template-columns: minmax(0, 1fr) minmax(20rem, 34rem); }
 @media (max-width: 52rem) { .hero:has(.hero-video) { grid-template-columns: minmax(0, 1fr); } }
+/* Nasıl çalışır: square mascot visual */
+.how-visual:has(img[src="/muterminal-maskot.webp"]) { aspect-ratio: 1; height: auto; background: #0b1f18; }
+.how-visual img[src="/muterminal-maskot.webp"] { object-fit: cover; object-position: center; }
+@media (max-width: 52rem) { .how-visual:has(img[src="/muterminal-maskot.webp"]) { aspect-ratio: 1; max-width: 32rem; margin-inline: auto; } }
