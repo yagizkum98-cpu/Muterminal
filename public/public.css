@@ -328,3 +328,42 @@ a { color: var(--forest); text-underline-offset: .18em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+.roadmap-close { margin: 0 auto; padding-bottom: clamp(2rem, 4vw, 3rem); text-align: center; }
+.modules-overview { padding-bottom: 1.25rem; }
+
+/* Contact */
+.contact-section {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start; padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.contact-copy h2 { margin: 0 0 .8rem; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -.05em; }
+.contact-copy p:last-child { margin: 0; color: var(--muted); line-height: 1.65; max-width: 42ch; }
+.contact-form {
+  display: grid; gap: .8rem; padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--line);
+  border-radius: 1.1rem; background: var(--paper); box-shadow: 0 .75rem 2rem #15382d0d;
+}
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.contact-form label { display: grid; gap: .35rem; font-size: .88rem; font-weight: 650; }
+.contact-form :is(input, select, textarea) {
+  min-width: 0; width: 100%; padding: .62rem .72rem; border: 1px solid #a9bfb2; border-radius: .55rem;
+  color: var(--ink); font: inherit; font-weight: 400; background: var(--paper);
+}
+.contact-form textarea { resize: vertical; min-height: 7rem; }
+.contact-form .button { justify-self: start; }
+.contact-note { margin: 0; color: var(--muted); font-size: .82rem; }
+.contact-success { margin: 0; padding: .625rem .875rem; border-radius: .5rem; color: #124c39; background: var(--mint); font-weight: 600; }
+.contact-form .login-error { margin: 0; }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 52rem) {
+  .contact-section { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 36rem) {
+  .contact-fields { grid-template-columns: minmax(0, 1fr); }
+}
+.contact-close {
+  margin-top: 1.1rem; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: .55rem;
+  background: var(--paper); color: var(--forest); font: inherit; font-weight: 650; cursor: pointer;
+}
+.contact-close:hover { background: var(--pale); }
+.contact-form .contact-consent { display: flex; align-items: flex-start; gap: .5rem; font-weight: 500; line-height: 1.45; }
+.contact-form .contact-consent input { width: auto; margin-top: .2rem; flex: none; }

@@ -39,6 +39,34 @@ CREATE TABLE IF NOT EXISTS subscription_stores (
   order_id uuid NOT NULL REFERENCES subscription_orders(id)
 );
 CREATE INDEX IF NOT EXISTS subscription_stores_order_idx ON subscription_stores (order_id);
+ALTER TABLE subscription_orders ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'paid';
+ALTER TABLE subscription_orders ADD COLUMN IF NOT EXISTS requested_selection jsonb;
+CREATE TABLE IF NOT EXISTS subscription_payments (
+  id uuid PRIMARY KEY,
+  order_id uuid NOT NULL REFERENCES subscription_orders(id),
+  amount_kurus integer NOT NULL CHECK (amount_kurus > 0),
+  reference text NOT NULL UNIQUE,
+  period text NOT NULL,
+  paid_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  recorded_by text NOT NULL
+);
+CREATE INDEX IF NOT EXISTS subscription_payments_order_idx ON subscription_payments (order_id);
+CREATE INDEX IF NOT EXISTS subscription_payments_paid_idx ON subscription_payments (paid_at);
+-- Payments recorded before the payments ledger existed.
+INSERT INTO subscription_payments (id, order_id, amount_kurus, reference, period, paid_at, recorded_by)
+  SELECT id, id, amount_kurus, payment_reference, selection->>'period', approved_at, COALESCE(approved_by, '')
+  FROM subscription_orders WHERE payment_reference IS NOT NULL AND approved_at IS NOT NULL
+ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS business_expenses (
+  id uuid PRIMARY KEY,
+  spent_on date NOT NULL,
+  category text NOT NULL,
+  description text NOT NULL,
+  amount_kurus integer NOT NULL CHECK (amount_kurus > 0),
+  created_by text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS business_expenses_spent_idx ON business_expenses (spent_on);
 
 CREATE TABLE IF NOT EXISTS store_operation_settings (
   store_id text PRIMARY KEY,
@@ -444,3 +472,15 @@ UPDATE products p SET document = p.document - 'proposal'
 FROM legacy l
 WHERE p.id = l.id AND p.document->'proposal' = l.proposal
   AND EXISTS (SELECT 1 FROM copied c WHERE c.id = md5('mu-trace-legacy:' || (l.proposal->>'id'))::uuid);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id uuid PRIMARY KEY,
+  name text NOT NULL,
+  phone text NOT NULL DEFAULT '',
+  email text NOT NULL,
+  topic text NOT NULL,
+  message text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  read_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS contact_messages_recent_idx ON contact_messages (created_at DESC);

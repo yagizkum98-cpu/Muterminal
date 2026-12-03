@@ -3,7 +3,7 @@ const { promisify } = require('node:util');
 const { operations, saleApproval, assessments, crossDock, hotSale, recipeControl, recipeCompliance } = require('../operations.cjs');
 const { CatalogError, catalogDetails, readCatalogCsv } = require('./pilot-catalog.cjs');
 
-function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions) {
+function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact) {
   const { Table, newRecordId, createSession, findSession, deleteSession, revokeSessions, ensureSchema, transaction, query } = database;
   const { createChallenge, challengeImage, verifyChallenge, allowLoginRequest } = challenge;
   const records = new Table('products');
@@ -142,6 +142,16 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     return account?.builtIn && account.roles.includes('admin');
   }
 
+  // Built-in platform admins (tester / super admin and the owner) enter everywhere. Every other account
+  // needs an active package or free trial; otherwise it is sent to the pricing page.
+  async function packageAccess(account) {
+    if (canSignInToWarehouse(account)) return { subscription: undefined, blocked: null };
+    const subscription = await subscriptions.storeSubscription(account.storeId);
+    if (!subscription) return { subscription, blocked: 'paket' };
+    if (!subscription.active) return { subscription, blocked: subscription.trial ? 'deneme' : 'sure' };
+    return { subscription, blocked: null };
+  }
+
   async function getSession(request, panel) {
     const token = sessionToken(request);
     if (!token) return;
@@ -165,9 +175,9 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const account = await activeAccount(stored.payload.email);
     if (account && stored.credential_tag === credentialTag(account)) {
       if (canSignInToWarehouse(account)) return pilotPanelSession(account, stored.payload, panel);
-      const subscription = await subscriptions.storeSubscription(account.storeId);
-      if (subscription && (!subscription.active || (panel === 'trace' && subscription.plan !== 'business'))) return;
-      return subscription ? { ...stored.payload, subscription, canApprove: stored.payload.canApprove && subscription.plan !== 'start' } : stored.payload;
+      const { subscription, blocked } = await packageAccess(account);
+      if (blocked || (panel === 'trace' && subscription.plan !== 'business')) return;
+      return { ...stored.payload, subscription, canApprove: stored.payload.canApprove && subscription.plan !== 'start' };
     }
   }
 
@@ -242,6 +252,11 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       if (path === '/api/subscription-requests' && method === 'POST') {
         requireSameOrigin(request);
         await submitSubscriptionRequest(request, response);
+        return;
+      }
+      if (path === '/api/contact-messages' && method === 'POST') {
+        requireSameOrigin(request);
+        await submitContactMessage(request, response);
         return;
       }
       if (path === '/api/notifications/dispatch' && (method === 'GET' || method === 'POST')) {
@@ -484,8 +499,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       redirect(response, loginDestination(chosenPanel, requestId, 'yetki', mobile));
       return;
     }
-    const subscription = await subscriptions.storeSubscription(account.storeId);
-    if (subscription && !subscription.active) return redirect(response, loginDestination(chosenPanel, null, 'abonelik', mobile));
+    const { blocked } = await packageAccess(account);
+    if (blocked) return redirect(response, `/pricing?erisim=${blocked}#paketler`);
     let destination = mobile ? '/mobil' : `/${role}`;
     if (scanEnabled({ email: account.email, canSwitchPanels: canSignInToWarehouse(account) })) {
       if (role === 'staff' && !mobile) destination = '/staff/scan';
@@ -548,8 +563,9 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (!role || !await matchesPassword(account, password)) {
       return redirect(response, `/trace?giris=${validTracePassword ? 'yetki' : 'bilgi'}${returnParams}`);
     }
-    const subscription = await subscriptions.storeSubscription(account.storeId);
-    if (subscription && (!subscription.active || subscription.plan !== 'business')) {
+    const { subscription, blocked } = await packageAccess(account);
+    if (blocked) return redirect(response, `/pricing?erisim=${blocked}#paketler`);
+    if (subscription && subscription.plan !== 'business') {
       return redirect(response, `/trace?giris=yetki${returnParams}`);
     }
     if (warehouse) {
@@ -585,6 +601,20 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     return product.storeId ?? pilotStore.id;
   }
 
+  // Landing page contact form. A hidden "website" field catches simple bots; the login rate limit applies.
+  async function submitContactMessage(request, response) {
+    if (request.headers['content-type']?.split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
+      throw new RequestError(415, 'İletişim formunu kullanın.');
+    }
+    const fields = new URLSearchParams(await readBody(request, 8_192));
+    if (fields.get('website')) return redirect(response, '/?iletisim=gonderildi#goruselim');
+    if (!await allowLoginRequest(request, 'attempt')) return redirect(response, '/?iletisim=limit#goruselim');
+    const input = fields.get('kvkk') === '1' ? contact.contactInput(fields) : null;
+    if (!input) return redirect(response, '/?iletisim=hata#goruselim');
+    await contact.saveContactMessage(input);
+    return redirect(response, '/?iletisim=gonderildi#goruselim');
+  }
+
   async function submitSubscriptionRequest(request, response) {
     if (request.headers['content-type']?.split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
       throw new RequestError(415, 'Başvuru formunu kullanın.');
@@ -597,6 +627,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (type === 'subscription' && !selection) return redirect(response, '/pricing');
     const destination = selection ? subscriptions.subscriptionSelectionHref('/register', selection) + '&'
       : type === 'enterprise' ? '/register?enterprise=1&' : '/register?';
+    if (fields.get('kvkk') !== '1') return redirect(response, destination + 'error=kvkk');
     const company = fields.get('company')?.trim() ?? '';
     const email = fields.get('email')?.trim().toLowerCase() ?? '';
     if (!company || company.length > 120 || company.includes('\u0000') || email.length > 160 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email) || email.includes('\u0000')) {
@@ -605,12 +636,19 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (!await verifyChallenge(fields.get('challengeId'), fields.get('challengeAnswer'))) {
       return redirect(response, destination + 'error=verification');
     }
-    if (selection) {
+    if (selection || type === 'trial') {
       const managerName = fields.get('managerName')?.trim() ?? '';
       const password = fields.get('password');
       if (email.length > 100 || !managerName || managerName.length > 100 || managerName.includes('\u0000') ||
         !password || password.length < 8 || password.length > 128 || !password.trim()) {
         return redirect(response, destination + 'error=validation');
+      }
+      const existingOrder = selection && await subscriptions.orderIdForEmail(email);
+      if (existingOrder) {
+        const account = await activeAccount(email);
+        if (!account || !await matchesPassword(account, password)) return redirect(response, destination + 'error=existing');
+        await subscriptions.requestPackageChange(existingOrder, selection);
+        return redirect(response, `${destination}sent=1&order=${existingOrder}&upgrade=1`);
       }
       if (accounts.has(email) || [testerEmail, warehouseEmail, auditorEmail].includes(email) ||
         await users.findOne({ _id: email }) || await traceAccess.activeTraceAccount(email)) {
@@ -618,7 +656,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       }
       let id;
       try {
-        id = await subscriptions.submitSubscriptionOrder({ email, company, managerName, credentials: await passwordCredentials(password), selection });
+        id = await subscriptions.submitSubscriptionOrder({ email, company, managerName, credentials: await passwordCredentials(password),
+          selection: selection ?? subscriptions.trialSelection, kind: selection ? 'paid' : 'trial' });
       } catch (error) {
         if (error.code === '23505') return redirect(response, destination + 'error=existing');
         throw error;
@@ -781,10 +820,9 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     }
     if (request.method !== 'POST') throw new RequestError(404, 'Yönetim işlemi bulunamadı.');
     const body = await readJson(request);
-    if (path === '/api/admin/subscription-orders/approve') {
-      if (!subscriptions.mayManagePaidSubscriptions(session)) throw new RequestError(403, 'Abonelik onay yetkisi gerekir.');
-      if (body.confirmed !== true) throw new RequestError(400, 'Ödeme kaydını doğrulayın.');
-      await subscriptions.approveSubscriptionOrder(body.id, body.reference, body.amount, session.email);
+    if (['/api/admin/subscription-orders/', '/api/admin/expenses', '/api/admin/contact-messages/'].some(prefix => path.startsWith(prefix))) {
+      if (!subscriptions.mayManagePaidSubscriptions(session)) throw new RequestError(403, 'Süper admin yetkisi gerekir.');
+      if (!await subscriptions.handleSuperAdminAction(path, body, session.email)) throw new RequestError(404, 'Yönetim işlemi bulunamadı.');
     } else if (path === '/api/admin/stores') {
       const name = requiredText(body, 'name', 'Mağaza adı', 100);
       const id = requiredText(body, 'id', 'Mağaza kodu', 50).toLowerCase();
@@ -1745,8 +1783,9 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (path.startsWith('/api/manager/')) return handleManagerAccounts(request, response, path, session);
     if (request.method === 'GET' && path === '/api/operations') {
       json(response, 200, Object.fromEntries(Object.entries(operations).map(([type, operation]) => [
-        type, (type === crossDock && !crossDockEnabled()) || !subscriptions.subscriptionAllowsOperation(session.subscription?.plan, type)
-          ? { ...operation, disabled: true } : operation,
+        type, type === crossDock && (!crossDockEnabled() || session.subscription) ? { ...operation, disabled: true }
+          : !subscriptions.subscriptionAllowsOperation(session.subscription?.plan, type)
+            ? { ...operation, disabled: true, locked: true, requiredPlan: subscriptions.requiredPlanForOperation(type) } : operation,
       ])));
       return;
     }

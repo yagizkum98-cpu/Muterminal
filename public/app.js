@@ -1497,6 +1497,9 @@ async function start() {
     $('modules').insertAdjacentHTML('beforeend', '<button type="button" data-module="scan-lite">MuScan Lite</button><button type="button" data-module="approval-lite">MuApproval Lite</button>');
     $('modules').insertAdjacentHTML('beforeend', options.filter(([, operation]) => !operation.disabled).map(([id, operation]) => (
       `<button type="button" class="operation-tab" data-module="${escapeHtml(id)}">${escapeHtml(t(operation.title))}</button>`
+    )).join('') + options.filter(([, operation]) => operation.locked).map(([, operation]) => (
+      // Features outside the package stay visible with a lock; the upgrade dialog explains how to open them.
+      `<button type="button" class="operation-tab locked-tab" data-locked-feature="${escapeHtml(t(operation.title))}" data-locked-plan="${escapeHtml(operation.requiredPlan)}" aria-haspopup="dialog">${escapeHtml(t(operation.title))}<span class="lock-badge">${escapeHtml(operation.requiredPlan)}</span></button>`
     )).join('') + `<button type="button" data-module="history">${panel.role === 'staff' ? t("Kendi İşlem Geçmişim") : t("Karar Geçmişi")}</button>`);
     if (panel.role === 'admin') {
       $('user-job-title').innerHTML = staffJobTitleOptions();

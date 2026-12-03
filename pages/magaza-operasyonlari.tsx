@@ -2,12 +2,13 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import LanguagePicker, { useTranslate } from '../components/LanguagePicker';
 import StoreOperations from '../components/StoreOperations';
+import UpgradeDialog from '../components/UpgradeDialog';
 import { languageFromCookie } from '../lib/language';
 import { getSession } from '../server/application';
 import { mobileStaffState } from '../server/mobile-access';
 import { isPanel, panelTitles, type PanelRole } from '../server/panels';
 
-interface Props { role: PanelRole; mobile: boolean }
+interface Props { role: PanelRole; mobile: boolean; subscribed: boolean }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req, res }) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -23,10 +24,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
   if (!isPanel(session.role)) {
     return { redirect: { destination: mobile ? '/mobil' : '/trace', permanent: false } };
   }
-  return { props: { role: session.role, mobile, language: languageFromCookie(req.headers.cookie) } };
+  return { props: { role: session.role, mobile, subscribed: Boolean(session.subscription), language: languageFromCookie(req.headers.cookie) } };
 };
 
-export default function StoreOperationsPage({ role, mobile }: Props) {
+export default function StoreOperationsPage({ role, mobile, subscribed }: Props) {
   const t = useTranslate();
   const title = t('Mağaza operasyonları');
   return <>
@@ -47,6 +48,7 @@ export default function StoreOperationsPage({ role, mobile }: Props) {
         </div>
       </div>
     </header>
-    <StoreOperations role={role} mobile={mobile} />
+    <StoreOperations role={role} mobile={mobile} showLocked={subscribed} />
+    {subscribed && <UpgradeDialog canUpgrade={role === 'manager'} />}
   </>;
 }

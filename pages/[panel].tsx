@@ -4,6 +4,7 @@ import ReportDownload from '../components/ReportDownload';
 import NotificationSettings from '../components/NotificationSettings';
 import ScanLite from '../components/ScanLite';
 import EvidenceFields from '../components/EvidenceFields';
+import UpgradeDialog, { LockedFeature } from '../components/UpgradeDialog';
 import { languageFromCookie } from '../lib/language';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
@@ -15,7 +16,7 @@ import { mobileStaffState } from '../server/mobile-access';
 import { mayManagePaidSubscriptions } from '../server/subscription-access';
 
 interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean; showSubscriptions: boolean;
-  subscription: { plan: string; seats: number } | null }
+  subscription: { plan: string; seats: number; trial: boolean; expiresAt: string | null } | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
   const panel = params?.panel;
@@ -34,7 +35,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   if (destination) return { redirect: { destination, permanent: false } };
   return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: session?.canSwitchPanels === true,
     showSubscriptions: mayManagePaidSubscriptions(session),
-    subscription: session?.subscription ? { plan: session.subscription.plan, seats: session.subscription.seats } : null,
+    subscription: session?.subscription ? { plan: session.subscription.plan, seats: session.subscription.seats,
+      trial: session.subscription.trial === true, expiresAt: session.subscription.expiresAt ?? null } : null,
     language: languageFromCookie(req.headers.cookie) } };
 };
 
@@ -71,12 +73,14 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         <button type="button" data-module="mudecision" aria-pressed="true">MuDecision</button>
       </nav>
       <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}</a>
-      {showSubscriptions && <a className="workspace-addon" href="/admin/subscriptions">{t('Abonelik başvuruları')}</a>}
+      {showSubscriptions && <a className="workspace-addon" href="/admin/subscriptions">{t('Süper admin paneli')}</a>}
       <details className="workspace-links">
         <summary>{t('Bağlantılar')}</summary>
         <nav aria-label={t('Bağlantılar')}>
           {mobile && <a href="/mobil">{t('Mobil ana ekran')}</a>}
-          {(!subscription || subscription.plan === 'business') && <a href={mobile ? '/trace?mobil=1' : '/trace'}>{t('MU TRACE · Ürün izlenebilirliği')}</a>}
+          {(!subscription || subscription.plan === 'business') ? <a href={mobile ? '/trace?mobil=1' : '/trace'}>{t('MU TRACE · Ürün izlenebilirliği')}</a>
+            : <a href="/pricing#paketler" className="locked-link" data-locked-feature="MU TRACE" data-locked-plan="MuBusiness">
+              {t('MU TRACE · Ürün izlenebilirliği')} <span className="lock-badge">MuBusiness</span></a>}
           {canSwitchPanels && <>
             {role !== 'admin' && <a href={mobile ? '/admin?mobil=1' : '/admin'}>Admin</a>}
             {role !== 'manager' && <a href={mobile ? '/manager?mobil=1' : '/manager'}>{t('Yönetici')}</a>}
@@ -89,6 +93,11 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
       </details>
     </aside>
     <div className="workspace-body">
+    {subscription?.trial && subscription.expiresAt && <p className="trial-notice" role="status">
+      {t('Ücretsiz deneme {date} tarihinde bitiyor. Sonrasında paket ücretlendirmesi başlar.', {
+        date: new Date(subscription.expiresAt).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }) })}{' '}
+      <a href="/pricing#paketler">{t('Paketleri gör')}</a>
+    </p>}
     <section className="department-picker" aria-labelledby="departments-title">
       <div className="department-heading">
         <h2 id="departments-title">{t("Reyonlar")}</h2>
@@ -307,6 +316,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         <p id="stock-preview" role="status" hidden></p>
         <label id="expired-field"><input id="expired" name="expired" type="checkbox" />{" " + t("Son kullanma tarihi geçmiş")}</label>
         <div hidden={!evidenceAvailable}><EvidenceFields prefix="entry" /></div>
+        {!evidenceAvailable && <LockedFeature feature={t('Fotoğraflı kanıt')} plan="MuPro" />}
         <p><button type="submit" id="save-product">{t("Ürünü kaydet")}</button> <button type="button" className="secondary" id="cancel-edit" hidden>{t("Vazgeç")}</button></p>
       </form>
       <p id="product-status" className="status" role="status"></p>
@@ -347,6 +357,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         <label htmlFor="reason">{t("Karar gerekçesi")}</label>
         <textarea id="reason" name="reason" placeholder={t("Kontrol sonucu ve gerekçe")} maxLength={1000} required></textarea>
         <div hidden={!evidenceAvailable}><EvidenceFields prefix="decision" /></div>
+        {!evidenceAvailable && <LockedFeature feature={t('Fotoğraflı kanıt')} plan="MuPro" />}
         <label id="proposal-field" hidden><input id="submit-as-proposal" type="checkbox" />{" " + t("Onaya gönder")}</label>
         <p><button type="submit">{t("Kararı kaydet")}</button> <small>{t("Karar kayıtları ERP stok durumunu değiştirmez.")}</small></p>
         <p id="decision-status" className="status" role="status"></p>
@@ -376,6 +387,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
     </aside>}
     </div>
   </main>
+  {subscription && <UpgradeDialog canUpgrade={role === 'manager'} />}
   <footer>
     <strong>MuTerminal CORE</strong>
     <span>{t("Pilot uygulama")}</span>

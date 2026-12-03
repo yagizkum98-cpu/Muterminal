@@ -9,15 +9,25 @@ import VatPrice from '../components/VatPrice';
 
 const initialSelection: SubscriptionSelection = { plan: 'core', period: 'monthly', stores: 1, modules: [] };
 
-export const getServerSideProps: GetServerSideProps<{ selection: SubscriptionSelection }> = async ({ query }) =>
-  ({ props: { selection: parseSubscriptionSelection(query) ?? initialSelection } });
+const accessNotices = {
+  paket: 'Panellere giriş için aktif bir paket gerekir. Ücretsiz denemeye başvurun veya bir paket seçin.',
+  deneme: 'Ücretsiz deneme süreniz doldu. Devam etmek için bir paket seçin; ödeme doğrulandığında erişiminiz açılır.',
+  sure: 'Paket süreniz doldu. Yenilemek için paketinizi seçin; ödeme doğrulandığında erişiminiz açılır.',
+} as const;
+
+type Props = { selection: SubscriptionSelection; notice: string | null };
+
+export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) => {
+  const key = typeof query.erisim === 'string' && Object.hasOwn(accessNotices, query.erisim) ? query.erisim as keyof typeof accessNotices : null;
+  return { props: { selection: parseSubscriptionSelection(query) ?? initialSelection, notice: key ? accessNotices[key] : null } };
+};
 
 function PeriodPrice({ monthlyRate, period }: { monthlyRate: number; period: BillingPeriod }) {
   const amount = subscriptionTotals(monthlyRate)[period];
-  return <VatPrice label={billingPeriods[period]} net={amount.net} gross={amount.gross} />;
+  return <VatPrice label={billingPeriods[period]} net={amount.net} />;
 }
 
-export default function PricingPage({ selection }: { selection: SubscriptionSelection }) {
+export default function PricingPage({ selection, notice }: Props) {
   const [planId, setPlanId] = useState<PlanId>(selection.plan);
   const [period, setPeriod] = useState<BillingPeriod>(selection.period);
   const [stores, setStores] = useState(String(selection.stores));
@@ -26,19 +36,20 @@ export default function PricingPage({ selection }: { selection: SubscriptionSele
   const quantity = Math.min(maxSubscriptionStores, Math.max(1, Math.trunc(Number(stores) || 1)));
   const checkout = subscriptionSelectionHref('/checkout', { plan: plan.id, period, stores: quantity, modules: selected });
   return <div className={`${styles.page} ${styles.pricing}`}>
-    <Head><title>Abonelik paketleri | MuTerminal</title>
+    <Head><title>Fiyatlandırma | MuTerminal</title>
       <meta name="description" content="MuTerminal abonelik paketleri, ek modül kataloğu ve 30 günlük ücretsiz deneme başvurusu." /></Head>
     <header className={styles.top}>
       <a href="/" className={styles.brand}><img src="/muterminal-barcode-mark.svg" width="48" height="32" alt="" />MuTerminal</a>
       <nav aria-label="Sayfa bağlantıları"><a href="#ek-moduller">Ek modüller</a><a href="#abonelik-secimi">Abonelik seçimi</a><a href="/#admin-giris">Panel girişi</a></nav>
     </header>
     <main className={styles.content}>
+      {notice && <p className={styles.accessNotice} role="alert">{notice}</p>}
       <section className={styles.intro}>
         <h1>MuTerminal abonelik paketleri</h1>
-        <p>{trial.days} gün ücretsiz MuCore denemesi. {trial.stores} mağaza, {trial.seats} kullanıcı ve kartsız başvuru.</p>
+        <p>{trial.days} gün ücretsiz MuCore denemesi. {trial.stores} mağaza, {trial.seats} kullanıcı ve kartsız başvuru. Deneme bittiğinde seçtiğiniz paketle ücretlendirme başlar.</p>
         <a className={styles.primary} href="/register">Ücretsiz denemeye başvur</a>
       </section>
-      <section className={styles.planSection} aria-labelledby="plans-heading">
+      <section className={styles.planSection} id="paketler" aria-labelledby="plans-heading">
         <header className={`${styles.sectionHeading} ${styles.planControls}`}>
           <div>
             <h2 id="plans-heading">Paketler</h2>

@@ -35,7 +35,7 @@ function useChoiceLabel() {
   return (value: string) => language === 'en' && Object.hasOwn(english, value) ? english[value] : t(value);
 }
 
-export default function StoreOperations({ role, mobile }: { role: PanelRole; mobile: boolean }) {
+export default function StoreOperations({ role, mobile, showLocked = false }: { role: PanelRole; mobile: boolean; showLocked?: boolean }) {
   const t = useTranslate();
   const [context, setContext] = useState<Context>();
   const [store, setStore] = useState('');
@@ -75,12 +75,12 @@ export default function StoreOperations({ role, mobile }: { role: PanelRole; mob
     </header>
     {error && <p role="alert">{t(error)}</p>}
     {!context && !error && <p role="status">{t('Yükleniyor…')}</p>}
-    {context && store && <StoreWorkspace key={store} {...{ store, role, request }} canApprove={context.canApprove} />}
+    {context && store && <StoreWorkspace key={store} {...{ store, role, request, showLocked }} canApprove={context.canApprove} />}
   </main>;
 }
 
-function StoreWorkspace({ store, role, request, canApprove }: {
-  store: string; role: PanelRole; request: Request; canApprove: boolean;
+function StoreWorkspace({ store, role, request, canApprove, showLocked }: {
+  store: string; role: PanelRole; request: Request; canApprove: boolean; showLocked: boolean;
 }) {
   const t = useTranslate();
   const [settings, setSettings] = useState<OperationSettings>();
@@ -104,6 +104,9 @@ function StoreWorkspace({ store, role, request, canApprove }: {
         aria-pressed={current?.id === module.id}>{module.name}</button>)}
       {role !== 'staff' && <button type="button" onClick={() => setSelection('settings')}
         aria-pressed={selection === 'settings'}>{t('Mağaza ayarları')}</button>}
+      {showLocked && storeModules.filter(module => !settings.enabled[module.id]).map(module =>
+        <button key={module.id} type="button" className="locked-tab" data-locked-feature={module.name} data-locked-plan=""
+          aria-haspopup="dialog">{module.name}<span className="lock-badge">{t('Ek modül')}</span></button>)}
     </nav>
     {selection === 'settings' && role !== 'staff' ? <SettingsEditor
       {...{ role, request, path, settings, setSettings }} />

@@ -141,3 +141,11 @@
   .addon .priceLine { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .billingTrack::before { transition: none; } }
+.accessNotice { margin: 0 0 16px; padding: 12px 16px; border: 1px solid #e3cf9e; border-radius: 12px; background: #fff7e2; color: #5b4310; font-weight: 600; }
+.consentForm { display: grid; gap: 6px; margin-top: 12px; }
+.page .consent { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; font-size: .9rem; line-height: 1.45; }
+.consent input { margin-top: 3px; flex: none; }
+.consentForm .checkoutAction { justify-self: stretch; border: 0; font: inherit; cursor: pointer; }
+.legal { max-width: 70ch; line-height: 1.65; }
+.legal h1 { letter-spacing: -.04em; }
+.legal h2 { margin-top: 1.6em; font-size: 1.15rem; }
