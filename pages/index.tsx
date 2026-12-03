@@ -4,6 +4,9 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import { useEffect, useState, type MouseEvent } from 'react';
 import ProductJourney from '../components/ProductJourney';
+
+/** "Bir ürünün depo yolculuğu" is hidden for now; the component stays ready. Set to true to show it again. */
+const showProductJourney = false;
 import LandingVideo from '../components/LandingVideo';
 import Advantages from '../components/Advantages';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
@@ -221,11 +224,11 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
             <div><h3>{t(step.title)}</h3><p>{t(step.text)}</p></div>
           </li>)}
         </ol>
-        <a className="how-link" href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>
+        {showProductJourney && <a className="how-link" href="#urun-akisi">{t("Ürün akışını izle")} <span aria-hidden="true">↓</span></a>}
       </div>
     </section>
     <Advantages />
-    <ProductJourney />
+    {showProductJourney && <ProductJourney />}
   </main>
   <footer className="site-footer">
     <div className="wrap footer-talk">
