@@ -430,3 +430,18 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .how-visual:has(img[src="/muterminal-maskot.webp"]) { aspect-ratio: 1; height: auto; background: #0b1f18; }
 .how-visual img[src="/muterminal-maskot.webp"] { object-fit: cover; object-position: center; }
 @media (max-width: 52rem) { .how-visual:has(img[src="/muterminal-maskot.webp"]) { aspect-ratio: 1; max-width: 32rem; margin-inline: auto; } }
+/* Landing hero background image: darker on the text side, the product scene shows on the right */
+.hero-surface:not(.super-login) {
+  position: relative;
+  background:
+    linear-gradient(90deg, #0b2b23f2 0%, #0b2b23d9 38%, #0b2b2399 70%, #0b2b2366 100%),
+    linear-gradient(180deg, #0b2b2333 0%, #0b2b23bf 100%),
+    url("/landing-hero-bg.webp") center / cover no-repeat, var(--forest);
+}
+@media (max-width: 52rem) {
+  .hero-surface:not(.super-login) {
+    background:
+      linear-gradient(180deg, #0b2b23e6 0%, #0b2b23cc 100%),
+      url("/landing-hero-bg.webp") center / cover no-repeat, var(--forest);
+  }
+}
