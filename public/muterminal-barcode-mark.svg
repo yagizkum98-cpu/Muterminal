@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="108" height="74" viewBox="0 0 108 74">
   <defs>
     <linearGradient id="background" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#03242b"/>
-      <stop offset="1" stop-color="#013234"/>
+      <stop stop-color="#0e2a22"/>
+      <stop offset="1" stop-color="#091c17"/>
     </linearGradient>
-    <linearGradient id="bars" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#00ff87"/>
-      <stop offset="1" stop-color="#00de68"/>
+    <linearGradient id="mark" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#2cf08a"/>
+      <stop offset="1" stop-color="#14d070"/>
     </linearGradient>
   </defs>
-  <rect width="108" height="74" rx="15" fill="url(#background)"/>
-  <path fill="url(#bars)" d="
-    M17 15 Q17 11 22 11 L28 15 V58 Q27 62 22 62 Q17 62 17 58 Z
-    M32 21 Q32 18 35 20 L44 26 V42 L42 40 V52 Q41 56 37 56 Q33 56 33 52 Z
-    M46 28 L54 33 L62 28 V46 L56 50 Q54 51 52 50 L46 46 Z
-    M64 26 L73 20 Q76 18 76 21 L75 52 Q75 56 71 56 Q67 56 66 52 V40 L64 42 Z
-    M80 15 L86 11 Q91 11 91 15 V58 Q91 62 86 62 Q81 62 80 58 Z"/>
+  <rect x="1" y="1" width="106" height="72" rx="15" fill="url(#background)" stroke="#1c3d33" stroke-width="2"/>
+  <!-- outer bars -->
+  <path fill="url(#mark)" d="M18 19 Q18 12 25 12 L31 12 L31 62 L20 62 Q18 62 18 60 Z"/>
+  <path fill="url(#mark)" d="M90 19 Q90 12 83 12 L77 12 L77 62 L88 62 Q90 62 90 60 Z"/>
+  <!-- middle V -->
+  <path fill="url(#mark)" d="M34 12 L44 12 L54 27 L64 12 L74 12 L74 18 L54 46 L34 18 Z"/>
+  <!-- middle stem -->
+  <path fill="#11b862" d="M48 40 L54 48 L60 40 L60 62 L48 62 Z"/>
 </svg>
