@@ -333,3 +333,19 @@ footer strong { color: var(--ink); }
   display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 9px; background: var(--leaf);
   color: #fff; font-weight: 700; text-decoration: none;
 }
+/* Staff → branch manager information box */
+.staff-messages { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.staff-messages > summary { cursor: pointer; color: var(--leaf); font-weight: 700; }
+.staff-messages form label { margin-top: 10px; color: var(--muted); font-size: .88rem; }
+.message-count { display: inline-block; min-width: 20px; margin-inline-start: 8px; padding: 0 6px; border-radius: 999px; background: #b4541a; color: #fff; font-size: .75rem; text-align: center; }
+.message-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; max-height: 360px; overflow: auto; }
+.message-list li { padding: 10px 12px; border: 1px solid #e7eee9; border-radius: 10px; background: #f8fbf8; }
+.message-list li[data-unread] { border-color: #e3cf9e; background: #fffaf0; }
+.message-list p { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: .82rem; }
+.message-meta strong { color: var(--ink); }
+.message-empty { margin: 10px 0 0; color: var(--muted); }
+/* Staff choose the operation type inside the manual product entry */
+.entry-operations { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.entry-operations button { min-height: 34px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 650; }
+.entry-operations button[aria-pressed="true"] { border-color: var(--leaf); background: var(--leaf); color: #fff; }

@@ -7,7 +7,7 @@ export const panelTitles = {
 export type PanelRole = keyof typeof panelTitles;
 
 export const loginTitles: Record<PanelRole, string> = {
-  admin: 'Admin girişi',
+  admin: 'Firma admini girişi',
   manager: 'Yönetici girişi',
   staff: 'Personel girişi',
 };

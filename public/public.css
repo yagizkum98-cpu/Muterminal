@@ -367,3 +367,38 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .contact-close:hover { background: var(--pale); }
 .contact-form .contact-consent { display: flex; align-items: flex-start; gap: .5rem; font-weight: 500; line-height: 1.45; }
 .contact-form .contact-consent input { width: auto; margin-top: .2rem; flex: none; }
+
+/* Görüşelim: header call-to-action and the hero contact card (login opens only for panel accounts) */
+.header-tools .talk-button {
+  gap: .4rem; border: 0; border-radius: 999px; padding-inline: 1.1rem; color: #152c23;
+  background: linear-gradient(135deg, #c5f48c, #8fe0b0); box-shadow: 0 .4rem 1.1rem #12684733;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.header-tools .talk-button:hover { transform: translateY(-1px); box-shadow: 0 .6rem 1.4rem #12684744; background: linear-gradient(135deg, #d4f8a6, #a5e9c0); }
+.talk-card {
+  min-width: 0; padding: clamp(1.15rem, 3vw, 1.75rem); border-radius: 1.2rem; color: var(--ink);
+  background: var(--paper); box-shadow: 0 1.2rem 3rem #0b2b2366; border-top: .3rem solid #c5f48c;
+}
+.talk-card :focus-visible { outline-color: #ad7b24; }
+.talk-card h2 { margin: 0 0 .35rem; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.04em; line-height: 1.1; }
+.talk-lead { margin: 0 0 1rem; color: var(--muted); line-height: 1.55; }
+.talk-card .contact-form { padding: 0; border: 0; box-shadow: none; background: none; gap: .75rem; }
+.talk-card .contact-form textarea { min-height: 5.5rem; }
+.login-switch { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
+.login-switch a { color: var(--green); font-weight: 650; }
+@media (max-width: 30rem) { .talk-card .contact-fields { grid-template-columns: minmax(0, 1fr); } }
+.footer-talk {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  margin-bottom: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 2rem); border-radius: 1.1rem;
+  background: radial-gradient(ellipse at 100% 0%, #3a714f, transparent 70%), #15382d; color: #fff;
+}
+.footer-talk p { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 750; letter-spacing: -.03em; }
+.footer-talk p span { margin-inline-end: .35rem; }
+.footer-talk .footer-talk-button {
+  gap: .45rem; border: 0; border-radius: 999px; padding-inline: 1.3rem; color: #152c23;
+  background: linear-gradient(135deg, #c5f48c, #8fe0b0); box-shadow: 0 .4rem 1.1rem #0b2b2355;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.footer-talk .footer-talk-button:hover { transform: translateY(-1px); background: linear-gradient(135deg, #d4f8a6, #a5e9c0); box-shadow: 0 .6rem 1.4rem #0b2b2366; }
+.footer-talk :focus-visible { outline-color: var(--mint); }
+.site-footer .footer-talk { margin-top: 1.25rem; }

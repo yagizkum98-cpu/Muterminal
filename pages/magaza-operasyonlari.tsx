@@ -22,7 +22,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
     return { redirect: { destination: `/?panel=${panel ?? 'staff'}${mobile ? '&mobil=1' : ''}#admin-giris`, permanent: false } };
   }
   if (!isPanel(session.role)) {
-    return { redirect: { destination: mobile ? '/mobil' : '/trace', permanent: false } };
+    return { redirect: { destination: session.role === 'company' ? '/firma' : mobile ? '/mobil' : '/trace', permanent: false } };
   }
   return { props: { role: session.role, mobile, subscribed: Boolean(session.subscription), language: languageFromCookie(req.headers.cookie) } };
 };

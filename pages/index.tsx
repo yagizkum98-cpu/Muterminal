@@ -47,7 +47,7 @@ function androidApkUrl() {
   return null;
 }
 
-interface Props { role: PanelRole; loginTitle: string; error: string | null; passwordChanged: boolean; challenge: IssuedChallenge | null; handoff: string | null; mobile: boolean; apkUrl: string | null; dockAvailable: boolean; scanAvailable: boolean; contactStatus: ContactStatus | null }
+interface Props { role: PanelRole; loginTitle: string; error: string | null; passwordChanged: boolean; challenge: IssuedChallenge | null; handoff: string | null; mobile: boolean; apkUrl: string | null; dockAvailable: boolean; scanAvailable: boolean; contactStatus: ContactStatus | null; loginRequested: boolean }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req, res }) => {
   const role = isPanel(query.panel) ? query.panel : 'admin';
@@ -61,13 +61,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
   }
   catch (error) { console.error('Login challenge:', error); }
   return { props: { role, loginTitle: loginTitles[role], error, passwordChanged: query.password === 'changed', challenge,
-    handoff, mobile: query.mobil === '1', apkUrl: androidApkUrl(), dockAvailable: crossDockEnabled(),
+    handoff, mobile: query.mobil === '1',
+    loginRequested: ['panel', 'giris', 'talep', 'password', 'mobil'].some(key => typeof query[key] === 'string'), apkUrl: androidApkUrl(), dockAvailable: crossDockEnabled(),
     scanAvailable: scanEnabled(), language: languageFromCookie(req.headers.cookie),
     contactStatus: typeof query.iletisim === 'string' && Object.hasOwn(contactNotices, query.iletisim) ? query.iletisim as ContactStatus : null } };
 };
 
 const roadmapHash = /^#(moduller|asama-[0-9]|izlenebilirlik-ve-mobil)$/;
-const contactHash = /^#goruselim$/;
+const loginHash = /^#admin-giris$/;
 
 /** A landing section that opens from its header tab (or a link to its anchor) and closes again. */
 function useFold(anchor: string, pattern: RegExp, initiallyOpen = false) {
@@ -91,20 +92,36 @@ function useFold(anchor: string, pattern: RegExp, initiallyOpen = false) {
   return [open, toggle] as const;
 }
 
-export default function Landing({ role, loginTitle, error, passwordChanged, challenge, handoff, mobile, apkUrl, dockAvailable, scanAvailable, contactStatus }: Props) {
+export default function Landing({ role, loginTitle, error, passwordChanged, challenge, handoff, mobile, apkUrl, dockAvailable, scanAvailable, contactStatus, loginRequested }: Props) {
   const t = useTranslate();
   const mobileParam = mobile ? '&mobil=1' : '';
   const traceHref = mobile ? '/trace?mobil=1' : '/trace';
   // The roadmap and the contact form stay folded away until their tab opens them.
   const [roadmapOpen, toggleRoadmap] = useFold('moduller', roadmapHash);
-  const [contactOpen, toggleContact] = useFold('goruselim', contactHash, contactStatus !== null);
+  // Visitors see the Görüşelim form; the login card opens only for defined panel accounts (panel links and redirects).
+  const [loginOpen, setLoginOpen] = useState(loginRequested && contactStatus === null);
+  useEffect(() => {
+    const openFromHash = () => { if (loginHash.test(location.hash)) setLoginOpen(true); };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
+  }, []);
+  function show(login: boolean) {
+    return (event: MouseEvent<HTMLElement>) => {
+      event.preventDefault();
+      setLoginOpen(login);
+      const anchor = login ? 'admin-giris' : 'goruselim';
+      history.replaceState(null, '', `${location.pathname}${location.search}#${anchor}`);
+      requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'center' }));
+    };
+  }
   return <>
     <Head>
       <title>{t("MuTerminal | Mağaza operasyonları ve ürün kararları")}</title>
       <meta name="description" content={t("MuTerminal, mağaza operasyonlarını ve ürün kararlarını tek bir çalışma alanında bir araya getirir.")} />
       <link rel="stylesheet" href="/public.css" />
     </Head>
-  <a className="skip-link" href="#admin-giris">{t("Girişe geç")}</a>
+  <a className="skip-link" href="#hero-title">{t("İçeriğe geç")}</a>
   <header className="site-header">
     <div className="wrap site-header-inner">
       <a className="brand" href="/" aria-label={t("MuTerminal ana sayfa")}>
@@ -117,11 +134,10 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         <a href="#moduller" onClick={toggleRoadmap} aria-expanded={roadmapOpen} aria-controls="yol-haritasi">{t("Yol haritası")}</a>
         <a href="/pricing">{t("Fiyatlandırma")}</a>
         <a href={traceHref}>MU TRACE</a>
-        <a href="#goruselim" onClick={toggleContact} aria-expanded={contactOpen} aria-controls="gorusme-formu">{t("Görüşelim")}</a>
       </nav>
       <div className="header-tools">
         <LanguagePicker />
-        <a className="button" href="#admin-giris">{t("Giriş yap")}</a>
+        <a className="button talk-button" href="#goruselim" onClick={show(false)}><span aria-hidden="true">💬</span> {t("Görüşelim")}</a>
       </div>
     </div>
   </header>
@@ -133,7 +149,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
           <h1 id="hero-title">{t("Operasyon kayıtları ve ürün kararları tek yerde")}</h1>
           <p className="hero-lead">{t("MuTerminal, mağaza ekiplerinin ürün ve lot bazında operasyonları takip etmesini, manuel kararları gerekçeleriyle kaydetmesini ve karar geçmişini incelemesini sağlar.")}</p>
           <ul className="hero-points">
-            <li>{t("Admin, yönetici ve personel için ayrı paneller")}</li>
+            <li>{t("Firma admini, yönetici ve personel için ayrı paneller")}</li>
             <li>{t("Lot ve SKT bazında gerekçeli kayıt")}</li>
             <li>{t("Masaüstünde ve mobilde çalışır")}</li>
           </ul>
@@ -143,10 +159,10 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
             {apkUrl && !mobile && <a className="button hero-secondary" href={apkUrl} download="muterminal.apk">{t("Android APK indir")}</a>}
           </div>
         </div>
-        <section className="login-card" id="admin-giris" aria-labelledby="login-title">
+        {loginOpen ? <section className="login-card" id="admin-giris" aria-labelledby="login-title">
           <p className="login-kicker">{t("Panel girişi")}</p>
           <nav className="login-panel-options" aria-label={t("Giriş paneli seçimi")}>
-            <a aria-current={role === 'admin' ? 'true' : undefined} href={`/?panel=admin${mobileParam}#admin-giris`}>Admin</a>
+            <a aria-current={role === 'admin' ? 'true' : undefined} href={`/?panel=admin${mobileParam}#admin-giris`}>{t("Firma admini")}</a>
             <a aria-current={role === 'manager' ? 'true' : undefined} href={`/?panel=manager${mobileParam}#admin-giris`}>{t("Yönetici")}</a>
             <a aria-current={role === 'staff' ? 'true' : undefined} href={`/?panel=staff${mobileParam}#admin-giris`}>{t("Personel")}</a>
           </nav>
@@ -170,7 +186,30 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
               <button className="button" type="submit">{t("Giriş yap")}</button>
             </form> : error !== errors.limit && <p role="status">{t("Veritabanı bağlantısı kurulamadı. Giriş için bağlantıyı kontrol edin.")}</p>}
           </div>
-        </section>
+          <p className="login-switch"><a href="#goruselim" onClick={show(false)}>{t("Hesabınız yok mu? Görüşelim")}</a></p>
+        </section> : <section className="talk-card" id="goruselim" aria-labelledby="contact-title">
+          <p className="login-kicker">{t("İletişim")}</p>
+          <h2 id="contact-title">{t("Görüşelim")}</h2>
+          <p className="talk-lead">{t("Mağaza ve depo entegrasyonu, abonelik paketleri veya demo talebi için yazın; en kısa sürede dönelim.")}</p>
+          <form className="contact-form" method="post" action="/api/contact-messages">
+            {contactStatus && <p className={contactStatus === 'gonderildi' ? 'contact-success' : 'login-error'}
+              role={contactStatus === 'gonderildi' ? 'status' : 'alert'}>{t(contactNotices[contactStatus])}</p>}
+            <div className="contact-fields">
+              <label>{t("Ad Soyad")}<input name="name" autoComplete="name" maxLength={100} placeholder={t("Adını yazarak başla")} required /></label>
+              <label>{t("Telefon")}<input name="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="+90..." /></label>
+              <label>{t("E-posta")}<input name="email" type="email" autoComplete="email" maxLength={160} placeholder="senden@example.com" required /></label>
+              <label>{t("Konu")}<select name="topic" defaultValue={contactTopics[0]} required>
+                {contactTopics.map(topic => <option key={topic} value={topic}>{t(topic)}</option>)}
+              </select></label>
+            </div>
+            <label>{t("Mesajın")}<textarea name="message" rows={5} maxLength={2000} placeholder={t("Detaylarını paylaş...")} required /></label>
+            <label className="contact-consent"><input type="checkbox" name="kvkk" value="1" required />
+              <span><a href="/kvkk" target="_blank" rel="noopener">{t("KVKK Aydınlatma Metni")}</a>{t("’ni okudum, kabul ediyorum.")}</span></label>
+            <label className="contact-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+            <button className="button" type="submit">{t("Mesaj Gönder")}</button>
+            <p className="contact-note">{t("Gönderdiğin bilgiler sadece seninle iletişime geçmek için kullanılır.")}</p>
+          </form>
+        </section>}
       </div>
     </section>
     <section className="wrap how-it-works" id="nasil-calisir" aria-labelledby="how-title">
@@ -198,44 +237,20 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       {roadmapOpen && <ModuleRoadmap scanAvailable={scanAvailable} dockAvailable={dockAvailable} mobile={mobile} />}
       {roadmapOpen && <p className="wrap roadmap-close"><button type="button" className="button" onClick={toggleRoadmap}>{t("Yol haritasını kapat")}</button></p>}
     </div>
-    <div id="gorusme-formu" hidden={!contactOpen}>
-    <section className="wrap contact-section" id="goruselim" aria-labelledby="contact-title">
-      <div className="contact-copy">
-        <p className="section-kicker">{t("İletişim")}</p>
-        <h2 id="contact-title">{t("Görüşelim")}</h2>
-        <p>{t("Mağaza ve depo entegrasyonu, abonelik paketleri veya demo talebi için yazabilirsin. En kısa sürede döneceğiz.")}</p>
-        <button type="button" className="contact-close" onClick={toggleContact}>{t("Formu kapat")}</button>
-      </div>
-      <form className="contact-form" method="post" action="/api/contact-messages">
-        {contactStatus && <p className={contactStatus === 'gonderildi' ? 'contact-success' : 'login-error'}
-          role={contactStatus === 'gonderildi' ? 'status' : 'alert'}>{t(contactNotices[contactStatus])}</p>}
-        <div className="contact-fields">
-          <label>{t("Ad Soyad")}<input name="name" autoComplete="name" maxLength={100} placeholder={t("Adını yazarak başla")} required /></label>
-          <label>{t("Telefon")}<input name="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="+90..." /></label>
-          <label>{t("E-posta")}<input name="email" type="email" autoComplete="email" maxLength={160} placeholder="senden@example.com" required /></label>
-          <label>{t("Konu")}<select name="topic" defaultValue={contactTopics[0]} required>
-            {contactTopics.map(topic => <option key={topic} value={topic}>{t(topic)}</option>)}
-          </select></label>
-        </div>
-        <label>{t("Mesajın")}<textarea name="message" rows={5} maxLength={2000} placeholder={t("Detaylarını paylaş...")} required /></label>
-        <label className="contact-consent"><input type="checkbox" name="kvkk" value="1" required />
-          <span><a href="/kvkk" target="_blank" rel="noopener">{t("KVKK Aydınlatma Metni")}</a>{t("’ni okudum, kabul ediyorum.")}</span></label>
-        <label className="contact-trap" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-        <button className="button" type="submit">{t("Mesaj Gönder")}</button>
-        <p className="contact-note">{t("Gönderdiğin bilgiler sadece seninle iletişime geçmek için kullanılır.")}</p>
-      </form>
-    </section>
-    </div>
   </main>
   <footer className="site-footer">
+    <div className="wrap footer-talk">
+      <p><span aria-hidden="true">☕</span> {t("Bir çay içip konuşalım.")}</p>
+      <a className="button footer-talk-button" href="#goruselim" onClick={show(false)}>{t("İletişime geç")} <span aria-hidden="true">→</span></a>
+    </div>
     <div className="wrap site-footer-inner">
       <div><strong>MuTerminal</strong> <span>{t("Pilot uygulama")}</span></div>
       <nav aria-label={t("Alt menü")}>
         <a href="/pricing">{t("Fiyatlandırma")}</a>
         <a href={traceHref}>MU TRACE</a>
         <a href="/mobil">{t("Mobil")}</a>
-        <a href="#goruselim" onClick={toggleContact}>{t("Görüşelim")}</a>
-        <a href="#admin-giris">{t("Giriş yap")}</a>
+        <a href="#goruselim" onClick={show(false)}>{t("Görüşelim")}</a>
+        <a href={`/?panel=admin${mobileParam}#admin-giris`} onClick={show(true)}>{t("Panel girişi")}</a>
       </nav>
     </div>
   </footer>

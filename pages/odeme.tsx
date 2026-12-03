@@ -54,8 +54,8 @@ export default function Payment({ order, bank, status }: Props) {
         <p>{order.company} · Ödeme kodu <strong>{order.code}</strong></p>
       </header>
       {!order.due || !order.selection || !order.total ? <section className={styles.quote}>
-        {order.active ? <><h2>Paketiniz açık</h2><p>Bu sipariş için bekleyen ödeme yok. Yönetici hesabınızla giriş yapabilirsiniz.</p>
-          <a className={styles.checkoutAction} href="/?panel=manager#admin-giris">Yönetici girişine git</a></>
+        {order.active ? <><h2>Paketiniz açık</h2><p>Bu sipariş için bekleyen ödeme yok. Firma admini hesabınızla giriş yapabilirsiniz.</p>
+          <a className={styles.checkoutAction} href="/?panel=admin#admin-giris">Firma admini girişine git</a></>
           : <><h2>Bekleyen ödeme yok</h2><p>Bu sipariş için ödeme beklenmiyor. Yeni bir paket seçebilirsiniz.</p>
             <a className={styles.checkoutAction} href="/pricing#paketler">Paketleri gör</a></>}
       </section> : <div className={styles.checkoutLayout}>

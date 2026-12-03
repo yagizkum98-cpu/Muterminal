@@ -51,7 +51,7 @@ export default function Register({ enterprise, sent, error, challenge, selection
             <p>Başvuru numaranız <strong>{order}</strong></p>
             <p>{upgrade ? 'Paket talebiniz kaydedildi. Ödeme doğrulandığında paketiniz güncellenir ve erişiminiz açılır.'
               : 'Ödeme doğrulandığında yöneticiniz bu başvuruda belirlenen e-posta ve şifreyle giriş yapabilir.'}</p>
-            <a href="/?panel=manager#admin-giris">Yönetici girişine git</a>
+            <a href="/?panel=admin#admin-giris">Firma admini girişine git</a>
           </>}
           {trialForm && <p>Deneme başvurunuz onaylandığında yöneticiniz belirlediğiniz e-posta ve şifreyle giriş yapabilir.
             Deneme {trial.days} gün sürer; sonrasında erişimin devam etmesi için paket ödemesi gerekir.</p>}
@@ -71,10 +71,10 @@ export default function Register({ enterprise, sent, error, challenge, selection
               {selection.modules.map(id => <input key={id} type="hidden" name="module" value={id} />)}
             </>}
             <label>Firma adı<input name="company" autoComplete="organization" maxLength={120} required /></label>
-            <label>{account ? 'Yönetici e-postası' : 'İş e-postası'}<input name="email" type="email" autoComplete="email" maxLength={account ? 100 : 160} required /></label>
+            <label>{account ? 'Firma admini e-postası' : 'İş e-postası'}<input name="email" type="email" autoComplete="email" maxLength={account ? 100 : 160} required /></label>
             {account && <>
-              <label>Yönetici adı soyadı<input name="managerName" autoComplete="name" maxLength={100} required /></label>
-              <label>Yönetici şifresi<input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required /></label>
+              <label>Firma admini adı soyadı<input name="managerName" autoComplete="name" maxLength={100} required /></label>
+              <label>Firma admini şifresi<input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required /></label>
             </>}
             <p>Firma adı ve e-posta adresi başvurunuzu değerlendirmek ve size dönüş yapmak için kullanılır.</p>
             <label className={styles.consent}><input type="checkbox" name="kvkk" value="1" required />

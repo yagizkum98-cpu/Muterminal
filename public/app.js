@@ -765,6 +765,9 @@ function selectModule(type, product) {
   for (const button of $('modules').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.module === type));
   }
+  for (const button of $('entry-operations').querySelectorAll('button[data-module-shortcut]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.moduleShortcut === type));
+  }
   const modules = $('modules');
   const activeButton = modules.querySelector('[aria-pressed="true"]');
   if (activeButton && modules.scrollWidth > modules.clientWidth) {
@@ -1495,12 +1498,23 @@ async function start() {
     const options = Object.entries(operations);
     if (panel.role !== 'staff') $('modules').insertAdjacentHTML('afterbegin', '<button type="button" data-module="dashboard">MuDashboard Lite</button>');
     $('modules').insertAdjacentHTML('beforeend', '<button type="button" data-module="scan-lite">MuScan Lite</button><button type="button" data-module="approval-lite">MuApproval Lite</button>');
-    $('modules').insertAdjacentHTML('beforeend', options.filter(([, operation]) => !operation.disabled).map(([id, operation]) => (
-      `<button type="button" class="operation-tab" data-module="${escapeHtml(id)}">${escapeHtml(t(operation.title))}</button>`
+    // Staff keep a short side menu (MuDecision, MuScan Lite, MuApproval Lite, own history); their operation types
+    // are chosen inside the manual product entry instead.
+    const staffMenu = panel.role === 'staff';
+    const operationTarget = staffMenu ? $('entry-operations') : $('modules');
+    const operationAttribute = staffMenu ? 'data-module-shortcut' : 'data-module';
+    operationTarget.insertAdjacentHTML('beforeend', options.filter(([, operation]) => !operation.disabled).map(([id, operation]) => (
+      `<button type="button" class="operation-tab" ${operationAttribute}="${escapeHtml(id)}">${escapeHtml(t(operation.title))}</button>`
     )).join('') + options.filter(([, operation]) => operation.locked).map(([, operation]) => (
       // Features outside the package stay visible with a lock; the upgrade dialog explains how to open them.
       `<button type="button" class="operation-tab locked-tab" data-locked-feature="${escapeHtml(t(operation.title))}" data-locked-plan="${escapeHtml(operation.requiredPlan)}" aria-haspopup="dialog">${escapeHtml(t(operation.title))}<span class="lock-badge">${escapeHtml(operation.requiredPlan)}</span></button>`
-    )).join('') + `<button type="button" data-module="history">${panel.role === 'staff' ? t("Kendi İşlem Geçmişim") : t("Karar Geçmişi")}</button>`);
+    )).join(''));
+    $('modules').insertAdjacentHTML('beforeend', `<button type="button" data-module="history">${staffMenu ? t("Kendi İşlem Geçmişim") : t("Karar Geçmişi")}</button>`);
+    const firstOperation = options.find(([, operation]) => !operation.disabled)?.[0];
+    if (staffMenu && firstOperation) {
+      $('decision-files-panel').querySelector('.panel-hero [data-module-shortcut]')?.insertAdjacentHTML('beforebegin',
+        `<button type="button" class="hero-action hero-action-secondary" data-module-shortcut="${escapeHtml(firstOperation)}">${escapeHtml(t("Manuel ürün kaydı"))}</button>`);
+    }
     if (panel.role === 'admin') {
       $('user-job-title').innerHTML = staffJobTitleOptions();
       updateUserRoleFields();

@@ -57,7 +57,7 @@ export async function requestPackageChange(id: string, selection: SubscriptionSe
 export async function listSubscriptionOrders() {
   const { rows } = await query<Order>(`SELECT ${columns}, COALESCE(expires_at > now(), false) AS active,
       (SELECT count(*)::int FROM accounts a JOIN subscription_stores s ON s.store_id = a.store_id
-        WHERE s.order_id = o.id AND a.document->>'active' = 'true') AS "activeUsers",
+        WHERE s.order_id = o.id AND a.document->>'active' = 'true' AND NOT (a.document->'roles' ? 'company')) AS "activeUsers",
       (SELECT COALESCE(sum(amount_kurus), 0)::int FROM subscription_payments p WHERE p.order_id = o.id) AS "paidKurus"
     FROM subscription_orders o ORDER BY approved_at IS NOT NULL, requested_selection IS NULL, created_at DESC LIMIT 500`);
   return rows.map(order => ({ ...order, createdAt: order.createdAt.toISOString(),
@@ -85,7 +85,7 @@ async function provisionStores(client: PoolClient, order: Pick<Order, 'id' | 'co
   }
 }
 
-/** Creates the company, its stores and the manager account of a newly approved order. */
+/** Creates the company, its stores and the company admin account of a newly approved order. */
 async function openOrder(client: PoolClient, order: Order & { credentials: Credentials | null }) {
   if (order.approvedAt || !order.credentials) throw new SubscriptionError(409, 'Bu abonelik zaten açıldı.');
   const tenantId = `sub-${order.id}`;
@@ -93,7 +93,7 @@ async function openOrder(client: PoolClient, order: Order & { credentials: Crede
   await provisionStores(client, order, 1, order.selection.stores, order.selection.modules);
   await client.query('INSERT INTO accounts (id, document) VALUES ($1,$2)', [order.email, {
     ...order.credentials, email: order.email, displayName: order.managerName,
-    roles: ['manager'], storeId: `${tenantId}-1`, active: true, canApprove: false,
+    roles: ['company'], storeId: `${tenantId}-1`, tenantId, active: true, canApprove: false,
   }]);
 }
 
@@ -296,7 +296,7 @@ export async function assertSubscriptionSeats(client: PoolClient, storeId: strin
   if (!subscription) return;
   if (!subscription.active) throw new SubscriptionError(403, 'Mağazanın aktif aboneliği gerekir.');
   const { rows: [result] } = await client.query<{ count: number }>(
-    "SELECT count(*)::int AS count FROM accounts WHERE store_id = $1 AND document->>'active' = 'true'", [storeId]);
+    "SELECT count(*)::int AS count FROM accounts WHERE store_id = $1 AND document->>'active' = 'true' AND NOT (document->'roles' ? 'company')", [storeId]);
   if (result.count > subscription.seats) {
     throw new SubscriptionError(409, `Bu pakette mağaza başına ${subscription.seats} etkin kullanıcı tanımlanabilir.`);
   }

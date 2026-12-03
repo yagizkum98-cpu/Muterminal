@@ -5,6 +5,7 @@ import NotificationSettings from '../components/NotificationSettings';
 import ScanLite from '../components/ScanLite';
 import EvidenceFields from '../components/EvidenceFields';
 import UpgradeDialog, { LockedFeature } from '../components/UpgradeDialog';
+import StaffMessages from '../components/StaffMessages';
 import { languageFromCookie } from '../lib/language';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
@@ -31,7 +32,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   const mobileParam = mobile ? '&mobil=1' : '';
   const handoff = showScan && panel === 'manager' && typeof query.talep === 'string' && /^[a-f0-9]{24}$/.test(query.talep) ? query.talep : null;
   const destination = session?.role === panel ? null : handoff ? `/?panel=manager&talep=${handoff}${mobileParam}#admin-giris`
-    : !session ? `/?panel=${panel}${mobileParam}#admin-giris` : mobile ? '/mobil' : `/${session.role}`;
+    : !session ? `/?panel=${panel}${mobileParam}#admin-giris` : session.role === 'company' ? '/firma' : mobile ? '/mobil' : `/${session.role}`;
   if (destination) return { redirect: { destination, permanent: false } };
   return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: session?.canSwitchPanels === true,
     showSubscriptions: mayManagePaidSubscriptions(session),
@@ -74,7 +75,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
       </nav>
       <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}</a>
       {showSubscriptions && <a className="workspace-addon" href="/admin/subscriptions">{t('Süper admin paneli')}</a>}
-      <details className="workspace-links">
+      {role !== 'staff' && <details className="workspace-links">
         <summary>{t('Bağlantılar')}</summary>
         <nav aria-label={t('Bağlantılar')}>
           {mobile && <a href="/mobil">{t('Mobil ana ekran')}</a>}
@@ -84,15 +85,16 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
           {canSwitchPanels && <>
             {role !== 'admin' && <a href={mobile ? '/admin?mobil=1' : '/admin'}>Admin</a>}
             {role !== 'manager' && <a href={mobile ? '/manager?mobil=1' : '/manager'}>{t('Yönetici')}</a>}
-            {role !== 'staff' && <a href={mobile ? '/staff?mobil=1' : '/staff'}>{t('Personel')}</a>}
+            <a href={mobile ? '/staff?mobil=1' : '/staff'}>{t('Personel')}</a>
             <a href={mobile ? '/trace?panel=depo&mobil=1' : '/trace?panel=depo'}>{t('Depo paneli')}</a>
           </>}
-          {showScan && (role === 'staff' || canSwitchPanels) &&
+          {showScan && canSwitchPanels &&
             <a href={mobile ? '/staff/scan?mobil=1' : '/staff/scan'}>{t('MuTerminal Scan · Barkodla kontrol')}</a>}
         </nav>
-      </details>
+      </details>}
     </aside>
     <div className="workspace-body">
+    {subscription && role !== 'admin' && <StaffMessages role={role} />}
     {subscription?.trial && subscription.expiresAt && <p className="trial-notice" role="status">
       {t('Ücretsiz deneme {date} tarihinde bitiyor. Sonrasında paket ücretlendirmesi başlar.', {
         date: new Date(subscription.expiresAt).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }) })}{' '}
@@ -297,6 +299,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
     </section>
     <section id="entry-panel" hidden>
       <h2 id="entry-title">{t("Manuel ürün kaydı")}</h2>
+      <nav id="entry-operations" className="entry-operations" aria-label={t('İşlem türü')} hidden={role !== 'staff'}></nav>
       <p id="workflow-scan" hidden><button type="button" className="secondary" data-module-shortcut="scan-lite">{t("MuScan Lite ile ürün sorgula")}</button></p>
       <form id="product-form">
         <div id="entry-recipe" hidden></div>

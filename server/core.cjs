@@ -3,7 +3,7 @@ const { promisify } = require('node:util');
 const { operations, saleApproval, assessments, crossDock, hotSale, recipeControl, recipeCompliance } = require('../operations.cjs');
 const { CatalogError, catalogDetails, readCatalogCsv } = require('./pilot-catalog.cjs');
 
-function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact, payments) {
+function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact, payments, company) {
   const { Table, newRecordId, createSession, findSession, deleteSession, revokeSessions, ensureSchema, transaction, query } = database;
   const { createChallenge, challengeImage, verifyChallenge, allowLoginRequest } = challenge;
   const records = new Table('products');
@@ -177,6 +177,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       if (canSignInToWarehouse(account)) return pilotPanelSession(account, stored.payload, panel);
       const { subscription, blocked } = await packageAccess(account);
       if (blocked || (panel === 'trace' && subscription.plan !== 'business')) return;
+      if (stored.payload.role === 'company' && (panel === 'trace' || panel === 'depo')) return;
       return { ...stored.payload, subscription, canApprove: stored.payload.canApprove && subscription.plan !== 'start' };
     }
   }
@@ -319,6 +320,20 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
         : scanPath ? 'staff' : corePanel);
       if (!session) throw new RequestError(401, 'MuTerminal paneline giriş yapın.');
       if (method === 'POST' || method === 'DELETE') requireSameOrigin(request);
+      // A company admin works only in its own company panel.
+      if (session.role === 'company' && !path.startsWith('/api/company/') && path !== '/api/session/password') {
+        throw new RequestError(403, 'Firma admini yalnızca firma panelini kullanır.');
+      }
+      if (path.startsWith('/api/company/')) return handleCompany(request, response, path, session);
+      if (path === '/api/staff-messages' || path === '/api/staff-messages/read') {
+        if (method === 'GET' && path === '/api/staff-messages') return json(response, 200, await company.listStaffMessages(session));
+        if (method !== 'POST') throw new RequestError(404, 'İşlem bulunamadı.');
+        const body = await readJson(request);
+        if (path === '/api/staff-messages') await company.sendStaffMessage(session, body);
+        else await company.markStaffMessageRead(session, body.id);
+        response.writeHead(204).end();
+        return;
+      }
       if (path === '/api/trace/mobile/verify' && method === 'POST') {
         if (request.headers['content-type']?.split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
           throw new RequestError(415, 'Mobil onay formunu kullanın.');
@@ -358,7 +373,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       await handleApi(request, response, path, session);
     } catch (error) {
       if (error instanceof RequestError || error instanceof CatalogError || error instanceof trace.TraceError ||
-        error instanceof storeOperations.StoreOperationError || error instanceof subscriptions.SubscriptionError) {
+        error instanceof storeOperations.StoreOperationError || error instanceof subscriptions.SubscriptionError ||
+        error instanceof company.CompanyError) {
         json(response, error.status, { error: error.message });
         return;
       }
@@ -500,12 +516,17 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       redirect(response, loginDestination(chosenPanel, requestId, 'bilgi', mobile));
       return;
     }
-    if (!Object.hasOwn(panels, role) || !account.roles.includes(role)) {
+    const companyAdmin = role === 'admin' && account.roles.includes('company');
+    if (!companyAdmin && (!Object.hasOwn(panels, role) || !account.roles.includes(role))) {
       redirect(response, loginDestination(chosenPanel, requestId, 'yetki', mobile));
       return;
     }
     const { blocked } = await packageAccess(account);
     if (blocked) return redirect(response, `/pricing?erisim=${blocked}#paketler`);
+    if (companyAdmin) {
+      return signIn(request, response, '/firma',
+        { ...coreSessionPayload(account, 'company', mobile), canApprove: false, canChangePassword: true }, credentialTag(account));
+    }
     let destination = mobile ? '/mobil' : `/${role}`;
     if (scanEnabled({ email: account.email, canSwitchPanels: canSignInToWarehouse(account) })) {
       if (role === 'staff' && !mobile) destination = '/staff/scan';
@@ -790,6 +811,40 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
   function requiredStaffDepartment(value) {
     if (typeof value === 'string' && Object.hasOwn(staffJobTitles, value)) return value;
     throw new RequestError(400, 'Personel için dört iş unvanından birini seçin.');
+  }
+
+  // Company admin: branches of its own subscription and the managers of those branches, nothing else.
+  async function handleCompany(request, response, path, session) {
+    if (session.role !== 'company' || !session.subscription) throw new RequestError(403, 'Firma paneli için firma admini hesabı gerekir.');
+    const tenantId = session.subscription.tenantId;
+    if (request.method === 'GET' && path === '/api/company/overview') return json(response, 200, await company.companyOverview(tenantId));
+    if (request.method !== 'POST') throw new RequestError(404, 'Firma işlemi bulunamadı.');
+    const body = await readJson(request);
+    const stores = await company.tenantStoreIds(tenantId);
+    const manager = email => ({ _id: email, roles: ['manager'], builtIn: { $in: [null, false] }, storeId: { $in: stores } });
+    if (path === '/api/company/branches') {
+      await company.updateBranch(tenantId, body);
+    } else if (path === '/api/company/managers') {
+      if (typeof body.storeId !== 'string' || !stores.includes(body.storeId)) throw new RequestError(400, 'Yönetici için bir şube seçin.');
+      requiredText(body, 'displayName', 'Ad soyad', 100);
+      await insertManagedAccount(body, { roles: ['manager'], storeId: body.storeId, canApprove: false });
+    } else if (path === '/api/company/managers/status') {
+      const email = requiredUsername(body);
+      if (typeof body.active !== 'boolean') throw new RequestError(400, 'Geçersiz hesap durumu.');
+      const result = await users.updateOne(manager(email), { $set: { active: body.active } }, { afterWrite: async client => {
+        if (!body.active) return;
+        const { rows: [account] } = await client.query('SELECT store_id FROM accounts WHERE id = $1', [email]);
+        await subscriptions.assertSubscriptionSeats(client, account.store_id);
+      } });
+      if (!result.matchedCount) throw new RequestError(404, 'Bu firmada yönetici hesabı bulunamadı.');
+      if (!body.active) await revokeSessions(email);
+    } else if (path === '/api/company/managers/password') {
+      const email = requiredUsername(body);
+      const result = await users.updateOne(manager(email), { $set: await passwordCredentials(body.password) });
+      if (!result.matchedCount) throw new RequestError(404, 'Bu firmada yönetici hesabı bulunamadı.');
+      await revokeSessions(email);
+    } else throw new RequestError(404, 'Firma işlemi bulunamadı.');
+    response.writeHead(204).end();
   }
 
   async function handleManagerAccounts(request, response, path, session) {

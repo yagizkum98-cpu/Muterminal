@@ -494,3 +494,14 @@ CREATE TABLE IF NOT EXISTS payment_settings (
   updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   updated_by text NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS staff_messages (
+  id uuid PRIMARY KEY,
+  store_id text NOT NULL,
+  sender text NOT NULL,
+  sender_name text NOT NULL,
+  body text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  read_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS staff_messages_store_idx ON staff_messages (store_id, created_at DESC);

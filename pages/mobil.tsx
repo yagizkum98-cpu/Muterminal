@@ -25,6 +25,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
     ?? (query.panel === 'depo' ? undefined : await getSession(req));
   const language = languageFromCookie(req.headers.cookie);
   if (!session) return { props: { account: null, approval: 'allowed', invalidCode: false, language } };
+  if (session.role === 'company') return { redirect: { destination: '/firma', permanent: false } };
   const [access, approval] = await Promise.all([resolveTraceAccess(session), mobileStaffState(session)]);
   return { props: { account: {
     role: access.role, name: session.displayName ?? session.email,
