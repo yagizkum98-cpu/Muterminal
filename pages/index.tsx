@@ -95,7 +95,6 @@ function useFold(anchor: string, pattern: RegExp, initiallyOpen = false) {
 export default function Landing({ role, loginTitle, error, passwordChanged, challenge, handoff, mobile, apkUrl, dockAvailable, scanAvailable, contactStatus, loginRequested }: Props) {
   const t = useTranslate();
   const mobileParam = mobile ? '&mobil=1' : '';
-  const traceHref = mobile ? '/trace?mobil=1' : '/trace';
   // The roadmap and the contact form stay folded away until their tab opens them.
   const [roadmapOpen, toggleRoadmap] = useFold('moduller', roadmapHash);
   // Visitors see the Görüşelim form; the login card opens only for defined panel accounts (panel links and redirects).
@@ -133,7 +132,6 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         <a href="#video-anlatim">{t("Video")}</a>
         <a href="#moduller" onClick={toggleRoadmap} aria-expanded={roadmapOpen} aria-controls="yol-haritasi">{t("Yol haritası")}</a>
         <a href="/pricing">{t("Fiyatlandırma")}</a>
-        <a href={traceHref}>MU TRACE</a>
       </nav>
       <div className="header-tools">
         <LanguagePicker />
@@ -247,7 +245,6 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       <div><strong>MuTerminal</strong> <span>{t("Pilot uygulama")}</span></div>
       <nav aria-label={t("Alt menü")}>
         <a href="/pricing">{t("Fiyatlandırma")}</a>
-        <a href={traceHref}>MU TRACE</a>
         <a href="/mobil">{t("Mobil")}</a>
         <a href="#goruselim" onClick={show(false)}>{t("Görüşelim")}</a>
         <a href={`/?panel=admin${mobileParam}#admin-giris`} onClick={show(true)}>{t("Panel girişi")}</a>

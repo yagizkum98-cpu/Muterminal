@@ -419,6 +419,7 @@ export default function Trace({ role, access, email, displayName, challenge, log
 
   return <div className={styles.shell} data-mobile={mobile} data-workspace={warehouse ? 'warehouse' : 'trace'}>
     <Head>
+      <meta name="robots" content="noindex, nofollow" />
       <title>{warehouse ? `${t('Depo paneli')} | MU TRACE` : 'MU TRACE | MuTerminal'}</title>
       <meta name="description" content={t("MuTerminal ürün ve lot izlenebilirliği")} />
       {mobile && <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" key="viewport" />}

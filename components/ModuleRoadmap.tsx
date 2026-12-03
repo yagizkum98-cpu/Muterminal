@@ -36,13 +36,14 @@ const pilotGroups: ModuleGroup[] = [
 function TraceDestinations({ mobile }: { mobile: boolean }) {
   const t = useTranslate();
   const destinations = [
-    { name: 'MU TRACE', description: 'Ürün hareketleri, lot takibi ve geri çağırma', href: mobile ? '/trace?mobil=1' : '/trace', icon: 'trace' },
-    { name: 'MU TRACE Mobil', description: 'Mobil barkod sorgulama ve saha kontrolleri', href: '/mobil', icon: 'mobile' },
+    // MU TRACE is a package feature reached from inside the panels; the public page only points to the packages.
+    { name: 'MU TRACE', description: 'Ürün hareketleri, lot takibi ve geri çağırma · MuBusiness paketinde panelden erişilir', href: '/pricing#paketler', icon: 'trace' },
+    { name: 'MU TRACE Mobil', description: 'Mobil barkod sorgulama ve saha kontrolleri · MuBusiness paketinde panelden erişilir', href: '/pricing#paketler', icon: 'mobile' },
   ];
   return <section id="izlenebilirlik-ve-mobil" className="roadmap-trace" aria-labelledby="roadmap-trace-title">
     <h4 id="roadmap-trace-title">{t('İzlenebilirlik ve mobil')}</h4>
     <ul className="roadmap-trace-links">
-      {destinations.map(({ name, description, href, icon }) => <li key={href}>
+      {destinations.map(({ name, description, href, icon }) => <li key={icon}>
         <a href={href} aria-labelledby={`roadmap-link-${icon}`} aria-describedby={`roadmap-description-${icon}`} data-icon={icon}>
           <span className="roadmap-trace-icon" aria-hidden="true" />
           <span className="roadmap-trace-copy">
