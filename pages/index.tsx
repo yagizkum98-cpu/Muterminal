@@ -98,21 +98,41 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
   const mobileParam = mobile ? '&mobil=1' : '';
   // The roadmap and the contact form stay folded away until their tab opens them.
   const [roadmapOpen, toggleRoadmap] = useFold('moduller', roadmapHash);
-  // Visitors see the Görüşelim form; the login card opens only for defined panel accounts (panel links and redirects).
-  const [loginOpen, setLoginOpen] = useState(loginRequested && contactStatus === null);
+  // The login card opens only for defined panel accounts (panel links and redirects). The contact form stays
+  // hidden until the Görüşelim or İletişime geç button opens it as a dialog.
+  const [loginOpen, setLoginOpen] = useState(loginRequested);
+  const [contactOpen, setContactOpen] = useState(contactStatus !== null);
   useEffect(() => {
-    const openFromHash = () => { if (loginHash.test(location.hash)) setLoginOpen(true); };
+    const openFromHash = () => {
+      if (loginHash.test(location.hash)) setLoginOpen(true);
+      if (location.hash === '#goruselim') setContactOpen(true);
+    };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
     return () => window.removeEventListener('hashchange', openFromHash);
   }, []);
+  useEffect(() => {
+    if (!contactOpen) return;
+    document.querySelector<HTMLInputElement>('#goruselim input[name="name"]')?.focus();
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') closeContact(); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [contactOpen]);
+  function closeContact() {
+    setContactOpen(false);
+    if (location.hash === '#goruselim') history.replaceState(null, '', location.pathname + location.search);
+  }
   function show(login: boolean) {
     return (event: MouseEvent<HTMLElement>) => {
       event.preventDefault();
-      setLoginOpen(login);
-      const anchor = login ? 'admin-giris' : 'goruselim';
-      history.replaceState(null, '', `${location.pathname}${location.search}#${anchor}`);
-      requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'center' }));
+      if (!login) {
+        setContactOpen(true);
+        history.replaceState(null, '', `${location.pathname}${location.search}#goruselim`);
+        return;
+      }
+      setLoginOpen(true);
+      history.replaceState(null, '', `${location.pathname}${location.search}#admin-giris`);
+      requestAnimationFrame(() => document.getElementById('admin-giris')?.scrollIntoView({ block: 'center' }));
     };
   }
   return <>
@@ -132,7 +152,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
         <a href="#nasil-calisir">{t("Nasıl çalışır")}</a>
         <a href="#video-anlatim">{t("Video")}</a>
         <a href="#moduller" onClick={toggleRoadmap} aria-expanded={roadmapOpen} aria-controls="yol-haritasi">{t("Yol haritası")}</a>
-        <a href="/pricing">{t("Fiyatlandırma")}</a>
+        <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
       </nav>
       <div className="header-tools">
         <LanguagePicker />
@@ -142,7 +162,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
   </header>
   <main>
     <section className="hero-surface" aria-labelledby="hero-title">
-      <div className="wrap hero">
+      <div className={loginOpen ? 'wrap hero' : 'wrap hero hero-solo'}>
         <div className="hero-copy">
           <p className="eyebrow">{t("Mağaza operasyonları")}</p>
           <h1 id="hero-title">{t("Operasyon kayıtları ve ürün kararları tek yerde")}</h1>
@@ -154,11 +174,10 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
           </ul>
           <div className="hero-actions">
             <a className="button hero-secondary" href="#video-anlatim">{t("Videoyu izle")}</a>
-            <a className="button hero-secondary" href="/pricing">{t("Abonelik ve fiyatlar")}</a>
             {apkUrl && !mobile && <a className="button hero-secondary" href={apkUrl} download="muterminal.apk">{t("Android APK indir")}</a>}
           </div>
         </div>
-        {loginOpen ? <section className="login-card" id="admin-giris" aria-labelledby="login-title">
+        {loginOpen && <section className="login-card" id="admin-giris" aria-labelledby="login-title">
           <p className="login-kicker">{t("Panel girişi")}</p>
           <div className="login-content">
             <h2 id="login-title">{t("Hesabınıza giriş yapın")}</h2>
@@ -182,7 +201,12 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
             </form> : error !== errors.limit && <p role="status">{t("Veritabanı bağlantısı kurulamadı. Giriş için bağlantıyı kontrol edin.")}</p>}
           </div>
           <p className="login-switch"><a href="#goruselim" onClick={show(false)}>{t("Hesabınız yok mu? Görüşelim")}</a></p>
-        </section> : <section className="talk-card" id="goruselim" aria-labelledby="contact-title">
+        </section>}
+      </div>
+    </section>
+    {contactOpen && <div className="talk-overlay" onClick={event => { if (event.target === event.currentTarget) closeContact(); }}>
+        <section className="talk-card" id="goruselim" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+          <button type="button" className="talk-close" onClick={closeContact} aria-label={t("Kapat")}>×</button>
           <p className="login-kicker">{t("İletişim")}</p>
           <h2 id="contact-title">{t("Görüşelim")}</h2>
           <p className="talk-lead">{t("Mağaza ve depo entegrasyonu, abonelik paketleri veya demo talebi için yazın; en kısa sürede dönelim.")}</p>
@@ -204,9 +228,8 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
             <button className="button" type="submit">{t("Mesaj Gönder")}</button>
             <p className="contact-note">{t("Gönderdiğin bilgiler sadece seninle iletişime geçmek için kullanılır.")}</p>
           </form>
-        </section>}
-      </div>
-    </section>
+        </section>
+    </div>}
     <section className="wrap how-it-works" id="nasil-calisir" aria-labelledby="how-title">
       <div className="how-visual">
         <img src="/landing-stockroom.webp" alt="" width="960" height="1200" loading="lazy" />
@@ -241,7 +264,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
     <div className="wrap site-footer-inner">
       <div><strong>MuTerminal</strong> <span>{t("Pilot uygulama")}</span></div>
       <nav aria-label={t("Alt menü")}>
-        <a href="/pricing">{t("Fiyatlandırma")}</a>
+        <a href="/pricing#paketler" target="_blank" rel="noopener">{t("Fiyatlandırma")}</a>
         <a href="/mobil">{t("Mobil")}</a>
         <a href="#goruselim" onClick={show(false)}>{t("Görüşelim")}</a>
         <a href={`/?panel=admin${mobileParam}#admin-giris`} onClick={show(true)}>{t("Panel girişi")}</a>

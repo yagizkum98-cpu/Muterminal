@@ -406,3 +406,16 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .super-login { display: grid; place-items: center; min-height: 100vh; padding: 1.5rem; }
 .super-login .login-card { width: min(100%, 26rem); }
 .super-login h1 { margin: .2rem 0 .3rem; font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -.04em; }
+/* Hero without the login card; the contact form opens as a dialog */
+.hero.hero-solo { grid-template-columns: minmax(0, 1fr); }
+.hero.hero-solo .hero-copy { max-width: 48rem; }
+.talk-overlay {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem;
+  background: #0b2b23b3; backdrop-filter: blur(3px); overflow-y: auto;
+}
+.talk-overlay .talk-card { position: relative; width: min(100%, 36rem); max-height: calc(100vh - 2rem); overflow-y: auto; }
+.talk-close {
+  position: absolute; top: .6rem; right: .6rem; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%;
+  background: #eef4f0; color: var(--ink); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.talk-close:hover { background: var(--mint); }
