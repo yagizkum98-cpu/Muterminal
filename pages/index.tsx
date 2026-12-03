@@ -9,6 +9,7 @@ import ProductJourney from '../components/ProductJourney';
 const showProductJourney = false;
 import LandingVideo from '../components/LandingVideo';
 import Advantages from '../components/Advantages';
+import Comparison from '../components/Comparison';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
 import LoginChallenge from '../components/LoginChallenge';
 import { isPanel, loginTitles, type PanelRole } from '../server/panels';
@@ -228,6 +229,7 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
       </div>
     </section>
     <Advantages />
+    <Comparison />
     {showProductJourney && <ProductJourney />}
   </main>
   <footer className="site-footer">

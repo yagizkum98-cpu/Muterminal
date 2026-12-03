@@ -1,0 +1,36 @@
+.section { padding-block: 0 clamp(2.5rem, 5vw, 4rem); }
+.heading { margin-bottom: clamp(1rem, 2.5vw, 1.6rem); text-align: center; }
+.heading h2 { margin: .3rem 0 0; font-size: clamp(1.6rem, 3.2vw, 2.4rem); letter-spacing: -.05em; line-height: 1.1; }
+.kicker { margin: 0; color: #126847; font-size: .8rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.frame {
+  max-width: 64rem; margin: 0 auto; overflow: hidden; border: 1px solid #dce7e0; border-radius: 1.2rem;
+  background: #fff; box-shadow: 0 .8rem 2rem #15382d12;
+}
+.table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.table th, .table td { padding: .95rem 1.1rem; text-align: left; vertical-align: middle; line-height: 1.45; }
+.table thead th { font-size: .95rem; font-weight: 800; letter-spacing: -.01em; }
+.table thead th:first-child { width: 24%; }
+.table thead .old { color: #6b4a4a; background: #f7f3f2; }
+.table thead .mu { color: #fff; background: linear-gradient(135deg, #126847, #1f8a5e); }
+.table tbody tr { border-top: 1px solid #edf2ee; animation: rise .5s ease both; animation-delay: calc(var(--row, 0) * 70ms); }
+.table tbody tr:hover { background: #f8fbf8; }
+.table tbody th { color: #18352d; font-size: .92rem; font-weight: 750; }
+.table tbody .old { color: #7a6a6a; font-size: .92rem; }
+.table tbody .mu { color: #124c39; font-weight: 650; font-size: .92rem; background: #f1faf4; }
+.table tbody tr:hover .mu { background: #e3f5e9; }
+.cross, .check {
+  display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; margin-inline-end: .55rem;
+  border-radius: 50%; font-size: .78rem; font-weight: 800; vertical-align: middle;
+}
+.cross { background: #fbe5e4; color: #a33a3a; }
+.check { background: #c5f48c; color: #124c39; transition: transform .25s ease; }
+.table tbody tr:hover .check { transform: scale(1.15); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 40rem) {
+  .table th, .table td { padding: .7rem .6rem; }
+  .table thead th:first-child { width: 28%; }
+  .table tbody th, .table tbody .old, .table tbody .mu { font-size: .82rem; }
+  .cross, .check { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .table tbody tr { animation: none; } .check { transition: none; } }
