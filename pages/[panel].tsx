@@ -10,6 +10,7 @@ import { languageFromCookie } from '../lib/language';
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Script from 'next/script';
+import { isPlatformAdmin } from '../server/subscription-access';
 import { getSession } from '../server/application';
 import { scanEnabled } from '../server/features';
 import { isPanel, panelTitles, type PanelRole } from '../server/panels';
@@ -34,7 +35,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   const destination = session?.role === panel ? null : handoff ? `/?panel=manager&talep=${handoff}${mobileParam}#admin-giris`
     : !session ? `/?panel=${panel}${mobileParam}#admin-giris` : session.role === 'company' ? '/firma' : mobile ? '/mobil' : `/${session.role}`;
   if (destination) return { redirect: { destination, permanent: false } };
-  return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: session?.canSwitchPanels === true,
+  return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: isPlatformAdmin(session),
     showSubscriptions: mayManagePaidSubscriptions(session),
     subscription: session?.subscription ? { plan: session.subscription.plan, seats: session.subscription.seats,
       trial: session.subscription.trial === true, expiresAt: session.subscription.expiresAt ?? null } : null,

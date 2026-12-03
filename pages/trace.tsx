@@ -1,4 +1,5 @@
 import LanguagePicker, { useLanguage, useTranslate } from '../components/LanguagePicker';
+import { isPlatformAdmin } from '../server/subscription-access';
 import ChangePassword from '../components/ChangePassword';
 import ReportDownload from '../components/ReportDownload';
 import ReportTable from '../components/ReportTable';
@@ -67,15 +68,15 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
   const initialTab = access?.role === 'super' || (mobile && access?.canManage && query.bolum === 'yonetim') ? 'management'
     : mobile && access && query.bolum === 'rapor' ? 'report' : 'lookup';
   return { props: {
-    role: session?.role ?? null,
+    role: session?.role === 'company' ? null : session?.role ?? null,
     access,
     email: session?.email ?? null,
     displayName: session?.displayName ?? null,
     challenge,
     loginError,
     warehouseLogin: query.panel === 'depo',
-    canSwitchPanels: session?.canSwitchPanels === true,
-    canScan: (session?.role === 'staff' || session?.canSwitchPanels === true) && scanEnabled(session),
+    canSwitchPanels: isPlatformAdmin(session),
+    canScan: (session?.role === 'staff' || isPlatformAdmin(session)) && scanEnabled(session),
     initialCode: typeof query.code === 'string' ? query.code.slice(0, 512) : '',
     initialLot: typeof query.lot === 'string' ? query.lot.slice(0, 80) : '',
     initialStore: typeof query.store === 'string' ? query.store.slice(0, 50) : '',

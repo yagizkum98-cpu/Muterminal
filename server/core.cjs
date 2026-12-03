@@ -138,8 +138,11 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     return hashText(JSON.stringify(account)).toString('hex');
   }
 
+  // Only the platform super admins (tester and owner) may switch between panels. A stored builtIn flag alone
+  // (for example a record left from an older admin e-mail) never grants it.
+  const platformAdmins = new Set([...accounts.values()].filter(account => account.roles.includes('admin')).map(account => account.email));
   function canSignInToWarehouse(account) {
-    return account?.builtIn && account.roles.includes('admin');
+    return Boolean(account?.builtIn && platformAdmins.has(account.email) && account.roles.includes('admin'));
   }
 
   // Built-in platform admins (tester / super admin and the owner) enter everywhere. Every other account

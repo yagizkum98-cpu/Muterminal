@@ -1,4 +1,5 @@
 import LanguagePicker, { useTranslate } from '../components/LanguagePicker';
+import { isPlatformAdmin } from '../server/subscription-access';
 import { languageFromCookie } from '../lib/language';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
@@ -31,8 +32,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
     role: access.role, name: session.displayName ?? session.email,
     coreOnly: Boolean(session.subscription && session.subscription.plan !== 'business'),
     canManage: access.canManage && (!session.subscription || session.subscription.plan === 'business'),
-    corePath: session.canSwitchPanels ? '/admin?mobil=1' : session.role === 'trace' ? null : `/${session.role}?mobil=1`,
-    canScan: (session.role === 'staff' || session.canSwitchPanels === true) && scanEnabled(session),
+    corePath: isPlatformAdmin(session) ? '/admin?mobil=1' : session.role === 'trace' ? null : `/${session.role}?mobil=1`,
+    canScan: (session.role === 'staff' || isPlatformAdmin(session)) && scanEnabled(session),
   }, approval, invalidCode: query.onay === 'hata', language } };
 };
 
