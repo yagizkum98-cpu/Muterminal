@@ -581,9 +581,10 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const destination = warehouse ? (mobile ? '/mobil?panel=depo' : '/trace?panel=depo') : mobile ? '/mobil' : '/trace';
     const traceAccount = email && !accounts.has(email) && await traceAccess.activeTraceAccount(email);
     const validTracePassword = await matchesPassword(traceAccount, password);
-    if (validTracePassword && !traceAccount.tenantId?.startsWith('sub-') && (!warehouse || traceAccount.role === 'warehouse')) {
+    if (validTracePassword && !traceAccount.tenantId?.startsWith('sub-')) {
+      // The depo sign-in is the only MU TRACE login page; non-warehouse trace accounts (auditors) land on /trace.
       const { email, displayName, storeId } = traceAccount;
-      await signIn(request, response, destination,
+      await signIn(request, response, warehouse && traceAccount.role !== 'warehouse' ? (mobile ? '/mobil' : '/trace') : destination,
         { email, displayName, role: 'trace', storeId: storeId ?? '', canApprove: false, mobile }, traceCredentialTag(traceAccount));
       return;
     }

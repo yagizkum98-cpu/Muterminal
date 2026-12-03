@@ -55,6 +55,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
   if (session && mobile && await mobileStaffState(session) !== 'allowed') {
     return { redirect: { destination: '/mobil', permanent: false } };
   }
+  // MU TRACE is reached from the panels; its own sign-in stays only at /trace?panel=depo (warehouse and auditor accounts).
+  if (!session && query.panel !== 'depo') {
+    return { redirect: { destination: mobile ? '/?mobil=1#admin-giris' : '/', permanent: false } };
+  }
   let challenge: IssuedChallenge | null = null;
   let loginError = typeof query.giris === 'string' && Object.hasOwn(loginErrors, query.giris) ? loginErrors[query.giris] : null;
   if (!session) {
@@ -350,8 +354,8 @@ export default function Trace({ role, access, email, displayName, challenge, log
   const workspaceTitle = warehouse ? t("Depo paneli")
     : access?.role === 'super' ? t("MU TRACE platform yönetimi") : t("Ürün izlenebilirliği");
   const mobileParam = mobile ? '&mobil=1' : '';
-  const signInHref = warehouseLogin || access?.role === 'warehouse' ? `/trace?panel=depo${mobileParam}`
-    : mobile ? '/trace?mobil=1' : '/trace';
+  // The only MU TRACE sign-in page is the depo login (warehouse and auditor accounts).
+  const signInHref = `/trace?panel=depo${mobileParam}`;
   const api = <T,>(path: string, body?: object) => traceApi<T>(path, body, warehouse, mobile);
 
   async function loadLookup(value: string, filter: string, preferredStore?: string) {
