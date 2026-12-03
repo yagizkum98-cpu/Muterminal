@@ -516,7 +516,8 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     const account = await activeAccount(email);
     if (!await matchesPassword(account, password)) return redirect(response, failure('bilgi'));
     const superAdmin = account.builtIn && superAdminEmails.includes(account.email);
-    if (superLogin !== superAdmin) return redirect(response, failure(superLogin ? 'yetki' : 'super'));
+    // Super admins open their console from either form; other accounts cannot use the super admin page.
+    if (superLogin && !superAdmin) return redirect(response, failure('yetki'));
     if (superAdmin) {
       return signIn(request, response, '/admin/subscriptions', coreSessionPayload(account, 'admin', false), credentialTag(account));
     }
