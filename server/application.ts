@@ -10,5 +10,6 @@ import * as notifications from './notifications';
 import * as storeOperations from './store-operations';
 import * as subscriptions from './subscriptions';
 import * as contact from './contact';
+import * as payments from './payments';
 
-export const { getSession, serveApi, ensurePilotAccounts } = createCore(database, challenge, features, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact);
+export const { getSession, serveApi, ensurePilotAccounts } = createCore(database, challenge, features, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact, payments);

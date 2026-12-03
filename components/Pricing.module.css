@@ -149,3 +149,17 @@
 .legal { max-width: 70ch; line-height: 1.65; }
 .legal h1 { letter-spacing: -.04em; }
 .legal h2 { margin-top: 1.6em; font-size: 1.15rem; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: step; font-size: .85rem; }
+.steps li { counter-increment: step; padding: 5px 10px; border-radius: 999px; background: #edf4ee; color: #486558; font-weight: 650; }
+.steps li::before { content: counter(step) ". "; }
+.steps li[aria-current] { background: #125b43; color: #fff; }
+.methodTitle { margin: 6px 0 10px; font-size: 1.05rem; }
+.bankDetails { display: grid; gap: 0; margin: 0; border: 1px solid #dce7e0; border-radius: 10px; }
+.bankDetails > div { display: grid; grid-template-columns: minmax(7rem, .4fr) minmax(0, 1fr); gap: 10px; padding: 9px 12px; }
+.bankDetails > div + div { border-top: 1px solid #e7eee9; }
+.bankDetails dt { color: #486558; font-size: .88rem; }
+.bankDetails dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; overflow-wrap: anywhere; }
+.iban { font-family: ui-monospace, Consolas, monospace; font-weight: 700; letter-spacing: .02em; }
+.copy { padding: 3px 9px; border: 1px solid #b9d0c1; border-radius: 6px; background: #fff; color: #125b43; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.success { padding: 10px 12px; border-radius: 10px; background: #d9f4df; color: #124c39; font-weight: 600; }
+.alert { margin: 0; color: #a12020; font-weight: 600; }

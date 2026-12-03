@@ -7,6 +7,7 @@ import { subscriptionAddOns, subscriptionPlans, trial } from '../lib/subscriptio
 import { storeModules } from '../lib/store-operations';
 import { ensureSchema, query, transaction } from './database';
 import { ContactError, deleteContactMessage, markContactMessage } from './contact';
+import { getPaymentSettings, isPaymentMethod, PaymentError, savePaymentSettings, type PaymentMethod } from './payments';
 
 export class SubscriptionError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -18,9 +19,11 @@ type Order = {
   id: string; kind: SubscriptionKind; email: string; company: string; managerName: string; selection: SubscriptionSelection;
   requestedSelection: SubscriptionSelection | null; seats: number; amountKurus: number; createdAt: Date;
   approvedAt: Date | null; expiresAt: Date | null; active: boolean; activeUsers: number; paidKurus: number;
+  paymentNotice: { payerName: string; note: string; notifiedAt: string } | null;
 };
 const columns = `id, kind, email, company, manager_name AS "managerName", selection, requested_selection AS "requestedSelection",
-  seats, amount_kurus AS "amountKurus", created_at AS "createdAt", approved_at AS "approvedAt", expires_at AS "expiresAt"`;
+  seats, amount_kurus AS "amountKurus", created_at AS "createdAt", approved_at AS "approvedAt", expires_at AS "expiresAt",
+  payment_notice AS "paymentNotice"`;
 export const isSubscriptionOrderId = (value: unknown) =>
   typeof value === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
 
@@ -102,27 +105,33 @@ function verifiedPayment(reference: unknown, amount: unknown) {
   return { reference: reference.trim().toLowerCase(), amountKurus: Math.round(Number(amount.replace(',', '.')) * 100) };
 }
 
+const paymentMethod = (value: unknown): PaymentMethod => value === undefined ? 'bank_transfer' : isPaymentMethod(value) ? value
+  : (() => { throw new SubscriptionError(400, 'Geçerli bir ödeme yöntemi seçin.'); })();
+
+/** Every recorded payment keeps its method; bank transfers are tied to the IBAN set in the payment settings. */
 async function insertPayment(client: PoolClient, orderId: string, payment: { reference: string; amountKurus: number },
-  period: string, actor: string) {
+  period: string, actor: string, method: PaymentMethod) {
   const { rows: [duplicate] } = await client.query('SELECT 1 FROM subscription_payments WHERE reference = $1', [payment.reference]);
   if (duplicate) throw new SubscriptionError(409, 'Bu ödeme referansı daha önce kaydedildi.');
-  await client.query(`INSERT INTO subscription_payments (id, order_id, amount_kurus, reference, period, recorded_by)
-    VALUES ($1,$2,$3,$4,$5,$6)`, [randomUUID(), orderId, payment.amountKurus, payment.reference, period, actor]);
+  const iban = method === 'bank_transfer' ? (await getPaymentSettings()).iban || null : null;
+  await client.query(`INSERT INTO subscription_payments (id, order_id, amount_kurus, reference, period, recorded_by, method, account_iban)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [randomUUID(), orderId, payment.amountKurus, payment.reference, period, actor, method, iban]);
 }
 
 const periodInterval = `CASE WHEN $2 = 'annual' THEN interval '1 year' ELSE interval '1 month' END`;
 
 /** Opens a paid order after its payment is verified (the existing approval flow). */
-export async function approveSubscriptionOrder(id: unknown, reference: unknown, amount: unknown, actor: string) {
+export async function approveSubscriptionOrder(id: unknown, reference: unknown, amount: unknown, actor: string, method?: unknown) {
   const payment = verifiedPayment(reference, amount);
+  const via = paymentMethod(method);
   await ensureSchema();
   return transaction(async client => {
     const order = await lockOrder(client, id);
     if (order.kind !== 'paid') throw new SubscriptionError(400, 'Deneme başvurusu ödeme olmadan onaylanır.');
     if (payment.amountKurus !== order.amountKurus) throw new SubscriptionError(400, 'Doğrulanan ödeme abonelik tutarıyla eşleşmiyor.');
     await openOrder(client, order);
-    await insertPayment(client, order.id, payment, order.selection.period, actor);
-    await client.query(`UPDATE subscription_orders SET credentials = NULL, approved_at = now(), approved_by = $3,
+    await insertPayment(client, order.id, payment, order.selection.period, actor, via);
+    await client.query(`UPDATE subscription_orders SET credentials = NULL, approved_at = now(), approved_by = $3, payment_notice = NULL,
       payment_reference = $4, expires_at = now() + ${periodInterval} WHERE id = $1`,
     [order.id, order.selection.period, actor, payment.reference]);
   });
@@ -141,8 +150,9 @@ export async function approveTrialOrder(id: unknown, actor: string) {
 }
 
 /** Records a payment for an open subscription: it becomes paid and runs for one more billing period. */
-export async function recordSubscriptionPayment(id: unknown, reference: unknown, amount: unknown, actor: string) {
+export async function recordSubscriptionPayment(id: unknown, reference: unknown, amount: unknown, actor: string, method?: unknown) {
   const payment = verifiedPayment(reference, amount);
+  const via = paymentMethod(method);
   await ensureSchema();
   return transaction(async client => {
     const order = await lockOrder(client, id);
@@ -153,8 +163,8 @@ export async function recordSubscriptionPayment(id: unknown, reference: unknown,
       throw new SubscriptionError(400, `Doğrulanan ödeme paket tutarıyla (${(expected / 100).toFixed(2)} TL) eşleşmiyor.`);
     }
     if (order.requestedSelection) await applySelection(client, order, selection);
-    await insertPayment(client, order.id, payment, selection.period, actor);
-    await client.query(`UPDATE subscription_orders SET kind = 'paid', requested_selection = NULL,
+    await insertPayment(client, order.id, payment, selection.period, actor, via);
+    await client.query(`UPDATE subscription_orders SET kind = 'paid', requested_selection = NULL, payment_notice = NULL,
       expires_at = GREATEST(COALESCE(expires_at, now()), now()) + ${periodInterval} WHERE id = $1`, [order.id, selection.period]);
   });
 }
@@ -309,7 +319,7 @@ export async function handleSuperAdminAction(path: string, body: Record<string, 
   try {
     return await superAdminAction(path, body, actor);
   } catch (error) {
-    if (error instanceof ContactError) throw new SubscriptionError(error.status, error.message);
+    if (error instanceof ContactError || error instanceof PaymentError) throw new SubscriptionError(error.status, error.message);
     throw error;
   }
 }
@@ -318,12 +328,14 @@ async function superAdminAction(path: string, body: Record<string, unknown>, act
   switch (path) {
     case '/api/admin/subscription-orders/approve':
       if (body.confirmed !== true) throw new SubscriptionError(400, 'Ödeme kaydını doğrulayın.');
-      await approveSubscriptionOrder(body.id, body.reference, body.amount, actor); return true;
+      await approveSubscriptionOrder(body.id, body.reference, body.amount, actor, body.method); return true;
     case '/api/admin/subscription-orders/trial':
       await approveTrialOrder(body.id, actor); return true;
     case '/api/admin/subscription-orders/payment':
       if (body.confirmed !== true) throw new SubscriptionError(400, 'Ödeme kaydını doğrulayın.');
-      await recordSubscriptionPayment(body.id, body.reference, body.amount, actor); return true;
+      await recordSubscriptionPayment(body.id, body.reference, body.amount, actor, body.method); return true;
+    case '/api/admin/payment-settings':
+      await savePaymentSettings(body, actor); return true;
     case '/api/admin/subscription-orders/package':
       await updateSubscriptionPackage(body.id, body); return true;
     case '/api/admin/subscription-orders/extend':

@@ -3,7 +3,7 @@ const { promisify } = require('node:util');
 const { operations, saleApproval, assessments, crossDock, hotSale, recipeControl, recipeCompliance } = require('../operations.cjs');
 const { CatalogError, catalogDetails, readCatalogCsv } = require('./pilot-catalog.cjs');
 
-function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact) {
+function createCore(database, challenge, { scanEnabled, crossDockEnabled, testerEmail }, trace, traceAccess, traceControls, mobileAccess, notifications, storeOperations, subscriptions, contact, payments) {
   const { Table, newRecordId, createSession, findSession, deleteSession, revokeSessions, ensureSchema, transaction, query } = database;
   const { createChallenge, challengeImage, verifyChallenge, allowLoginRequest } = challenge;
   const records = new Table('products');
@@ -252,6 +252,11 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
       if (path === '/api/subscription-requests' && method === 'POST') {
         requireSameOrigin(request);
         await submitSubscriptionRequest(request, response);
+        return;
+      }
+      if (path === '/api/payment-notices' && method === 'POST') {
+        requireSameOrigin(request);
+        await submitPaymentNotice(request, response);
         return;
       }
       if (path === '/api/contact-messages' && method === 'POST') {
@@ -601,6 +606,24 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     return product.storeId ?? pilotStore.id;
   }
 
+  // A customer reports a bank transfer for an order; the super admin verifies it against the account.
+  async function submitPaymentNotice(request, response) {
+    if (request.headers['content-type']?.split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
+      throw new RequestError(415, 'Ödeme bildirim formunu kullanın.');
+    }
+    const fields = new URLSearchParams(await readBody(request, 4_096));
+    const order = /^[a-f0-9-]{36}$/.test(fields.get('siparis') ?? '') ? fields.get('siparis') : '';
+    if (!order) return redirect(response, '/pricing');
+    if (!await allowLoginRequest(request, 'attempt')) return redirect(response, `/odeme?siparis=${order}&hata=limit`);
+    try {
+      await payments.submitPaymentNotice(fields);
+    } catch (error) {
+      if (error instanceof payments.PaymentError) return redirect(response, `/odeme?siparis=${order}&hata=bilgi`);
+      throw error;
+    }
+    return redirect(response, `/odeme?siparis=${order}&bildirim=1`);
+  }
+
   // Landing page contact form. A hidden "website" field catches simple bots; the login rate limit applies.
   async function submitContactMessage(request, response) {
     if (request.headers['content-type']?.split(';')[0].trim() !== 'application/x-www-form-urlencoded') {
@@ -648,7 +671,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
         const account = await activeAccount(email);
         if (!account || !await matchesPassword(account, password)) return redirect(response, destination + 'error=existing');
         await subscriptions.requestPackageChange(existingOrder, selection);
-        return redirect(response, `${destination}sent=1&order=${existingOrder}&upgrade=1`);
+        return redirect(response, `/odeme?siparis=${existingOrder}`);
       }
       if (accounts.has(email) || [testerEmail, warehouseEmail, auditorEmail].includes(email) ||
         await users.findOne({ _id: email }) || await traceAccess.activeTraceAccount(email)) {
@@ -662,7 +685,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
         if (error.code === '23505') return redirect(response, destination + 'error=existing');
         throw error;
       }
-      return redirect(response, `${destination}sent=1&order=${id}`);
+      return redirect(response, selection ? `/odeme?siparis=${id}` : `${destination}sent=1&order=${id}`);
     }
     await query('INSERT INTO subscription_requests (type, email, company) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING',
       [type, email, company]);
@@ -818,9 +841,14 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
         chains: session.demoStoreIds ? chains.filter(chain => !chain.id.startsWith('sub-')) : chains, settings, departmentGroups: groups });
       return;
     }
+    if (request.method === 'GET' && path === '/api/admin/finance/live') {
+      if (!subscriptions.mayManagePaidSubscriptions(session)) throw new RequestError(403, 'Süper admin yetkisi gerekir.');
+      json(response, 200, await payments.liveRevenue());
+      return;
+    }
     if (request.method !== 'POST') throw new RequestError(404, 'Yönetim işlemi bulunamadı.');
     const body = await readJson(request);
-    if (['/api/admin/subscription-orders/', '/api/admin/expenses', '/api/admin/contact-messages/'].some(prefix => path.startsWith(prefix))) {
+    if (['/api/admin/subscription-orders/', '/api/admin/expenses', '/api/admin/contact-messages/', '/api/admin/payment-settings'].some(prefix => path.startsWith(prefix))) {
       if (!subscriptions.mayManagePaidSubscriptions(session)) throw new RequestError(403, 'Süper admin yetkisi gerekir.');
       if (!await subscriptions.handleSuperAdminAction(path, body, session.email)) throw new RequestError(404, 'Yönetim işlemi bulunamadı.');
     } else if (path === '/api/admin/stores') {

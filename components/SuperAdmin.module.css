@@ -70,3 +70,5 @@
 .order[data-read] { background: #fff; opacity: .85; }
 .inlineActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .inlineActions .action { margin-top: 10px; }
+.liveDot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px #1f9d5526; vertical-align: .1em; }
+.modules small { display: block; color: #486558; font-weight: 500; }

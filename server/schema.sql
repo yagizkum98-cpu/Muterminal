@@ -484,3 +484,13 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   read_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS contact_messages_recent_idx ON contact_messages (created_at DESC);
+
+ALTER TABLE subscription_orders ADD COLUMN IF NOT EXISTS payment_notice jsonb;
+ALTER TABLE subscription_payments ADD COLUMN IF NOT EXISTS method text NOT NULL DEFAULT 'bank_transfer';
+ALTER TABLE subscription_payments ADD COLUMN IF NOT EXISTS account_iban text;
+CREATE TABLE IF NOT EXISTS payment_settings (
+  id text PRIMARY KEY,
+  document jsonb NOT NULL CHECK (jsonb_typeof(document) = 'object'),
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  updated_by text NOT NULL
+);

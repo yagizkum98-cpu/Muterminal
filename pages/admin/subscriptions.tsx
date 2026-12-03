@@ -1,11 +1,13 @@
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { getSession } from '../../server/application';
 import { query } from '../../server/database';
 import { mayManagePaidSubscriptions } from '../../server/subscription-access';
 import { financeReport, listSubscriptionOrders } from '../../server/subscriptions';
 import { listContactMessages } from '../../server/contact';
+import { cardProviders, getPaymentSettings, liveRevenue } from '../../server/payments';
+import { paymentMethods } from '../../lib/payment-methods';
 import { formatSubscriptionPrice, subscriptionAddOns, subscriptionPlans, trial } from '../../lib/subscription-catalog';
 import { billingPeriods, calculateSubscriptionQuote, maxSubscriptionStores, type SubscriptionSelection } from '../../lib/subscription-selection';
 import pricing from '../../components/Pricing.module.css';
@@ -15,7 +17,10 @@ type Application = { type: 'trial' | 'enterprise'; company: string; email: strin
 type Order = Awaited<ReturnType<typeof listSubscriptionOrders>>[number];
 type Finance = Awaited<ReturnType<typeof financeReport>>;
 type Message = Awaited<ReturnType<typeof listContactMessages>>[number];
-type Props = { applications: Application[]; orders: Order[]; finance: Finance; messages: Message[] };
+type Live = Awaited<ReturnType<typeof liveRevenue>>;
+type Settings = Awaited<ReturnType<typeof getPaymentSettings>>;
+type Props = { applications: Application[]; orders: Order[]; finance: Finance; messages: Message[]; live: Live;
+  settings: Settings; providers: { id: 'paytr' | 'iyzico'; name: string; configured: boolean }[] };
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, query: params }) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -25,14 +30,18 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
   const thisYear = new Date().getFullYear();
   const requested = typeof params.yil === 'string' && /^\d{4}$/.test(params.yil) ? Number(params.yil) : thisYear;
   const year = Math.min(thisYear + 1, Math.max(2020, requested));
-  const [orders, rows, finance, messages] = await Promise.all([
+  const [orders, rows, finance, messages, live, settings] = await Promise.all([
     listSubscriptionOrders(),
     query<Omit<Application, 'createdAt'> & { createdAt: Date }>(`SELECT type, company, email, created_at AS "createdAt"
       FROM subscription_requests ORDER BY created_at DESC, type, email LIMIT 100`).then(result => result.rows),
     financeReport(year),
     listContactMessages(),
+    liveRevenue(),
+    getPaymentSettings(),
   ]);
-  return { props: { orders, finance, messages,
+  const providers = (Object.keys(cardProviders) as ('paytr' | 'iyzico')[])
+    .map(id => ({ id, name: cardProviders[id].name, configured: cardProviders[id].configured() }));
+  return { props: { orders, finance, messages, live, settings, providers,
     applications: rows.map(row => ({ ...row, createdAt: row.createdAt.toISOString() })) } };
 };
 
@@ -114,9 +123,12 @@ function PaymentForm({ order, path }: { order: Order; path: string }) {
   const selection = order.requestedSelection ?? order.selection;
   const amount = order.approvedAt ? expectedKurus(selection) : order.amountKurus;
   return <ActionForm path={path} submit={order.approvedAt ? 'Ödemeyi kaydet ve süreyi uzat' : 'Ödemeyi doğrula ve paketi aç'}
-    body={fields => ({ id: order.id, reference: fields.get('reference'), amount: fields.get('amount'), confirmed: fields.has('verified') })}>
+    body={fields => ({ id: order.id, method: fields.get('method'), reference: fields.get('reference'), amount: fields.get('amount'), confirmed: fields.has('verified') })}>
     <p className={styles.hint}>Beklenen tutar: <strong>{money(amount)}</strong> (KDV dahil) · {selectionText(selection)}</p>
     <div className={styles.fields}>
+      <label>Ödeme yöntemi<select name="method" defaultValue="bank_transfer">
+        {Object.entries(paymentMethods).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select></label>
       <label>Ödeme referansı<input name="reference" minLength={3} maxLength={100} required /></label>
       <label>Doğrulanan tutar (TL)<input name="amount" inputMode="decimal" defaultValue={(amount / 100).toFixed(2)} required /></label>
     </div>
@@ -149,6 +161,11 @@ function OrderCard({ order }: { order: Order }) {
         : <time dateTime={order.createdAt}>{dateTime.format(new Date(order.createdAt))}</time>}</dd></div>
       <div><dt>Toplam tahsilat</dt><dd>{money(order.paidKurus)}</dd></div>
     </dl>
+    {order.paymentNotice && <p className={styles.request}>
+      Müşteri havale/EFT bildirdi: <strong>{order.paymentNotice.payerName}</strong> ·{' '}
+      <time dateTime={order.paymentNotice.notifiedAt}>{dateTime.format(new Date(order.paymentNotice.notifiedAt))}</time>
+      {order.paymentNotice.note && <> · {order.paymentNotice.note}</>}. Ödeme kodu <code>MT-{order.id.slice(0, 8).toUpperCase()}</code>.
+    </p>}
     {order.requestedSelection && <p className={styles.request}>
       Paket talebi: <strong>{selectionText(order.requestedSelection)}</strong> · {money(expectedKurus(order.requestedSelection))} KDV dahil.
       Ödeme kaydedildiğinde uygulanır.
@@ -238,6 +255,71 @@ function FinanceSection({ finance }: { finance: Finance }) {
   </section>;
 }
 
+/** Revenue refreshed every 30 seconds from recorded payments. */
+function LiveRevenue({ initial }: { initial: Live }) {
+  const [live, setLive] = useState(initial);
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      fetch('/api/admin/finance/live', { headers: { 'x-muterminal-panel': 'admin' } })
+        .then(response => response.ok ? response.json() : Promise.reject(new Error()))
+        .then((next: Live) => { setLive(next); setStale(false); }).catch(() => setStale(true));
+    }, 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <section id="canli-gelir" className={styles.section} aria-labelledby="live-title">
+    <div className={styles.sectionHeading}>
+      <h2 id="live-title"><span className={styles.liveDot} aria-hidden="true" />Canlı gelir</h2>
+      <p className={styles.hint} role="status">{stale ? 'Bağlantı kurulamadı, son veriler gösteriliyor' : 'Güncellendi'}{' '}
+        <time dateTime={live.updatedAt}>{dateTime.format(new Date(live.updatedAt))}</time></p>
+    </div>
+    <dl className={styles.summary}>
+      <div><dt>Bugün</dt><dd>{money(live.today)}</dd></div>
+      <div><dt>Bu ay</dt><dd>{money(live.month)}</dd></div>
+      <div><dt>Bu yıl</dt><dd>{money(live.year)}</dd></div>
+      <div><dt>Doğrulama bekleyen bildirim</dt><dd>{live.waitingNotices}</dd></div>
+    </dl>
+    <p className={styles.hint}>Tutarlar KDV dahil tahsilatlardır.{live.methods.length > 0 && ' Bu ay: '}
+      {live.methods.map(method => `${method.label} ${money(method.kurus)}`).join(' · ')}</p>
+    {live.recent.length ? <div className={styles.scroll}><table className={styles.table}>
+      <thead><tr><th scope="col">Tarih</th><th scope="col">Firma</th><th scope="col">Yöntem</th><th scope="col">Hesap (IBAN)</th><th scope="col">Tutar</th></tr></thead>
+      <tbody>{live.recent.map(payment => <tr key={payment.id}>
+        <th scope="row">{dateTime.format(new Date(payment.paidAt))}</th><td>{payment.company}</td><td>{payment.label}</td>
+        <td>{payment.accountIban ? formatIbanText(payment.accountIban) : '—'}</td><td>{money(payment.amountKurus)}</td>
+      </tr>)}</tbody>
+    </table></div> : <p className={styles.hint}>Henüz tahsilat kaydı yok.</p>}
+  </section>;
+}
+
+const formatIbanText = (iban: string) => iban.replace(/(.{4})/g, '$1 ').trim();
+
+function PaymentSettingsSection({ settings, providers }: { settings: Settings; providers: Props['providers'] }) {
+  return <section id="odeme-ayarlari" className={styles.section} aria-labelledby="payment-settings-title">
+    <h2 id="payment-settings-title">Ödeme ayarları</h2>
+    <p className={styles.hint}>Müşteriler ödeme ekranında bu hesabı görür; kaydedilen havale/EFT tahsilatları bu IBAN'a bağlanır.</p>
+    <ActionForm path="/api/admin/payment-settings" submit="Ödeme ayarlarını kaydet" body={fields => ({
+      bankName: fields.get('bankName'), accountHolder: fields.get('accountHolder'), iban: fields.get('iban'),
+      methods: { bank_transfer: fields.has('bank_transfer'), paytr: fields.has('paytr'), iyzico: fields.has('iyzico') },
+    })}>
+      <div className={styles.fields}>
+        <label>Banka adı<input name="bankName" maxLength={100} defaultValue={settings.bankName} /></label>
+        <label>Hesap sahibi<input name="accountHolder" maxLength={150} defaultValue={settings.accountHolder} /></label>
+        <label>IBAN<input name="iban" maxLength={40} defaultValue={settings.iban ? formatIbanText(settings.iban) : ''}
+          placeholder="TR00 0000 0000 0000 0000 0000 00" autoComplete="off" spellCheck={false} /></label>
+      </div>
+      <fieldset className={styles.modules}>
+        <legend>Müşteriye sunulan ödeme yöntemleri</legend>
+        <label><input type="checkbox" name="bank_transfer" defaultChecked={settings.methods.bank_transfer} /> Havale / EFT</label>
+        {providers.map(provider => <label key={provider.id}>
+          <input type="checkbox" name={provider.id} defaultChecked={settings.methods[provider.id]} /> Kredi kartı · {provider.name}
+          <small>{provider.configured ? 'API anahtarları tanımlı' : 'Anlaşma sonrası API anahtarları tanımlanınca açılır'}</small>
+        </label>)}
+      </fieldset>
+    </ActionForm>
+  </section>;
+}
+
 function MessagesSection({ messages }: { messages: Message[] }) {
   return <section id="gorusme-talepleri" className={styles.section} aria-labelledby="messages-title">
     <h2 id="messages-title">Görüşme talepleri</h2>
@@ -262,7 +344,7 @@ function MessagesSection({ messages }: { messages: Message[] }) {
   </section>;
 }
 
-export default function SuperAdmin({ applications, orders, finance, messages }: Props) {
+export default function SuperAdmin({ applications, orders, finance, messages, live, settings, providers }: Props) {
   const unread = messages.filter(message => !message.readAt).length;
   const pending = orders.filter(order => !order.approvedAt || order.requestedSelection);
   const members = orders.filter(order => order.approvedAt && !order.requestedSelection);
@@ -274,7 +356,9 @@ export default function SuperAdmin({ applications, orders, finance, messages }: 
       <nav aria-label="Bölümler" className={styles.sections}>
         <a href="#onaylar">Onaylar{pending.length > 0 && <span className={styles.count}>{pending.length}</span>}</a>
         <a href="#uyeler">Üyeler</a>
+        <a href="#canli-gelir">Canlı gelir</a>
         <a href="#gelir-gider">Gelir - gider</a>
+        <a href="#odeme-ayarlari">Ödeme ayarları</a>
         <a href="#gorusme-talepleri">Görüşme talepleri{unread > 0 && <span className={styles.count}>{unread}</span>}</a>
         <a href="#basvurular">Başvurular</a>
       </nav>
@@ -308,7 +392,9 @@ export default function SuperAdmin({ applications, orders, finance, messages }: 
         {members.length ? <ul className={styles.orders}>{members.map(order => <OrderCard key={order.id} order={order} />)}</ul>
           : <p className={styles.hint}>Henüz açılmış üyelik yok.</p>}
       </section>
+      <LiveRevenue initial={live} />
       <FinanceSection finance={finance} />
+      <PaymentSettingsSection settings={settings} providers={providers} />
       <MessagesSection messages={messages} />
       <section id="basvurular" className={styles.section} aria-labelledby="applications-title">
         <h2 id="applications-title">Kurumsal teklif ve eski deneme başvuruları</h2>
