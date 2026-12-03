@@ -1,12 +1,13 @@
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import LoginChallenge from '../components/LoginChallenge';
-import { formatSubscriptionPrice, trial } from '../lib/subscription-catalog';
+import { trial } from '../lib/subscription-catalog';
 import { billingPeriods, calculateSubscriptionQuote, parseSubscriptionSelection, subscriptionSelectionHref,
   type SubscriptionSelection } from '../lib/subscription-selection';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
 import { isSubscriptionOrderId } from '../server/subscriptions';
 import styles from '../components/Pricing.module.css';
+import VatPrice from '../components/VatPrice';
 
 const errors: Record<string, string> = {
   validation: 'Firma, e-posta ve yönetici bilgilerini kontrol edin.',
@@ -50,7 +51,7 @@ export default function Register({ enterprise, sent, error, challenge, selection
           </>}
         </div> : <>
           {quote && selection && <p><strong>{quote.plan.name}</strong> · {billingPeriods[selection.period]} · {selection.stores} mağaza<br />
-            {formatSubscriptionPrice(quote.total.gross)} KDV dahil. Çevrimiçi ödeme şu anda kullanılamıyor.</p>}
+            <VatPrice net={quote.total.net} gross={quote.total.gross} /><br />Çevrimiçi ödeme şu anda kullanılamıyor.</p>}
           {!selection && !enterprise && <p>MuCore denemesi {trial.stores} mağaza ve {trial.seats} kullanıcı içindir. Onaydan sonra başlar. Kart gerekmez.</p>}
           {error && <p role="alert">{error}</p>}
           {challenge ? <form method="post" action="/api/subscription-requests">

@@ -1,13 +1,14 @@
 import Head from 'next/head';
 import type { GetServerSideProps } from 'next';
-import { annualDiscount, formatSubscriptionPrice, subscriptionTotals, vatRate } from '../lib/subscription-catalog';
+import { annualDiscount, subscriptionTotals } from '../lib/subscription-catalog';
+import VatPrice from '../components/VatPrice';
 import { billingPeriods, calculateSubscriptionQuote, parseSubscriptionSelection, subscriptionSelectionHref,
   type SubscriptionSelection } from '../lib/subscription-selection';
 import styles from '../components/Pricing.module.css';
 
 type Props = {
   selection: SubscriptionSelection;
-  items: { id: string; name: string; net: number }[];
+  items: { id: string; name: string; net: number; gross: number }[];
   total: { net: number; vat: number; gross: number };
 };
 
@@ -16,9 +17,10 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, res
   const selection = parseSubscriptionSelection(query);
   if (!selection) return { redirect: { destination: '/pricing', permanent: false } };
   const { plan, modules, total } = calculateSubscriptionQuote(selection);
-  const items = [plan, ...modules].map(item => ({
-    id: item.id, name: item.name, net: subscriptionTotals(item.price, selection.stores)[selection.period].net,
-  }));
+  const items = [plan, ...modules].map(item => {
+    const { net, gross } = subscriptionTotals(item.price, selection.stores)[selection.period];
+    return { id: item.id, name: item.name, net, gross };
+  });
   return { props: { selection, items, total } };
 };
 
@@ -40,9 +42,9 @@ export default function Checkout({ selection, items, total }: Props) {
         <section className={styles.quote} aria-labelledby="checkout-items-heading">
           <h2 id="checkout-items-heading">Paket ve ek modüller</h2>
           <table className={styles.checkoutItems}>
-            <thead><tr><th scope="col">Seçiminiz</th><th scope="col">KDV hariç</th></tr></thead>
+            <thead><tr><th scope="col">Seçiminiz</th><th scope="col">Fiyat</th></tr></thead>
             <tbody>{items.map(item => <tr key={item.id}>
-              <th scope="row">{item.name}</th><td>{formatSubscriptionPrice(item.net)}</td>
+              <th scope="row">{item.name}</th><td><VatPrice net={item.net} gross={item.gross} /></td>
             </tr>)}</tbody>
           </table>
           <a href={editHref}>Abonelik seçimini düzenle</a>
@@ -50,9 +52,7 @@ export default function Checkout({ selection, items, total }: Props) {
         <section className={styles.quote} aria-labelledby="checkout-totals-heading">
           <h2 id="checkout-totals-heading">Ödenecek tutar</h2>
           <dl className={styles.checkoutTotals}>
-            <div><dt>KDV hariç ara toplam</dt><dd>{formatSubscriptionPrice(total.net)}</dd></div>
-            <div><dt>KDV (%{vatRate})</dt><dd>{formatSubscriptionPrice(total.vat)}</dd></div>
-            <div className={styles.grandTotal}><dt>KDV dahil toplam</dt><dd>{formatSubscriptionPrice(total.gross)}</dd></div>
+            <div className={styles.grandTotal}><dt>Toplam</dt><dd><VatPrice net={total.net} gross={total.gross} /></dd></div>
           </dl>
           <a className={styles.checkoutAction} href={subscriptionSelectionHref('/register', selection)}>Abonelik başvurusu yap</a>
           <p className={styles.quoteNotes}>Erişim, ödeme doğrulandıktan sonra açılır.</p>

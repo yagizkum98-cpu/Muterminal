@@ -63,7 +63,14 @@
 }
 .priceLabel { color: #365849; font-size: .76rem; font-weight: 650; }
 .priceAmount { font-size: clamp(.94rem, 1.45vw, 1.16rem); letter-spacing: -.02em; white-space: nowrap; }
-.priceTax { grid-column: 1 / -1; color: #4e655b; font-size: .76rem; text-align: end; }
+.priceTax { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; grid-column: 1 / -1; color: #4e655b; font-size: .76rem; }
+.plusVat { color: #4e655b; font-size: .72em; font-weight: 650; letter-spacing: 0; }
+.grossPrice { color: #125b43; font-weight: 700; font-variant-numeric: tabular-nums; }
+.priceLine .vatToggle {
+  min-height: 0; padding: 2px 8px; border: 1px solid #b9d0c1; border-radius: 6px; background: #fff;
+  color: #125b43; font: inherit; font-weight: 700; cursor: pointer;
+}
+.priceLine .vatToggle:hover { background: #e9f5ec; }
 .features { display: grid; align-content: start; gap: 5px; margin: 0; padding-left: 19px; color: #344e43; font-size: .91rem; }
 .features li::marker { color: #247356; }
 .card .features { flex: 1; }

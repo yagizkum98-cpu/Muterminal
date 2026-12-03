@@ -1,10 +1,11 @@
 import Head from 'next/head';
 import type { GetServerSideProps } from 'next';
 import { useState } from 'react';
-import { annualDiscount, enterpriseFeatures, formatSubscriptionPrice, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial, vatRate } from '../lib/subscription-catalog';
+import { annualDiscount, enterpriseFeatures, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial } from '../lib/subscription-catalog';
 import { billingPeriods, maxSubscriptionStores, parseSubscriptionSelection, subscriptionSelectionHref,
   type BillingPeriod, type PlanId, type SubscriptionSelection } from '../lib/subscription-selection';
 import styles from '../components/Pricing.module.css';
+import VatPrice from '../components/VatPrice';
 
 const initialSelection: SubscriptionSelection = { plan: 'core', period: 'monthly', stores: 1, modules: [] };
 
@@ -13,11 +14,7 @@ export const getServerSideProps: GetServerSideProps<{ selection: SubscriptionSel
 
 function PeriodPrice({ monthlyRate, period }: { monthlyRate: number; period: BillingPeriod }) {
   const amount = subscriptionTotals(monthlyRate)[period];
-  return <span className={styles.priceLine}>
-    <span className={styles.priceLabel}>{billingPeriods[period]}</span>{' '}
-    <strong className={styles.priceAmount}>{formatSubscriptionPrice(amount.net)}</strong>{' '}
-    <span className={styles.priceTax}>+ {formatSubscriptionPrice(amount.vat)} KDV</span>
-  </span>;
+  return <VatPrice label={billingPeriods[period]} net={amount.net} gross={amount.gross} />;
 }
 
 export default function PricingPage({ selection }: { selection: SubscriptionSelection }) {
@@ -45,7 +42,7 @@ export default function PricingPage({ selection }: { selection: SubscriptionSele
         <header className={`${styles.sectionHeading} ${styles.planControls}`}>
           <div>
             <h2 id="plans-heading">Paketler</h2>
-            <p>Mağaza başına fiyatlar. Yıllık ödemede %{annualDiscount} indirim. KDV %{vatRate}.</p>
+            <p>Mağaza başına fiyatlar. Yıllık ödemede %{annualDiscount} indirim. Fiyatlara KDV dahil değildir.</p>
           </div>
           <fieldset className={styles.billingToggle}>
             <legend>Ödeme dönemi</legend>
