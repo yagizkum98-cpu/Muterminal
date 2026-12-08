@@ -427,9 +427,9 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .hero:has(.hero-video) { grid-template-columns: minmax(0, 1fr) minmax(20rem, 34rem); }
 @media (max-width: 52rem) { .hero:has(.hero-video) { grid-template-columns: minmax(0, 1fr); } }
 /* Nasıl çalışır: square mascot visual */
-.how-visual:has(img[src="/muterminal-robot.webp"]) { aspect-ratio: 1; height: auto; background: #fff; }
-.how-visual img[src="/muterminal-robot.webp"] { object-fit: cover; object-position: center; }
-@media (max-width: 52rem) { .how-visual:has(img[src="/muterminal-robot.webp"]) { aspect-ratio: 1; max-width: 32rem; margin-inline: auto; } }
+.how-visual:has(img[src="/muterminal-maskot-mu.webp"]) { aspect-ratio: 1; height: auto; background: #fff; }
+.how-visual img[src="/muterminal-maskot-mu.webp"] { object-fit: cover; object-position: center; }
+@media (max-width: 52rem) { .how-visual:has(img[src="/muterminal-maskot-mu.webp"]) { aspect-ratio: 1; max-width: 32rem; margin-inline: auto; } }
 /* Landing hero: plain white, dark text */
 .hero-surface:not(.super-login) { color: var(--ink); background: #fff; border-bottom: 1px solid var(--line); }
 .hero-surface:not(.super-login) .eyebrow { color: var(--green); }

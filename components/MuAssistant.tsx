@@ -8,7 +8,7 @@ type Message = { role: 'user' | 'assistant'; content: string; source?: 'ai' | 'g
 const visitorQuestions = ['general', 'pricing', 'trial', 'expiry'];
 const panelQuestions = ['expiry', 'block', 'approval', 'difference'];
 
-/** MU: the robot assistant that opens from the bottom right corner. */
+/** MU: the mascot assistant that opens from the bottom right corner. */
 export default function MuAssistant({ panel }: { panel: boolean }) {
   const t = useTranslate();
   const language = useLanguage();
@@ -64,7 +64,7 @@ export default function MuAssistant({ panel }: { panel: boolean }) {
   return <div className={styles.root}>
     {open && <section id="mu-assistant" className={styles.window} role="dialog" aria-labelledby="mu-title">
       <header className={styles.header}>
-        <span className={styles.avatar} data-busy={busy || undefined}><img src="/mu-robot.webp" width="52" height="52" alt="" /></span>
+        <span className={styles.avatar} data-busy={busy || undefined}><img src="/mu-maskot.webp" width="52" height="52" alt="" /></span>
         <div className={styles.heading}>
           <h2 id="mu-title" className={styles.title}>MU <img src="/muterminal-barcode-mark.svg" width="32" height="22" alt="MuTerminal" /></h2>
           <p className={styles.subtitle}>{t('Akıllı Perakende Asistanı')}</p>
@@ -95,7 +95,7 @@ export default function MuAssistant({ panel }: { panel: boolean }) {
     <button ref={launcher} type="button" className={styles.launcher} data-open={open || undefined} onClick={() => open ? close() : setOpen(true)}
       aria-expanded={open} aria-controls="mu-assistant" aria-label={t('MU asistanı')}>
       <span className={styles.greeting} aria-hidden="true">{t('Ben MU, sorabilirsiniz!')}</span>
-      <span className={styles.robot}><img src="/mu-robot.webp" width="72" height="72" alt="" /></span>
+      <span className={styles.mascot}><img src="/mu-maskot.webp" width="72" height="72" alt="" /></span>
       <span className={styles.badge} aria-hidden="true"><img src="/muterminal-barcode-mark.svg" width="30" height="20" alt="" /></span>
     </button>
   </div>;
