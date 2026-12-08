@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage, useTranslate } from './LanguagePicker';
 import styles from './Market.module.css';
 
-/** Combined stores of the ten leading chains at the end of 2025. */
+/** Combined stores of the ten leading chains at the end of 2025 (USDA FAS report TU2026-0018, 30 June 2026). */
 const targetStores = 51_916;
-const sourceReport = 'https://www.fas.usda.gov/data/gain-report/2026/06/Retail%20Foods%20Annual_Ankara_Turkiye_TU2026-0018.pdf';
 const pilotSteps = ['1', '5', '25', '100+'];
 const revenueLayers = ['Mağaza başına SaaS aboneliği', 'Ek modül abonelikleri', 'Kurumsal entegrasyon ve destek hizmetleri'];
 
@@ -54,8 +53,6 @@ export default function Market() {
             <span className={styles.number} aria-hidden="true">{number(count)}</span> <span>{t('mağaza')}</span>
           </p>
           <p>{t('Türkiye’nin önde gelen 10 gıda perakende zincirine yönelik tahmini hedef pazar (TAM).')}</p>
-          <small className={styles.source}>{t('Kaynak')}: <a href={sourceReport} target="_blank" rel="noopener noreferrer">USDA FAS, Retail Foods Annual – Türkiye (TU2026-0018)</a>,{' '}
-            {t('30 Haziran 2026; 2025 yıl sonu mağaza sayısı')}</small>
         </article>
         <article className={styles.card}>
           <h3>{t('Pilot')}</h3>
