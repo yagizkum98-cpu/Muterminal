@@ -3,11 +3,12 @@ import ComingSoon from '../components/ComingSoon';
 import { addOnsInDevelopment } from '../lib/addons';
 import type { GetServerSideProps } from 'next';
 import { useState } from 'react';
-import { annualDiscount, enterpriseFeatures, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial } from '../lib/subscription-catalog';
+import { annualDiscount, enterpriseFeatures, subscriptionAddOns, subscriptionPlans, subscriptionTotals, trial, type UsdRate } from '../lib/subscription-catalog';
 import { billingPeriods, maxSubscriptionStores, parseSubscriptionSelection, subscriptionSelectionHref,
   type BillingPeriod, type PlanId, type SubscriptionSelection } from '../lib/subscription-selection';
 import styles from '../components/Pricing.module.css';
-import VatPrice from '../components/VatPrice';
+import VatPrice, { RateNote, useUsdRate } from '../components/VatPrice';
+import { usdRate } from '../server/exchange-rate';
 
 const initialSelection: SubscriptionSelection = { plan: 'core', period: 'monthly', stores: 1, modules: [] };
 
@@ -17,19 +18,21 @@ const accessNotices = {
   sure: 'Paket süreniz doldu. Yenilemek için paketinizi seçin; ödeme doğrulandığında erişiminiz açılır.',
 } as const;
 
-type Props = { selection: SubscriptionSelection; notice: string | null };
+type Props = { selection: SubscriptionSelection; notice: string | null; usd: UsdRate };
 
-export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) => {
+export const getServerSideProps: GetServerSideProps<Props> = async ({ query, res }) => {
+  res.setHeader('Cache-Control', 'no-store');
   const key = typeof query.erisim === 'string' && Object.hasOwn(accessNotices, query.erisim) ? query.erisim as keyof typeof accessNotices : null;
-  return { props: { selection: parseSubscriptionSelection(query) ?? initialSelection, notice: key ? accessNotices[key] : null } };
+  return { props: { selection: parseSubscriptionSelection(query) ?? initialSelection, notice: key ? accessNotices[key] : null,
+    usd: await usdRate() } };
 };
 
-function PeriodPrice({ monthlyRate, period }: { monthlyRate: number; period: BillingPeriod }) {
-  const amount = subscriptionTotals(monthlyRate)[period];
-  return <VatPrice label={billingPeriods[period]} net={amount.net} />;
+function PeriodPrice({ monthlyRate, period, rate }: { monthlyRate: number; period: BillingPeriod; rate: UsdRate }) {
+  return <VatPrice label={billingPeriods[period]} net={subscriptionTotals(monthlyRate)[period]} rate={rate} />;
 }
 
-export default function PricingPage({ selection, notice }: Props) {
+export default function PricingPage({ selection, notice, usd }: Props) {
+  const rate = useUsdRate(usd);
   const [planId, setPlanId] = useState<PlanId>(selection.plan);
   const [period, setPeriod] = useState<BillingPeriod>(selection.period);
   const [stores, setStores] = useState(String(selection.stores));
@@ -55,7 +58,8 @@ export default function PricingPage({ selection, notice }: Props) {
         <header className={`${styles.sectionHeading} ${styles.planControls}`}>
           <div>
             <h2 id="plans-heading">Paketler</h2>
-            <p>Mağaza başına fiyatlar. Yıllık ödemede %{annualDiscount} indirim. Fiyatlara KDV dahil değildir.</p>
+            <p>Mağaza başına fiyatlar. Yıllık ödemede %{annualDiscount} indirim. Fiyatlar ABD dolarıdır, KDV dahil değildir; ödeme güncel kurla TL olarak alınır.</p>
+            <RateNote rate={rate} />
           </div>
           <fieldset className={styles.billingToggle}>
             <legend>Ödeme dönemi</legend>
@@ -74,7 +78,7 @@ export default function PricingPage({ selection, notice }: Props) {
               <p>{option.audience}</p>
               <p className={styles.seats}>{option.seats} kullanıcı</p>
             </div>
-            <PeriodPrice monthlyRate={option.price} period={period} />
+            <PeriodPrice monthlyRate={option.price} period={period} rate={rate} />
             <ul className={styles.features}>{option.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
             <button type="button" aria-pressed={option.id === plan.id} onClick={() => setPlanId(option.id)}>Teklife ekle</button>
           </article>)}
@@ -106,7 +110,7 @@ export default function PricingPage({ selection, notice }: Props) {
                 <strong id={`module-${module.id}`}>{module.name}</strong>{' '}
                 <span id={`module-${module.id}-description`}>{module.description}</span>
               </span>{' '}
-              <PeriodPrice monthlyRate={module.price} period={period} />
+              <PeriodPrice monthlyRate={module.price} period={period} rate={rate} />
             </label>
           </li>)}</ul>
         </section>}

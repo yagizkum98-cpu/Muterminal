@@ -1,13 +1,12 @@
-import { annualDiscount, subscriptionPlans, trial } from './subscription-catalog';
+import { annualDiscount, formatUsd, subscriptionPlans, trial } from './subscription-catalog';
 import type { Language } from './language';
 
 type Text = Record<Language, string>;
 export type AssistantLink = { href: string; label: Text };
 type Topic = { id: string; question: Text; keywords: string[]; answer: Text; link?: AssistantLink };
 
-const price = (amount: number) => amount.toLocaleString('tr-TR');
 const planList = (language: Language) => subscriptionPlans.map(plan =>
-  `${plan.name}: ${price(plan.price)} TL, ${plan.seats} ${language === 'tr' ? 'kullanıcı' : 'users'}`).join('\n');
+  `${plan.name}: ${formatUsd(plan.price)}, ${plan.seats} ${language === 'tr' ? 'kullanıcı' : 'users'}`).join('\n');
 
 const packages: AssistantLink = { href: '/pricing#paketler', label: { tr: 'Paketleri gör', en: 'See the packages' } };
 export const contactLink: AssistantLink = { href: '/#goruselim', label: { tr: 'Görüşelim formunu aç', en: 'Open the contact form' } };
@@ -80,9 +79,9 @@ export const assistantTopics: Topic[] = [
       en: 'Use the "Panel sign-in" link at the bottom of the home page; your account opens its own panel. If you forgot your password, staff ask their manager and managers ask the company admin. Never type your password here.' },
     link: { href: '/?giris=form#admin-giris', label: { tr: 'Panel girişi', en: 'Panel sign-in' } } },
   { id: 'pricing', question: { tr: 'Paketler ve fiyatlar nedir?', en: 'What are the packages and prices?' },
-    keywords: ['fiyat', 'paket', 'ucret', 'abonelik', 'kac tl', 'kdv', 'price', 'pricing', 'package', 'plan', 'cost'],
-    answer: { tr: `Mağaza başına aylık fiyatlar (+ KDV):\n${planList('tr')}\nYıllık ödemede %${annualDiscount} indirim vardır. Toplam, paket fiyatı ile mağaza sayısının çarpımıdır.`,
-      en: `Monthly prices per store (+ VAT):\n${planList('en')}\nAnnual payment has a ${annualDiscount}% discount. The total is the package price times the number of stores.` }, link: packages },
+    keywords: ['fiyat', 'paket', 'ucret', 'abonelik', 'kac tl', 'kdv', 'dolar', 'doviz', 'usd', 'dollar', 'price', 'pricing', 'package', 'plan', 'cost'],
+    answer: { tr: `Mağaza başına aylık fiyatlar (+ KDV):\n${planList('tr')}\nÖdeme, TCMB döviz satış kuruyla TL olarak alınır; güncel TL karşılığı Fiyatlandırma sayfasındadır. Yıllık ödemede %${annualDiscount} indirim vardır. Toplam, paket fiyatı ile mağaza sayısının çarpımıdır.`,
+      en: `Monthly prices per store (+ VAT):\n${planList('en')}\nYou pay in Turkish lira at the Central Bank selling rate; the pricing page shows the current lira amount. Annual payment has a ${annualDiscount}% discount. The total is the package price times the number of stores.` }, link: packages },
   { id: 'trial', question: { tr: 'Ücretsiz deneme var mı?', en: 'Is there a free trial?' },
     keywords: ['deneme', 'ucretsiz', 'demo', 'trial', 'free'],
     answer: { tr: `Evet. ${trial.days} gün boyunca ${trial.stores} mağaza ve ${trial.seats} kullanıcıyla MuCore'u kartsız deneyebilirsiniz. Başvurunuz onaylandıktan sonra hesabınız açılır.`,

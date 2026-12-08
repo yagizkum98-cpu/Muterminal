@@ -517,6 +517,14 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 CREATE INDEX IF NOT EXISTS contact_messages_recent_idx ON contact_messages (created_at DESC);
 
 ALTER TABLE subscription_orders ADD COLUMN IF NOT EXISTS payment_notice jsonb;
+-- TL amount of a requested package, fixed at the exchange rate of the request.
+ALTER TABLE subscription_orders ADD COLUMN IF NOT EXISTS requested_kurus integer CHECK (requested_kurus > 0);
+CREATE TABLE IF NOT EXISTS exchange_rates (
+  currency text PRIMARY KEY,
+  rate numeric(12, 4) NOT NULL CHECK (rate > 0),
+  bulletin_date date NOT NULL,
+  checked_at timestamptz NOT NULL DEFAULT now()
+);
 ALTER TABLE subscription_payments ADD COLUMN IF NOT EXISTS method text NOT NULL DEFAULT 'bank_transfer';
 ALTER TABLE subscription_payments ADD COLUMN IF NOT EXISTS account_iban text;
 CREATE TABLE IF NOT EXISTS payment_settings (

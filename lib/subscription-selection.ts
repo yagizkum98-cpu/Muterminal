@@ -1,4 +1,4 @@
-import { subscriptionAddOns, subscriptionPlans, subscriptionTotals } from './subscription-catalog';
+import { inTry, subscriptionAddOns, subscriptionPlans, subscriptionTotals, type UsdRate } from './subscription-catalog';
 
 export const billingPeriods = { monthly: 'Aylık', annual: 'Yıllık' } as const;
 export type BillingPeriod = keyof typeof billingPeriods;
@@ -28,5 +28,9 @@ export function calculateSubscriptionQuote(selection: SubscriptionSelection) {
   const plan = subscriptionPlans.find(option => option.id === selection.plan)!;
   const modules = subscriptionAddOns.filter(module => selection.modules.includes(module.id));
   const subtotalPerStore = modules.reduce<number>((total, module) => total + module.price, plan.price);
-  return { plan, modules, total: subscriptionTotals(subtotalPerStore, selection.stores)[selection.period] };
+  return { plan, modules, netUsd: subscriptionTotals(subtotalPerStore, selection.stores)[selection.period] };
 }
+
+/** The amount to pay in kuruş, VAT included. */
+export const quoteKurus = (selection: SubscriptionSelection, rate: UsdRate) =>
+  Math.round(inTry(calculateSubscriptionQuote(selection).netUsd, rate).gross * 100);

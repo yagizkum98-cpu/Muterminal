@@ -1,5 +1,8 @@
-import { calculateSubscriptionQuote, type SubscriptionSelection } from '../lib/subscription-selection';
+import type { PoolClient } from 'pg';
+import { grossBreakdown } from '../lib/subscription-catalog';
+import { quoteKurus, type SubscriptionSelection } from '../lib/subscription-selection';
 import { query } from './database';
+import { usdRate } from './exchange-rate';
 
 export class PaymentError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -40,8 +43,9 @@ export function validIban(value: string) {
 
 export const formatIban = (iban: string) => normalizeIban(iban).replace(/(.{4})/g, '$1 ').trim();
 
-export async function getPaymentSettings(): Promise<PaymentSettings> {
-  const { rows: [row] } = await query<{ document: Partial<PaymentSettings> }>(`SELECT document FROM payment_settings WHERE id = 'default'`);
+export async function getPaymentSettings(client?: PoolClient): Promise<PaymentSettings> {
+  const sql = `SELECT document FROM payment_settings WHERE id = 'default'`;
+  const { rows: [row] } = await (client ? client.query<{ document: Partial<PaymentSettings> }>(sql) : query<{ document: Partial<PaymentSettings> }>(sql));
   return { ...emptySettings, ...row?.document, methods: { ...emptySettings.methods, ...row?.document?.methods } };
 }
 
@@ -79,18 +83,19 @@ export function availableMethods(settings: PaymentSettings) {
 export const paymentCode = (orderId: string) => `MT-${orderId.slice(0, 8).toUpperCase()}`;
 
 type PayableRow = { id: string; kind: string; company: string; selection: SubscriptionSelection;
-  requestedSelection: SubscriptionSelection | null; amountKurus: number; approvedAt: Date | null; expiresAt: Date | null;
+  requestedSelection: SubscriptionSelection | null; requestedKurus: number | null; amountKurus: number; approvedAt: Date | null; expiresAt: Date | null;
   paymentNotice: { payerName: string; note: string; notifiedAt: string } | null };
 
 /** What the customer still has to pay for an order (a new package or a requested change). */
 export async function payableOrder(id: string) {
   if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)) return null;
-  const { rows: [order] } = await query<PayableRow>(`SELECT id, kind, company, selection, requested_selection AS "requestedSelection",
+  const { rows: [order] } = await query<PayableRow>(`SELECT id, kind, company, selection, requested_selection AS "requestedSelection", requested_kurus AS "requestedKurus",
       amount_kurus AS "amountKurus", approved_at AS "approvedAt", expires_at AS "expiresAt", payment_notice AS "paymentNotice"
     FROM subscription_orders WHERE id = $1`, [id]);
   if (!order) return null;
   const selection = order.approvedAt ? order.requestedSelection : order.kind === 'paid' ? order.selection : null;
-  const total = selection ? calculateSubscriptionQuote(selection).total : null;
+  // The TL amount was fixed when the order or request was sent, so it does not move while the customer pays.
+  const total = selection ? grossBreakdown(order.approvedAt ? order.requestedKurus ?? quoteKurus(selection, await usdRate()) : order.amountKurus) : null;
   return {
     id: order.id, company: order.company, code: paymentCode(order.id), selection, total,
     due: Boolean(selection), notice: order.paymentNotice,

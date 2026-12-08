@@ -1,13 +1,14 @@
 import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import LoginChallenge from '../components/LoginChallenge';
-import { trial } from '../lib/subscription-catalog';
+import { trial, type UsdRate } from '../lib/subscription-catalog';
 import { billingPeriods, calculateSubscriptionQuote, parseSubscriptionSelection, subscriptionSelectionHref,
   type SubscriptionSelection } from '../lib/subscription-selection';
 import { createChallenge, type IssuedChallenge } from '../server/challenge';
 import { isSubscriptionOrderId } from '../server/subscriptions';
 import styles from '../components/Pricing.module.css';
-import VatPrice from '../components/VatPrice';
+import VatPrice, { useUsdRate } from '../components/VatPrice';
+import { usdRate } from '../server/exchange-rate';
 
 const errors: Record<string, string> = {
   validation: 'Firma, e-posta ve yönetici bilgilerini kontrol edin.',
@@ -18,7 +19,7 @@ const errors: Record<string, string> = {
 };
 
 type Props = { enterprise: boolean; sent: boolean; error: string | null; challenge: IssuedChallenge | null;
-  selection: SubscriptionSelection | null; order: string | null; upgrade: boolean };
+  selection: SubscriptionSelection | null; order: string | null; upgrade: boolean; usd: UsdRate };
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req, res }) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -28,10 +29,12 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query, req
   const error = typeof query.error === 'string' && Object.hasOwn(errors, query.error) ? errors[query.error] : null;
   const challenge = sent ? null : await createChallenge(req).catch(() => null);
   const order = selection && isSubscriptionOrderId(query.order) ? query.order as string : null;
-  return { props: { enterprise: query.enterprise === '1', sent, error, challenge, selection, order, upgrade: query.upgrade === '1' } };
+  return { props: { enterprise: query.enterprise === '1', sent, error, challenge, selection, order, upgrade: query.upgrade === '1',
+    usd: await usdRate() } };
 };
 
-export default function Register({ enterprise, sent, error, challenge, selection, order, upgrade }: Props) {
+export default function Register({ enterprise, sent, error, challenge, selection, order, upgrade, usd }: Props) {
+  const rate = useUsdRate(usd);
   const trialForm = !selection && !enterprise;
   const account = Boolean(selection) || trialForm;
   const title = selection ? 'Abonelik başvurusu' : enterprise ? 'MuEnterprise teklif talebi' : '30 günlük ücretsiz deneme başvurusu';
@@ -57,7 +60,7 @@ export default function Register({ enterprise, sent, error, challenge, selection
             Deneme {trial.days} gün sürer; sonrasında erişimin devam etmesi için paket ödemesi gerekir.</p>}
         </div> : <>
           {quote && selection && <p><strong>{quote.plan.name}</strong> · {billingPeriods[selection.period]} · {selection.stores} mağaza<br />
-            <VatPrice net={quote.total.net} /><br />Çevrimiçi ödeme şu anda kullanılamıyor.</p>}
+            <VatPrice net={quote.netUsd} rate={rate} /><br />Çevrimiçi ödeme şu anda kullanılamıyor.</p>}
           {trialForm && <p>MuCore denemesi {trial.stores} mağaza ve {trial.seats} kullanıcı içindir. Onaydan sonra başlar ve {trial.days} gün sürer. Kart gerekmez.
             Deneme bittiğinde aylık paket ücretlendirmesi başlar; ödeme yapılmazsa erişim kapanır.</p>}
           {selection && <p>Mevcut müşteriyseniz aynı yönetici e-postası ve şifresiyle başvurun; paketiniz ödeme doğrulandığında güncellenir.</p>}

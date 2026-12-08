@@ -6,10 +6,12 @@ import { query } from '../../server/database';
 import { mayManagePaidSubscriptions } from '../../server/subscription-access';
 import { financeReport, listSubscriptionOrders } from '../../server/subscriptions';
 import { listContactMessages } from '../../server/contact';
+import { usdRate } from '../../server/exchange-rate';
+import { RateNote } from '../../components/VatPrice';
 import { cardProviders, getPaymentSettings, liveRevenue } from '../../server/payments';
 import { paymentMethods } from '../../lib/payment-methods';
-import { formatSubscriptionPrice, subscriptionAddOns, subscriptionPlans, trial } from '../../lib/subscription-catalog';
-import { billingPeriods, calculateSubscriptionQuote, maxSubscriptionStores, type SubscriptionSelection } from '../../lib/subscription-selection';
+import { formatSubscriptionPrice, subscriptionAddOns, subscriptionPlans, trial, type UsdRate } from '../../lib/subscription-catalog';
+import { billingPeriods, maxSubscriptionStores, quoteKurus, type SubscriptionSelection } from '../../lib/subscription-selection';
 import pricing from '../../components/Pricing.module.css';
 import styles from '../../components/SuperAdmin.module.css';
 
@@ -19,7 +21,7 @@ type Finance = Awaited<ReturnType<typeof financeReport>>;
 type Message = Awaited<ReturnType<typeof listContactMessages>>[number];
 type Live = Awaited<ReturnType<typeof liveRevenue>>;
 type Settings = Awaited<ReturnType<typeof getPaymentSettings>>;
-type Props = { applications: Application[]; orders: Order[]; finance: Finance; messages: Message[]; live: Live;
+type Props = { usd: UsdRate; applications: Application[]; orders: Order[]; finance: Finance; messages: Message[]; live: Live;
   settings: Settings; providers: { id: 'paytr' | 'iyzico'; name: string; configured: boolean }[] };
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, query: params }) => {
@@ -30,7 +32,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
   const thisYear = new Date().getFullYear();
   const requested = typeof params.yil === 'string' && /^\d{4}$/.test(params.yil) ? Number(params.yil) : thisYear;
   const year = Math.min(thisYear + 1, Math.max(2020, requested));
-  const [orders, rows, finance, messages, live, settings] = await Promise.all([
+  const [orders, rows, finance, messages, live, settings, usd] = await Promise.all([
     listSubscriptionOrders(),
     query<Omit<Application, 'createdAt'> & { createdAt: Date }>(`SELECT type, company, email, created_at AS "createdAt"
       FROM subscription_requests ORDER BY created_at DESC, type, email LIMIT 100`).then(result => result.rows),
@@ -38,10 +40,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, res, 
     listContactMessages(),
     liveRevenue(),
     getPaymentSettings(),
+    usdRate(),
   ]);
   const providers = (Object.keys(cardProviders) as ('paytr' | 'iyzico')[])
     .map(id => ({ id, name: cardProviders[id].name, configured: cardProviders[id].configured() }));
-  return { props: { orders, finance, messages, live, settings, providers,
+  return { props: { usd, orders, finance, messages, live, settings, providers,
     applications: rows.map(row => ({ ...row, createdAt: row.createdAt.toISOString() })) } };
 };
 
@@ -50,7 +53,9 @@ const dateOnly = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZon
 const monthNames = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const money = (kurus: number) => formatSubscriptionPrice(kurus / 100);
 const planName = (id: string) => subscriptionPlans.find(plan => plan.id === id)?.name ?? id;
-const expectedKurus = (selection: SubscriptionSelection) => Math.round(calculateSubscriptionQuote(selection).total.gross * 100);
+/** A request keeps the TL amount the customer was shown; a plain renewal uses today's rate. */
+const expectedKurus = (order: Order, usd: UsdRate) => !order.approvedAt ? order.amountKurus
+  : order.requestedSelection ? order.requestedKurus ?? quoteKurus(order.requestedSelection, usd) : quoteKurus(order.selection, usd);
 
 async function post(path: string, body: Record<string, unknown>) {
   const response = await fetch(path, {
@@ -119,12 +124,13 @@ function PackageForm({ order }: { order: Order }) {
   </ActionForm>;
 }
 
-function PaymentForm({ order, path }: { order: Order; path: string }) {
+function PaymentForm({ order, path, usd }: { order: Order; path: string; usd: UsdRate }) {
   const selection = order.requestedSelection ?? order.selection;
-  const amount = order.approvedAt ? expectedKurus(selection) : order.amountKurus;
+  const amount = expectedKurus(order, usd);
   return <ActionForm path={path} submit={order.approvedAt ? 'Ödemeyi kaydet ve süreyi uzat' : 'Ödemeyi doğrula ve paketi aç'}
     body={fields => ({ id: order.id, method: fields.get('method'), reference: fields.get('reference'), amount: fields.get('amount'), confirmed: fields.has('verified') })}>
-    <p className={styles.hint}>Beklenen tutar: <strong>{money(amount)}</strong> (KDV dahil) · {selectionText(selection)}</p>
+    <p className={styles.hint}>Beklenen tutar: <strong>{money(amount)}</strong> (KDV dahil) · {selectionText(selection)}
+      {order.approvedAt && !order.requestedSelection && ' · Bugünkü kurla hesaplandı; kur farkı için %5’e kadar farklı tutar girilebilir.'}</p>
     <div className={styles.fields}>
       <label>Ödeme yöntemi<select name="method" defaultValue="bank_transfer">
         {Object.entries(paymentMethods).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -142,7 +148,7 @@ function status(order: Order) {
   return { label: order.kind === 'trial' ? 'Ücretsiz deneme' : 'Ücretli', tone: order.kind === 'trial' ? 'trial' : 'paid' };
 }
 
-function OrderCard({ order }: { order: Order }) {
+function OrderCard({ order, usd }: { order: Order; usd: UsdRate }) {
   const state = status(order);
   return <li className={styles.order}>
     <div className={styles.orderHeading}>
@@ -167,19 +173,19 @@ function OrderCard({ order }: { order: Order }) {
       {order.paymentNotice.note && <> · {order.paymentNotice.note}</>}. Ödeme kodu <code>MT-{order.id.slice(0, 8).toUpperCase()}</code>.
     </p>}
     {order.requestedSelection && <p className={styles.request}>
-      Paket talebi: <strong>{selectionText(order.requestedSelection)}</strong> · {money(expectedKurus(order.requestedSelection))} KDV dahil.
+      Paket talebi: <strong>{selectionText(order.requestedSelection)}</strong> · {money(expectedKurus(order, usd))} KDV dahil.
       Ödeme kaydedildiğinde uygulanır.
     </p>}
     {!order.approvedAt && order.kind === 'trial' && <ActionForm path="/api/admin/subscription-orders/trial"
       submit={`${trial.days} günlük denemeyi başlat`} body={() => ({ id: order.id })} />}
-    {!order.approvedAt && order.kind === 'paid' && <PaymentForm order={order} path="/api/admin/subscription-orders/approve" />}
-    {order.approvedAt && order.requestedSelection && <PaymentForm order={order} path="/api/admin/subscription-orders/payment" />}
+    {!order.approvedAt && order.kind === 'paid' && <PaymentForm order={order} usd={usd} path="/api/admin/subscription-orders/approve" />}
+    {order.approvedAt && order.requestedSelection && <PaymentForm order={order} usd={usd} path="/api/admin/subscription-orders/payment" />}
     <details className={styles.more}>
       <summary>Paket ve süre işlemleri</summary>
       <h4>Paketi ayarla</h4>
       <PackageForm order={order} />
       {order.approvedAt && <>
-        {!order.requestedSelection && <><h4>Ödeme kaydet</h4><PaymentForm order={order} path="/api/admin/subscription-orders/payment" /></>}
+        {!order.requestedSelection && <><h4>Ödeme kaydet</h4><PaymentForm order={order} usd={usd} path="/api/admin/subscription-orders/payment" /></>}
         <h4>Süreyi uzat</h4>
         <ActionForm path="/api/admin/subscription-orders/extend" submit="Süreyi uzat"
           body={fields => ({ id: order.id, days: Number(fields.get('days')) })}>
@@ -344,7 +350,7 @@ function MessagesSection({ messages }: { messages: Message[] }) {
   </section>;
 }
 
-export default function SuperAdmin({ applications, orders, finance, messages, live, settings, providers }: Props) {
+export default function SuperAdmin({ usd, applications, orders, finance, messages, live, settings, providers }: Props) {
   const unread = messages.filter(message => !message.readAt).length;
   const pending = orders.filter(order => !order.approvedAt || order.requestedSelection);
   const members = orders.filter(order => order.approvedAt && !order.requestedSelection);
@@ -384,12 +390,13 @@ export default function SuperAdmin({ applications, orders, finance, messages, li
       </section>
       <section id="onaylar" className={styles.section} aria-labelledby="approvals-title">
         <h2 id="approvals-title">Onay bekleyenler</h2>
-        {pending.length ? <ul className={styles.orders}>{pending.map(order => <OrderCard key={order.id} order={order} />)}</ul>
+        <RateNote rate={usd} />
+        {pending.length ? <ul className={styles.orders}>{pending.map(order => <OrderCard key={order.id} order={order} usd={usd} />)}</ul>
           : <p className={styles.hint}>Onay bekleyen başvuru veya paket talebi yok.</p>}
       </section>
       <section id="uyeler" className={styles.section} aria-labelledby="members-title">
         <h2 id="members-title">Üyeler ve paketler</h2>
-        {members.length ? <ul className={styles.orders}>{members.map(order => <OrderCard key={order.id} order={order} />)}</ul>
+        {members.length ? <ul className={styles.orders}>{members.map(order => <OrderCard key={order.id} order={order} usd={usd} />)}</ul>
           : <p className={styles.hint}>Henüz açılmış üyelik yok.</p>}
       </section>
       <LiveRevenue initial={live} />

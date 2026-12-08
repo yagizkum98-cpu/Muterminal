@@ -64,6 +64,8 @@
 .priceLabel { color: #365849; font-size: .76rem; font-weight: 650; }
 .priceAmount { font-size: clamp(.94rem, 1.45vw, 1.16rem); letter-spacing: -.02em; white-space: nowrap; }
 .priceTax { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; grid-column: 1 / -1; color: #4e655b; font-size: .76rem; }
+.priceTry { grid-column: 1 / -1; text-align: right; color: #4e655b; font-size: .8rem; }
+.page .rateNote { margin: 6px 0 0; color: #125b43; font-size: .84rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .plusVat { color: #4e655b; font-size: .72em; font-weight: 650; letter-spacing: 0; }
 .grossPrice { color: #125b43; font-weight: 700; font-variant-numeric: tabular-nums; }
 .priceLine .vatToggle {

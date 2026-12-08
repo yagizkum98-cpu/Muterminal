@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import type { PoolClient } from 'pg';
-import { calculateSubscriptionQuote, maxSubscriptionStores, type PlanId, type SubscriptionSelection } from '../lib/subscription-selection';
+import { calculateSubscriptionQuote, maxSubscriptionStores, quoteKurus, type PlanId, type SubscriptionSelection } from '../lib/subscription-selection';
 export { parseSubscriptionSelection, subscriptionSelectionHref } from '../lib/subscription-selection';
 export { mayManagePaidSubscriptions } from './subscription-access';
 import { subscriptionAddOns, subscriptionPlans, trial } from '../lib/subscription-catalog';
 import { storeModules } from '../lib/store-operations';
 import { ensureSchema, query, transaction } from './database';
+import { usdRate } from './exchange-rate';
 import { ContactError, deleteContactMessage, markContactMessage } from './contact';
 import { getPaymentSettings, isPaymentMethod, PaymentError, savePaymentSettings, type PaymentMethod } from './payments';
 
@@ -17,19 +18,20 @@ type Credentials = { salt: string; passwordHash: string };
 export type SubscriptionKind = 'paid' | 'trial';
 type Order = {
   id: string; kind: SubscriptionKind; email: string; company: string; managerName: string; selection: SubscriptionSelection;
-  requestedSelection: SubscriptionSelection | null; seats: number; amountKurus: number; createdAt: Date;
+  requestedSelection: SubscriptionSelection | null; requestedKurus: number | null; seats: number; amountKurus: number; createdAt: Date;
   approvedAt: Date | null; expiresAt: Date | null; active: boolean; activeUsers: number; paidKurus: number;
   paymentNotice: { payerName: string; note: string; notifiedAt: string } | null;
 };
 const columns = `id, kind, email, company, manager_name AS "managerName", selection, requested_selection AS "requestedSelection",
-  seats, amount_kurus AS "amountKurus", created_at AS "createdAt", approved_at AS "approvedAt", expires_at AS "expiresAt",
+  requested_kurus AS "requestedKurus", seats, amount_kurus AS "amountKurus", created_at AS "createdAt", approved_at AS "approvedAt", expires_at AS "expiresAt",
   payment_notice AS "paymentNotice"`;
 export const isSubscriptionOrderId = (value: unknown) =>
   typeof value === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
 
 /** The package a free trial starts with; billing begins after the trial with this package's monthly price. */
 export const trialSelection: SubscriptionSelection = { plan: 'core', period: 'monthly', stores: trial.stores, modules: [] };
-const grossKurus = (selection: SubscriptionSelection) => Math.round(calculateSubscriptionQuote(selection).total.gross * 100);
+/** A renewal without a fixed quote may differ this much from today's amount, because the transfer was made at another day's rate. */
+const renewalTolerance = 0.05;
 
 export async function submitSubscriptionOrder(input: {
   email: string; company: string; managerName: string; credentials: Credentials; selection: SubscriptionSelection; kind?: SubscriptionKind;
@@ -40,7 +42,7 @@ export async function submitSubscriptionOrder(input: {
   const seats = kind === 'trial' ? trial.seats : calculateSubscriptionQuote(selection).plan.seats;
   await query(`INSERT INTO subscription_orders (id,kind,email,company,manager_name,credentials,selection,seats,amount_kurus)
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-  [id, kind, input.email, input.company, input.managerName, input.credentials, selection, seats, grossKurus(selection)]);
+  [id, kind, input.email, input.company, input.managerName, input.credentials, selection, seats, quoteKurus(selection, await usdRate())]);
   return id;
 }
 
@@ -51,7 +53,10 @@ export async function orderIdForEmail(email: string) {
 
 /** An existing customer (for example after the trial) asks for a package; it opens once the payment is recorded. */
 export async function requestPackageChange(id: string, selection: SubscriptionSelection) {
-  await query('UPDATE subscription_orders SET requested_selection = $2 WHERE id = $1', [id, selection]);
+  // Sending the same request again after reporting the transfer keeps the amount that was paid.
+  await query(`UPDATE subscription_orders SET requested_selection = $2, requested_kurus = CASE
+    WHEN payment_notice IS NOT NULL AND requested_selection = $2::jsonb THEN COALESCE(requested_kurus, $3) ELSE $3 END WHERE id = $1`,
+    [id, selection, quoteKurus(selection, await usdRate())]);
 }
 
 export async function listSubscriptionOrders() {
@@ -113,7 +118,7 @@ async function insertPayment(client: PoolClient, orderId: string, payment: { ref
   period: string, actor: string, method: PaymentMethod) {
   const { rows: [duplicate] } = await client.query('SELECT 1 FROM subscription_payments WHERE reference = $1', [payment.reference]);
   if (duplicate) throw new SubscriptionError(409, 'Bu ödeme referansı daha önce kaydedildi.');
-  const iban = method === 'bank_transfer' ? (await getPaymentSettings()).iban || null : null;
+  const iban = method === 'bank_transfer' ? (await getPaymentSettings(client)).iban || null : null;
   await client.query(`INSERT INTO subscription_payments (id, order_id, amount_kurus, reference, period, recorded_by, method, account_iban)
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [randomUUID(), orderId, payment.amountKurus, payment.reference, period, actor, method, iban]);
 }
@@ -153,30 +158,33 @@ export async function approveTrialOrder(id: unknown, actor: string) {
 export async function recordSubscriptionPayment(id: unknown, reference: unknown, amount: unknown, actor: string, method?: unknown) {
   const payment = verifiedPayment(reference, amount);
   const via = paymentMethod(method);
+  const rate = await usdRate();
   await ensureSchema();
   return transaction(async client => {
     const order = await lockOrder(client, id);
     if (!order.approvedAt) throw new SubscriptionError(409, 'Önce başvuruyu onaylayın.');
     const selection = order.requestedSelection ?? order.selection;
-    const expected = grossKurus(selection);
-    if (payment.amountKurus !== expected) {
+    const quoted = order.requestedSelection ? order.requestedKurus : null;
+    const expected = quoted ?? quoteKurus(selection, rate);
+    if (Math.abs(payment.amountKurus - expected) > (quoted === null ? expected * renewalTolerance : 0)) {
       throw new SubscriptionError(400, `Doğrulanan ödeme paket tutarıyla (${(expected / 100).toFixed(2)} TL) eşleşmiyor.`);
     }
-    if (order.requestedSelection) await applySelection(client, order, selection);
+    if (order.requestedSelection) await applySelection(client, order, selection, payment.amountKurus);
     await insertPayment(client, order.id, payment, selection.period, actor, via);
-    await client.query(`UPDATE subscription_orders SET kind = 'paid', requested_selection = NULL, payment_notice = NULL,
-      expires_at = GREATEST(COALESCE(expires_at, now()), now()) + ${periodInterval} WHERE id = $1`, [order.id, selection.period]);
+    await client.query(`UPDATE subscription_orders SET kind = 'paid', requested_selection = NULL, requested_kurus = NULL,
+      payment_notice = NULL, amount_kurus = $3,
+      expires_at = GREATEST(COALESCE(expires_at, now()), now()) + ${periodInterval} WHERE id = $1`, [order.id, selection.period, payment.amountKurus]);
   });
 }
 
-async function applySelection(client: PoolClient, order: Order, selection: SubscriptionSelection, seats?: number) {
+async function applySelection(client: PoolClient, order: Order, selection: SubscriptionSelection, amountKurus: number, seats?: number) {
   if (selection.stores < order.selection.stores) throw new SubscriptionError(400, 'Mağaza sayısı azaltılamaz.');
   await provisionStores(client, order, order.selection.stores + 1, selection.stores, selection.modules);
   const enabled = Object.fromEntries(storeModules.map(module => [module.id, selection.modules.includes(module.id)]));
   await client.query(`UPDATE store_operation_settings SET document = jsonb_set(document, '{enabled}', $2::jsonb)
     WHERE store_id IN (SELECT store_id FROM subscription_stores WHERE order_id = $1)`, [order.id, JSON.stringify(enabled)]);
   await client.query('UPDATE subscription_orders SET selection = $2, seats = $3, amount_kurus = $4 WHERE id = $1',
-    [order.id, selection, seats ?? calculateSubscriptionQuote(selection).plan.seats, grossKurus(selection)]);
+    [order.id, selection, seats ?? calculateSubscriptionQuote(selection).plan.seats, amountKurus]);
 }
 
 function packageInput(body: Record<string, unknown>): { selection: SubscriptionSelection; seats: number } {
@@ -194,15 +202,16 @@ function packageInput(body: Record<string, unknown>): { selection: SubscriptionS
 /** Super admin sets a member's package directly (for example to widen a trial). */
 export async function updateSubscriptionPackage(id: unknown, body: Record<string, unknown>) {
   const { selection, seats } = packageInput(body);
+  const amountKurus = quoteKurus(selection, await usdRate());
   await ensureSchema();
   return transaction(async client => {
     const order = await lockOrder(client, id);
     if (!order.approvedAt) {
       await client.query('UPDATE subscription_orders SET selection = $2, seats = $3, amount_kurus = $4 WHERE id = $1',
-        [order.id, selection, seats, grossKurus(selection)]);
+        [order.id, selection, seats, amountKurus]);
       return;
     }
-    await applySelection(client, order, selection, seats);
+    await applySelection(client, order, selection, amountKurus, seats);
   });
 }
 

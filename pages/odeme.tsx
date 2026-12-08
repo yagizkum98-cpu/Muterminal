@@ -92,7 +92,7 @@ export default function Payment({ order, bank, status }: Props) {
             <div><dt>KDV (%{vatRate})</dt><dd>{formatSubscriptionPrice(order.total.vat)}</dd></div>
             <div className={styles.grandTotal}><dt>KDV dahil toplam</dt><dd>{formatSubscriptionPrice(order.total.gross)}</dd></div>
           </dl>
-          <p className={styles.quoteNotes}>Erişim, ödeme doğrulandıktan sonra açılır.</p>
+          <p className={styles.quoteNotes}>TL tutarı siparişinizdeki kurla sabitlendi; kur değişse de bu sipariş için aynı kalır. Erişim, ödeme doğrulandıktan sonra açılır.</p>
         </section>
       </div>}
     </main>
