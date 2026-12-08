@@ -27,8 +27,8 @@ export function subscriptionSelectionHref(page: '/pricing' | '/checkout' | '/reg
 export function calculateSubscriptionQuote(selection: SubscriptionSelection) {
   const plan = subscriptionPlans.find(option => option.id === selection.plan)!;
   const modules = subscriptionAddOns.filter(module => selection.modules.includes(module.id));
-  const subtotalPerStore = modules.reduce<number>((total, module) => total + module.price, plan.price);
-  return { plan, modules, netUsd: subscriptionTotals(subtotalPerStore, selection.stores)[selection.period] };
+  const netUsd = [plan, ...modules].reduce((total, item) => total + subscriptionTotals(item.price, selection.stores)[selection.period], 0);
+  return { plan, modules, netUsd };
 }
 
 /** The amount to pay in kuruş, VAT included. */
