@@ -1505,5 +1505,21 @@
   "Basılacak etiket yok. Talebi gerekçesiyle reddedin.": "There are no labels to print. Reject the request with a reason.",
   "Ürün adı veya fiyat değişti. Listeyi yenileyip etiketleri yeniden yazdırın.": "The product name or price changed. Refresh the list and print the labels again.",
   "Yalnızca onaylanmış raf farkları aktarılabilir.": "Only approved shelf differences can be moved.",
-  "Bu fark daha önce MuDifference’a aktarıldı.": "This difference was already moved to MuDifference."
+  "Bu fark daha önce MuDifference’a aktarıldı.": "This difference was already moved to MuDifference.",
+  "Pazar ve hedef": "Market and goal",
+  "Pazar büyük.": "The market is big.",
+  "Türkiye’de on binlerce zincir market ve perakende mağazası faaliyet gösteriyor. Her gün milyonlarca ürünün stok, son kullanma tarihi, iade ve operasyonel kontrol süreçleri yönetiliyor.": "Tens of thousands of chain markets and retail stores operate in Türkiye. Every day, stock, expiry dates, returns and operational checks are managed for millions of products.",
+  "Ancak ürün kontrolleri, personel kararları ve yönetici onayları her zaman tek bir dijital iş akışında birleşmiyor.": "But product checks, staff decisions and manager approvals do not always come together in one digital workflow.",
+  "Biz bunu değiştiriyoruz.": "We are changing that.",
+  "Pazarın boyutu": "Market size",
+  "Türkiye’nin önde gelen 10 gıda perakende zincirine yönelik tahmini hedef pazar (TAM).": "Estimated target market (TAM) across Türkiye’s 10 leading food retail chains.",
+  "Pilot": "Pilot",
+  "2027 Hedefi": "2027 goal",
+  "mağaza": "stores",
+  "pilot mağaza": "pilot store",
+  "Gelir modeli": "Revenue model",
+  "Katman": "Layers",
+  "Mağaza başına SaaS aboneliği": "SaaS subscription per store",
+  "Ek modül abonelikleri": "Add-on module subscriptions",
+  "Kurumsal entegrasyon ve destek hizmetleri": "Enterprise integration and support services"
 }
