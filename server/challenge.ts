@@ -26,20 +26,28 @@ const alphabet = Object.keys(glyphs);
 const codeLength = 5;
 const lifetime = 5 * 60 * 1000;
 
-export async function allowLoginRequest(request: IncomingMessage, action: 'issue' | 'attempt') {
+export function requestIp(request: IncomingMessage) {
   const forwarded = process.env.VERCEL === '1' ? request.headers['x-vercel-forwarded-for'] : undefined;
   const forwardedIp = typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '';
-  const ip = (isIP(forwardedIp) ? forwardedIp : request.socket.remoteAddress ?? 'unknown').replace(/^::ffff:/, '');
-  const key = createHash('sha256').update(`${action}:${ip}`).digest('hex');
+  return (isIP(forwardedIp) ? forwardedIp : request.socket.remoteAddress ?? 'unknown').replace(/^::ffff:/, '');
+}
+
+/** Counts one use of `name` in its current time window; false once the limit is reached. */
+export async function consumeLimit(name: string, limit: number, seconds: number) {
+  if (limit < 1) return false;
   const { rowCount } = await query(`
     INSERT INTO login_limits (key, attempts, expires_at)
-    VALUES ($1, 1, now() + interval '5 minutes')
+    VALUES ($1, 1, now() + make_interval(secs => $3))
     ON CONFLICT (key) DO UPDATE SET
       attempts = CASE WHEN login_limits.expires_at <= now() THEN 1 ELSE login_limits.attempts + 1 END,
       expires_at = CASE WHEN login_limits.expires_at <= now() THEN EXCLUDED.expires_at ELSE login_limits.expires_at END
     WHERE login_limits.expires_at <= now() OR login_limits.attempts < $2
-  `, [key, action === 'issue' ? 90 : 15]);
+  `, [createHash('sha256').update(name).digest('hex'), limit, seconds]);
   return rowCount === 1;
+}
+
+export function allowLoginRequest(request: IncomingMessage, action: 'issue' | 'attempt') {
+  return consumeLimit(`${action}:${requestIp(request)}`, action === 'issue' ? 90 : 15, 300);
 }
 
 function renderCode(letters: string[]) {

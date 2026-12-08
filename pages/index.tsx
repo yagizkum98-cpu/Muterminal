@@ -211,8 +211,8 @@ export default function Landing({ role, loginTitle, error, passwordChanged, chal
     </div>}
     <section className="wrap how-it-works" id="nasil-calisir" aria-labelledby="how-title">
       <div className="how-visual">
-        <img src="/muterminal-maskot.webp" width="1000" height="1000" loading="lazy"
-          alt={t("MuTerminal maskotu: mağaza operasyonları, barkod ile kontrol, karar ve onay, kayıt ve rapor")} />
+        <img src="/muterminal-robot.webp" width="950" height="950" loading="lazy"
+          alt={t("MuTerminal robotu MU, elinde tablet ve belinde barkod okuyucuyla")} />
       </div>
       <div className="how-copy">
         <p className="section-kicker">{t("Nasıl çalışır")}</p>

@@ -29,6 +29,8 @@ export default function Kvkk() {
         <h2>Aktarım</h2>
         <p>Verileriniz yalnızca hizmetin sunulması için gerekli olduğu ölçüde barındırma ve altyapı hizmeti aldığımız
           sağlayıcılarla ve yasal olarak yetkili kurumlarla paylaşılabilir.</p>
+        <p>MU asistanına yazdığınız mesajlar, yapay zekâ yanıtları etkin olduğunda yanıt üretmek için yurt dışındaki yapay zekâ
+          hizmet sağlayıcısına (Anthropic) iletilir. Asistana kişisel veri veya şifre yazmayın.</p>
         <h2>Haklarınız</h2>
         <p>KVKK madde 11 uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini
           isteme ve işlemeye itiraz etme haklarına sahipsiniz. Taleplerinizi <a href="/#goruselim">Görüşelim</a> formu üzerinden

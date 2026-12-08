@@ -427,21 +427,17 @@ a { color: var(--forest); text-underline-offset: .18em; }
 .hero:has(.hero-video) { grid-template-columns: minmax(0, 1fr) minmax(20rem, 34rem); }
 @media (max-width: 52rem) { .hero:has(.hero-video) { grid-template-columns: minmax(0, 1fr); } }
 /* Nasıl çalışır: square mascot visual */
-.how-visual:has(img[src="/muterminal-maskot.webp"]) { aspect-ratio: 1; height: auto; background: #0b1f18; }
-.how-visual img[src="/muterminal-maskot.webp"] { object-fit: cover; object-position: center; }
-@media (max-width: 52rem) { .how-visual:has(img[src="/muterminal-maskot.webp"]) { aspect-ratio: 1; max-width: 32rem; margin-inline: auto; } }
-/* Landing hero background image: darker on the text side, the product scene shows on the right */
-.hero-surface:not(.super-login) {
-  position: relative;
-  background:
-    linear-gradient(90deg, #0b2b23f2 0%, #0b2b23d9 38%, #0b2b2399 70%, #0b2b2366 100%),
-    linear-gradient(180deg, #0b2b2333 0%, #0b2b23bf 100%),
-    url("/landing-hero-bg.webp") center / cover no-repeat, var(--forest);
-}
-@media (max-width: 52rem) {
-  .hero-surface:not(.super-login) {
-    background:
-      linear-gradient(180deg, #0b2b23e6 0%, #0b2b23cc 100%),
-      url("/landing-hero-bg.webp") center / cover no-repeat, var(--forest);
-  }
-}
+.how-visual:has(img[src="/muterminal-robot.webp"]) { aspect-ratio: 1; height: auto; background: #fff; }
+.how-visual img[src="/muterminal-robot.webp"] { object-fit: cover; object-position: center; }
+@media (max-width: 52rem) { .how-visual:has(img[src="/muterminal-robot.webp"]) { aspect-ratio: 1; max-width: 32rem; margin-inline: auto; } }
+/* Landing hero: plain white, dark text */
+.hero-surface:not(.super-login) { color: var(--ink); background: #fff; border-bottom: 1px solid var(--line); }
+.hero-surface:not(.super-login) .eyebrow { color: var(--green); }
+.hero-surface:not(.super-login) .hero-lead { color: var(--muted); }
+.hero-surface:not(.super-login) .hero-points { color: var(--ink); }
+.hero-surface:not(.super-login) .hero-points li::before { border-color: var(--green); }
+.hero-surface:not(.super-login) .hero-secondary { color: var(--forest); border-color: #8fb09f; }
+.hero-surface:not(.super-login) .hero-secondary:hover { background: var(--pale); }
+.hero-surface:not(.super-login) :focus-visible { outline-color: #ad7b24; }
+.hero-surface:not(.super-login) :is(.login-card, .hero-video) { box-shadow: 0 .9rem 2.4rem #14392c26; }
+.hero-surface:not(.super-login) .login-card { border: 1px solid var(--line); }
