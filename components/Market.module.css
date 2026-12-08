@@ -29,6 +29,8 @@
 .figure { color: #fff; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
 .number { font-size: clamp(2.2rem, 4.4vw, 3.2rem); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .unit { color: #c5f48c; font-size: 1.05rem; letter-spacing: 0; white-space: nowrap; text-transform: capitalize; }
+.source { display: block; margin-top: .45rem; color: #bfe3cd; font-size: .8rem; }
+.source a { color: #c5f48c; text-underline-offset: 2px; }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: .6rem; margin: 0; padding: 0; list-style: none; }
 .steps li { display: grid; grid-template-rows: 3.85rem; justify-items: start; font-size: .8rem; line-height: 1.25; color: #cce9d6; }
 .steps strong { color: #fff; font-size: 1.3rem; line-height: 1.2; }

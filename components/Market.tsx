@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage, useTranslate } from './LanguagePicker';
 import styles from './Market.module.css';
 
+/** Combined stores of the ten leading chains at the end of 2025. */
 const targetStores = 51_916;
+const sourceReport = 'https://www.fas.usda.gov/data/gain-report/2026/06/Retail%20Foods%20Annual_Ankara_Turkiye_TU2026-0018.pdf';
 const pilotSteps = ['1', '5', '25', '100+'];
 const revenueLayers = ['Mağaza başına SaaS aboneliği', 'Ek modül abonelikleri', 'Kurumsal entegrasyon ve destek hizmetleri'];
 
@@ -58,11 +60,13 @@ export default function Market() {
               <span className={styles.srOnly}>{number(targetStores)}</span>
               <span className={styles.number} aria-hidden="true">{number(count)}</span> <span className={styles.unit}>{t('mağaza')}</span>
             </td>
-            <td>{t('Türkiye’nin önde gelen 10 gıda perakende zincirine yönelik tahmini hedef pazar (TAM).')}</td>
+            <td>{t('Türkiye’nin önde gelen 10 gıda perakende zincirine yönelik tahmini hedef pazar (TAM).')}
+              <small className={styles.source}>{t('Kaynak')}: <a href={sourceReport} target="_blank" rel="noopener noreferrer">USDA FAS, Retail Foods Annual – Türkiye (TU2026-0018)</a>,{' '}
+                {t('30 Haziran 2026; 2025 yıl sonu mağaza sayısı')}</small></td>
           </tr>
           <tr style={order(1)}>
             <th scope="row">{t('Pilot')}</th>
-            <td className={styles.figure}>FİLE Market <span className={styles.unit}>{t('2027 Hedefi')}</span></td>
+            <td className={styles.figure}>{t('Ulusal market zinciri')} <span className={styles.unit}>{t('2027 Hedefi')}</span></td>
             <td><ol className={styles.steps}>{pilotSteps.map((stores, index) => <li key={stores} style={order(index)}>
               <span className={styles.bar} aria-hidden="true" />
               <strong>{stores}</strong> <span>{t(index ? 'mağaza' : 'pilot mağaza')}</span>
