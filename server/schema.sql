@@ -95,6 +95,37 @@ CREATE INDEX IF NOT EXISTS store_operation_pending_idx ON store_operation_record
 CREATE INDEX IF NOT EXISTS store_operation_temperature_idx ON store_operation_records (store_id, (fields->>'area'), created_at DESC, id DESC)
   WHERE module_id = 'temperature';
 
+-- MuLabel requests and MuShelfCount counts: barcode lists that the branch manager decides on.
+CREATE TABLE IF NOT EXISTS shelf_lists (
+  id uuid PRIMARY KEY,
+  store_id text NOT NULL,
+  module_id text NOT NULL CHECK (module_id IN ('label', 'shelf-count')),
+  actor text NOT NULL,
+  created_at timestamptz(3) NOT NULL DEFAULT clock_timestamp(),
+  status text NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'reviewing', 'approved', 'printed', 'completed', 'rejected', 'recount', 'recounted')),
+  items jsonb NOT NULL CHECK (jsonb_typeof(items) = 'array'),
+  note text NOT NULL,
+  department text,
+  shelf text,
+  count_type text,
+  payload jsonb NOT NULL,
+  log jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(log) = 'array')
+);
+CREATE INDEX IF NOT EXISTS shelf_lists_history_idx ON shelf_lists (store_id, module_id, created_at DESC, id DESC);
+
+-- Quantities of one shelf. They are never filled from the total store stock.
+CREATE TABLE IF NOT EXISTS shelf_quantities (
+  store_id text NOT NULL,
+  shelf text NOT NULL,
+  barcode text NOT NULL,
+  name text NOT NULL,
+  target integer CHECK (target >= 0),
+  verified integer CHECK (verified >= 0),
+  counted_at timestamptz(3),
+  PRIMARY KEY (store_id, shelf, barcode)
+);
+
 CREATE TABLE IF NOT EXISTS account_password_overrides (
   id text PRIMARY KEY,
   document jsonb NOT NULL CHECK (jsonb_typeof(document) = 'object')

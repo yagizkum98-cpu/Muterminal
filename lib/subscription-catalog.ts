@@ -15,6 +15,7 @@ const prices = {
   temperature: 249, cashier: 349, warehouse: 399, price: 249, 'heat-map': 299,
   'cold-chain': 299, queue: 249, 'pos-check': 199, shelf: 199, waste: 249,
   task: 199, cleaning: 149, equipment: 199, receiving: 299, shift: 149, energy: 199, safety: 199,
+  label: 199, 'shelf-count': 249,
 } as const;
 
 export const subscriptionAddOns = storeModules.map(module => ({

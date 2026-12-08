@@ -7,9 +7,9 @@ import { ensureSchema, query, transaction, type Document } from './database';
 import type { PanelRole } from './panels';
 import { storeSubscription } from './subscriptions';
 
-type Session = { role: PanelRole; email: string; canApprove: boolean };
+export type Session = { role: PanelRole; email: string; canApprove: boolean };
 type Module = (typeof storeModules)[number];
-const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+export const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const recordColumns = 'id, fields AS values, checklist, note, observation, actor, created_at AS "createdAt", status, review, progress_log AS "progressLog"';
 const pageSize = 20;
 
@@ -17,17 +17,17 @@ export class StoreOperationError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-function invalid(message: string): never {
+export function invalid(message: string): never {
   throw new StoreOperationError(400, message);
 }
 
-function moduleById(id: unknown) {
+export function moduleById(id: unknown) {
   const module = storeModules.find(item => item.id === id);
   if (!module) throw new StoreOperationError(404, 'Mağaza modülü bulunamadı.');
   return module;
 }
 
-async function loadSettings(store: string, client?: PoolClient): Promise<OperationSettings> {
+export async function loadSettings(store: string, client?: PoolClient): Promise<OperationSettings> {
   const sql = 'SELECT document FROM store_operation_settings WHERE store_id = $1';
   const result = client ? await client.query<{ document: Partial<OperationSettings> }>(sql, [store])
     : await query<{ document: Partial<OperationSettings> }>(sql, [store]);
@@ -40,7 +40,7 @@ async function loadSettings(store: string, client?: PoolClient): Promise<Operati
   };
 }
 
-async function withSettings<T>(store: string, work: (client: PoolClient, settings: OperationSettings) => Promise<T>) {
+export async function withSettings<T>(store: string, work: (client: PoolClient, settings: OperationSettings) => Promise<T>) {
   await ensureSchema();
   return transaction(async client => {
     await client.query("INSERT INTO store_operation_settings (store_id) VALUES ($1) ON CONFLICT DO NOTHING", [store]);
@@ -49,11 +49,11 @@ async function withSettings<T>(store: string, work: (client: PoolClient, setting
   });
 }
 
-function requireEnabled(module: Module, settings: OperationSettings) {
+export function requireEnabled(module: Module, settings: OperationSettings) {
   if (!settings.enabled[module.id]) throw new StoreOperationError(404, 'Bu modül seçilen mağazada kapalı.');
 }
 
-function stringValue(value: unknown, label: string, limit: number, optional = false) {
+export function stringValue(value: unknown, label: string, limit: number, optional = false) {
   if (value == null && optional) return '';
   if (typeof value !== 'string' || (!optional && !value.trim()) || value.trim().length > limit ||
     /[\u0000\uD800-\uDFFF]/u.test(value)) {
@@ -62,7 +62,7 @@ function stringValue(value: unknown, label: string, limit: number, optional = fa
   return value.trim();
 }
 
-function numberValue(value: unknown, label: string, min: number, max: number, decimals = false) {
+export function numberValue(value: unknown, label: string, min: number, max: number, decimals = false) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max ||
     (decimals ? Math.round(value * 100) / 100 !== value : !Number.isInteger(value))) {
     return invalid(`${label} alanını kontrol edin.`);
@@ -124,7 +124,7 @@ export async function storeOperationView(store: string, session: Session, params
 
 export async function saveStoreOperation(store: string, session: Session, body: Document) {
   const module = moduleById(body.module);
-  if (module.report) return invalid('Bu modül ölçüm kayıtlarını gösterir.');
+  if (module.report || module.list) return invalid('Bu modülde kontrol kaydı oluşturulamaz.');
   if (typeof body.id !== 'string' || !uuid.test(body.id)) return invalid('Geçersiz kayıt numarası.');
   const values = fieldValues(module, body.values);
   const note = stringValue(body.note, 'Personel notu', 1000, true);

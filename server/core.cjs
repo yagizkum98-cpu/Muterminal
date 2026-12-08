@@ -1815,6 +1815,23 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     if (!result.matchedCount) throw new RequestError(409, 'Kayıt durumu değişti. Güncel kaydı kontrol edin.');
   }
 
+  // A shelf quantity is not the store stock, so the manager enters the store totals for the MuDifference record.
+  async function transferDifference(store, session, body) {
+    const { list, item } = await storeOperations.countDifference(store, session, body);
+    const product = await newProduct({
+      name: item.name, code: storeOperations.displayBarcode(item.barcode), lot: body.lot, department: list.department, type: 'Depo Fark', expired: false,
+      details: { systemStock: body.systemStock, physicalStock: body.physicalStock },
+    }, session);
+    product.storeId = store;
+    product.createdBy = session.email;
+    product.shelfCount = { id: list.id, shelf: list.shelf, expected: item.expected, counted: item.counted };
+    const { insertedId } = await records.insertOne(product, async (client, productId) => {
+      await lockProductBarcode(client, product);
+      await storeOperations.linkCountDifference(client, store, session, body, productId);
+    });
+    return insertedId;
+  }
+
   async function handleStoreOperations(request, response, session) {
     const params = new URL(request.url, 'http://localhost').searchParams;
     const selectedStore = params.get('store') ?? session.storeId;
@@ -1823,17 +1840,32 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
     }
     const store = await requiredStore(selectedStore, session);
     if (request.method === 'GET') {
-      return json(response, 200, await storeOperations.storeOperationView(store, session, params));
+      const view = storeOperations.isListModule(params.get('module')) ? storeOperations.shelfListView : storeOperations.storeOperationView;
+      return json(response, 200, await view(store, session, params));
     }
     if (request.method === 'POST') {
-      const body = await readJson(request);
+      const body = await readJson(request, 64_000);
+      const approver = session.subscription && session.role === 'manager' ? { ...session, canApprove: true } : session;
+      if (body.action === 'list') {
+        if (body.module === 'shelf-count') await requiredDepartment(body.department);
+        const created = await storeOperations.createShelfList(store, session, body);
+        return json(response, created ? 201 : 200, { id: body.id });
+      }
+      if (body.action === 'list-status') {
+        await storeOperations.moveShelfList(store, approver, body);
+        return json(response, 200, { id: body.id });
+      }
+      if (body.action === 'shelf-target') {
+        await storeOperations.setShelfTarget(store, session, body);
+        return json(response, 200, {});
+      }
+      if (body.action === 'difference') return json(response, 201, { id: await transferDifference(store, approver, body) });
       if (body.action === 'create') {
         const created = await storeOperations.saveStoreOperation(store, session, body);
         return json(response, created ? 201 : 200, { id: body.id });
       }
       if (body.action === 'review') {
-        await storeOperations.reviewStoreOperation(store, session.subscription && session.role === 'manager'
-          ? { ...session, canApprove: true } : session, body);
+        await storeOperations.reviewStoreOperation(store, approver, body);
         return json(response, 200, { id: body.id });
       }
       if (body.action === 'progress') {

@@ -19,6 +19,8 @@ type StoreModule = {
   checklist: string[];
   enabledByDefault?: boolean;
   report?: boolean;
+  /** Works with barcode lists (lib/shelf-lists.ts) instead of single control records. */
+  list?: boolean;
 };
 
 const text = (key: string, label: string, optional = false): Field => ({ key, label, kind: 'text', optional });
@@ -121,6 +123,8 @@ export const storeModules: StoreModule[] = [
     fields: [text('shift', 'Vardiya'), text('handover', 'Devralan personel'), text('openItems', 'Açık işler ve sorunlar')],
     checklist: ['Açık işleri ve devralan personeli doğruladım.'],
   },
+  { id: 'label', name: 'MuLabel Lite', description: 'Etiket talebi, yönetici onayı ve etiket baskısı', fields: [], checklist: [], list: true },
+  { id: 'shelf-count', name: 'MuShelfCount Lite', description: 'Barkodla raf sayımı, fark listesi ve yönetici onayı', fields: [], checklist: [], list: true },
 ];
 
 export type ReferenceRange = { min: number; max: number };

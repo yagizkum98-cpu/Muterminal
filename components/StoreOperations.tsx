@@ -3,8 +3,10 @@ import {
   nextOperationStates, observeOperation, storeModules, temperatureAreas,
   type Observation, type OperationSettings, type OperationValue, type StoreOperationRecord,
 } from '../lib/store-operations';
+import type { ListModule } from '../lib/shelf-lists';
 import type { PanelRole } from '../server/panels';
 import { useLanguage, useTranslate } from './LanguagePicker';
+import ShelfLists from './ShelfLists';
 import styles from './StoreOperations.module.css';
 
 type StoreLocation = { id: string; name: string };
@@ -110,6 +112,8 @@ function StoreWorkspace({ store, role, request, canApprove, showLocked }: {
     </nav>
     {selection === 'settings' && role !== 'staff' ? <SettingsEditor
       {...{ role, request, path, settings, setSettings }} />
+      : current?.list ? <ShelfLists key={current.id} module={current.id as ListModule} newId={newRequestId}
+        {...{ request, path, role }} canApprove={canApprove || role === 'manager'} />
       : current ? <ModuleWorkspace key={current.id} module={current} {...{ settings, canApprove, request, path, role }} />
         : <section className={styles.surface}><p>{t('Bu mağazada etkin ek modül yok.')}</p></section>}
   </div>;

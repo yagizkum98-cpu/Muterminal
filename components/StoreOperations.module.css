@@ -90,7 +90,7 @@
 .heatmap > div { display: grid; justify-items: start; gap: 6px; }
 .heatmap h4, .heatmap p { margin: 0; }
 .heatmap strong { font-size: 1.5rem; }
-.records { display: grid; gap: 10px; list-style: none; padding: 0; }
+.records { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; list-style: none; padding: 0; }
 .records dt, .recordHeading span, .review span { color: var(--muted); font-size: .9rem; }
 .records dd { margin: 0; }
 .records form, .review { margin-top: 12px; }
@@ -98,6 +98,20 @@
 .review p { margin: 4px 0 0; }
 .progressLog { padding-inline-start: 24px; }
 .progressLog p { margin: 3px 0 8px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.filters button { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; min-height: 36px; padding: 4px 12px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: white; }
+.tableWrap { overflow-x: auto; margin-block: 10px; }
+.tableWrap .items { width: 100%; min-width: 0; border-collapse: collapse; }
+.items :is(th, td) { padding: 8px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+.items th { color: var(--muted); font-size: .85rem; }
+.items :is(th, td):first-child { min-width: 125px; }
+.items small { display: block; color: var(--muted); }
+.items input { width: 100%; max-width: 110px; }
+.items details { margin-top: 6px; }
+.items details input { max-width: none; }
+.targets { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
+.targets > summary { font-weight: 650; cursor: pointer; margin-bottom: 10px; }
 @media (max-width: 800px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .navigation { display: flex; flex-wrap: wrap; align-items: center; }

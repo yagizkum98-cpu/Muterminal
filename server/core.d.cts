@@ -5,7 +5,7 @@ import type { AccountScope } from './trace-access';
 export function createCore(database: typeof import('./database'), challenge: typeof import('./challenge'), features: typeof import('./features'),
   trace: typeof import('./trace'), traceAccess: typeof import('./trace-access'), traceControls: typeof import('./trace-controls'),
   mobileAccess: typeof import('./mobile-access'), notifications: typeof import('./notifications'),
-  storeOperations: typeof import('./store-operations'), subscriptions: typeof import('./subscriptions'),
+  storeOperations: typeof import('./store-operations') & typeof import('./shelf-lists'), subscriptions: typeof import('./subscriptions'),
   contact: typeof import('./contact'), payments: typeof import('./payments'),
   company: typeof import('./company')): {
   getSession(request: IncomingMessage, panel?: PanelRole | 'trace' | 'depo'): Promise<{
