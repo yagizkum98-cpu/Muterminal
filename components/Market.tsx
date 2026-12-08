@@ -16,11 +16,9 @@ function useReveal() {
     const element = section.current;
     if (!element || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frame = 0;
-    element.setAttribute('data-animate', '');
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      element.setAttribute('data-visible', '');
       const start = performance.now();
       const step = (now: number) => {
         const progress = Math.min(1, Math.max(0, (now - start) / 1800));
@@ -40,45 +38,39 @@ export default function Market() {
   const language = useLanguage();
   const { section, count } = useReveal();
   const number = (value: number) => value.toLocaleString(language === 'en' ? 'en-US' : 'tr-TR');
-  const order = (index: number) => ({ '--order': index }) as React.CSSProperties;
-  return <section ref={section} className={`wrap ${styles.section}`} id="pazar" aria-labelledby="market-title">
-    <div className={styles.panel}>
-      <div className={styles.intro}>
-        <div>
-          <p className={styles.kicker}>{t('Pazar ve hedef')}</p>
-          <h2 id="market-title">{t('Pazar büyük.')}</h2>
-          <p>{t('Türkiye’de on binlerce zincir market ve perakende mağazası faaliyet gösteriyor. Her gün milyonlarca ürünün stok, son kullanma tarihi, iade ve operasyonel kontrol süreçleri yönetiliyor.')}</p>
-          <p>{t('Ancak ürün kontrolleri, personel kararları ve yönetici onayları her zaman tek bir dijital iş akışında birleşmiyor.')}</p>
-        </div>
-        <strong className={styles.claim}>{t('Biz bunu değiştiriyoruz.')}</strong>
+  return <section ref={section} className={styles.section} id="pazar" aria-labelledby="market-title">
+    <div className="wrap">
+      <div className={styles.heading}>
+        <p className={styles.kicker}>{t('Pazar ve hedef')}</p>
+        <h2 id="market-title">{t('Pazar büyük.')}</h2>
+        <p>{t('Ancak ürün kontrolleri, personel kararları ve yönetici onayları her zaman tek bir dijital iş akışında birleşmiyor.')}{' '}
+          <strong>{t('Biz bunu değiştiriyoruz.')}</strong></p>
       </div>
-      <table className={styles.table} aria-label={t('Pazar ve hedef')}>
-        <tbody>
-          <tr style={order(0)}>
-            <th scope="row">{t('Pazarın boyutu')}</th>
-            <td className={styles.figure}>
-              <span className={styles.srOnly}>{number(targetStores)}</span>
-              <span className={styles.number} aria-hidden="true">{number(count)}</span> <span className={styles.unit}>{t('mağaza')}</span>
-            </td>
-            <td>{t('Türkiye’nin önde gelen 10 gıda perakende zincirine yönelik tahmini hedef pazar (TAM).')}
-              <small className={styles.source}>{t('Kaynak')}: <a href={sourceReport} target="_blank" rel="noopener noreferrer">USDA FAS, Retail Foods Annual – Türkiye (TU2026-0018)</a>,{' '}
-                {t('30 Haziran 2026; 2025 yıl sonu mağaza sayısı')}</small></td>
-          </tr>
-          <tr style={order(1)}>
-            <th scope="row">{t('Pilot')}</th>
-            <td className={styles.figure}>{t('Ulusal market zinciri')} <span className={styles.unit}>{t('2027 Hedefi')}</span></td>
-            <td><ol className={styles.steps}>{pilotSteps.map((stores, index) => <li key={stores} style={order(index)}>
-              <span className={styles.bar} aria-hidden="true" />
-              <strong>{stores}</strong> <span>{t(index ? 'mağaza' : 'pilot mağaza')}</span>
-            </li>)}</ol></td>
-          </tr>
-          <tr style={order(2)}>
-            <th scope="row">{t('Gelir modeli')}</th>
-            <td className={styles.figure}><span className={styles.number}>3</span> <span className={styles.unit}>{t('Katman')}</span></td>
-            <td><ul className={styles.layers}>{revenueLayers.map((layer, index) => <li key={layer} style={order(index)}>{t(layer)}</li>)}</ul></td>
-          </tr>
-        </tbody>
-      </table>
+      <div className={styles.cards}>
+        <article className={styles.card}>
+          <h3>{t('Pazarın boyutu')}</h3>
+          <p className={styles.figure}>
+            <span className={styles.srOnly}>{number(targetStores)}</span>
+            <span className={styles.number} aria-hidden="true">{number(count)}</span> <span>{t('mağaza')}</span>
+          </p>
+          <p>{t('Türkiye’nin önde gelen 10 gıda perakende zincirine yönelik tahmini hedef pazar (TAM).')}</p>
+          <small className={styles.source}>{t('Kaynak')}: <a href={sourceReport} target="_blank" rel="noopener noreferrer">USDA FAS, Retail Foods Annual – Türkiye (TU2026-0018)</a>,{' '}
+            {t('30 Haziran 2026; 2025 yıl sonu mağaza sayısı')}</small>
+        </article>
+        <article className={styles.card}>
+          <h3>{t('Pilot')}</h3>
+          <p className={styles.figure}><span className={styles.number}>2027</span> <span>{t('Hedefi')}</span></p>
+          <p>{t('Ulusal market zinciri')}</p>
+          <ol className={styles.steps}>{pilotSteps.map((stores, index) => <li key={stores}>
+            <strong>{stores}</strong> <span>{t(index ? 'mağaza' : 'pilot mağaza')}</span>
+          </li>)}</ol>
+        </article>
+        <article className={styles.card}>
+          <h3>{t('Gelir modeli')}</h3>
+          <p className={styles.figure}><span className={styles.number}>3</span> <span>{t('Katman')}</span></p>
+          <ol className={styles.layers}>{revenueLayers.map(layer => <li key={layer}>{t(layer)}</li>)}</ol>
+        </article>
+      </div>
     </div>
   </section>;
 }
