@@ -1,0 +1,42 @@
+.story { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: 0 0 1.3rem; overflow: hidden; border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
+.stage { position: relative; background: #eaf5ee; }
+.stage svg { display: block; width: 100%; height: auto; }
+.timer { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #17905c; transform-origin: left; animation: growX linear both; }
+.caption { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.1rem, 2.5vw, 1.8rem); }
+.caption h2 { margin: .2rem 0 .5rem; font-size: 1.35rem; letter-spacing: -.02em; }
+.caption p { margin: 0; line-height: 1.6; }
+.caption .count { color: var(--green); font-size: .82rem; font-weight: 750; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+.controls button { min-width: 2.5rem; min-height: 2.5rem; padding: .3rem .7rem; border: 1px solid #c9d9d0; border-radius: .6rem; background: #fff; color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.controls button[aria-current] { border-color: var(--green); background: var(--pale); }
+.controls .play { border-color: var(--green); background: var(--green); color: #fff; }
+
+/* Parts only move while the story plays; otherwise every picture rests in its finished state. */
+.move { transform-box: fill-box; transform-origin: center; }
+.stage[data-playing] .pop { animation: pop .45s cubic-bezier(.2, .9, .3, 1.4) both; }
+.stage[data-playing] .rise { animation: rise .55s ease-out both; }
+.stage[data-playing] .left { animation: left .55s ease-out both; }
+.stage[data-playing] .drop { animation: drop .6s cubic-bezier(.3, .7, .4, 1.3) both; }
+.stage[data-playing] .stamp { animation: stamp .4s ease-in both; }
+.stage[data-playing] .growY { transform-origin: bottom; animation: growY .8s ease-out both; }
+.stage[data-playing] .growX { transform-origin: left; animation: growX .8s ease-out both; }
+.stage[data-playing] .fly { animation: fly 1.8s ease-in-out both; }
+.stage[data-playing] .drive { animation: drive 3s ease-in-out both; }
+.stage[data-playing] .scan { animation: scan 1.1s ease-in-out 5 alternate both; }
+.stage[data-playing] .flash rect { animation: flash .7s ease-out .6s both; }
+.draw path { stroke-dasharray: 1; }
+.stage[data-playing] .draw path { animation: draw 1.4s ease-in-out .3s both; }
+@keyframes pop { from { opacity: 0; transform: scale(.3); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes left { from { opacity: 0; transform: translateX(-30px); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-80px); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.2); } }
+@keyframes growY { from { transform: scaleY(0); } }
+@keyframes growX { from { transform: scaleX(0); } }
+@keyframes fly { from { transform: translate(-196px, 0); } 50% { transform: translate(-98px, -44px); } }
+@keyframes drive { from { transform: translateX(-90px); } }
+@keyframes scan { from { transform: translateY(-16px); } to { transform: translateY(26px); } }
+@keyframes flash { 0% { opacity: 0; } 25% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 52rem) { .story { grid-template-columns: minmax(0, 1fr); } }

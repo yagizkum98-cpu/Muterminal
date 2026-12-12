@@ -1,0 +1,2546 @@
+[
+  {
+    "id": "AK-001",
+    "module": "MuStart",
+    "title": "MuTerminal'e giriş",
+    "role": "both",
+    "level": 1,
+    "minutes": 6,
+    "description": "Temel ekranları ve işlem akışını öğren.",
+    "lessons": [
+      {
+        "title": "Panel ve roller",
+        "body": "Personel ürün kontrolü yapar ve gerekçeli talep açar. Yönetici yetkisi kapsamındaki talepleri değerlendirir. Admin firma, mağaza ve kullanıcı erişimlerini yönetir.",
+        "exercise": "Demo mağazayı seç ve kendi rolüne ait ekranı bul.",
+        "inApp": "Ana sayfanın altındaki “Panel girişi” bağlantısı. Firma admini, yönetici ve personel aynı formdan girer; hesap kendi paneline açılır.",
+        "steps": [
+          "Kullanıcı adını ve şifreni yazıp giriş yap.",
+          "Panelin üstünde rolünü ve hesabını kontrol et.",
+          "Sol menüden çalışacağın modülü aç.",
+          "Gerekirse reyonunu seç; liste yalnızca o reyonu gösterir."
+        ],
+        "mistakes": [
+          "Başka birinin hesabıyla işlem yapmak: kayıt o kişinin adına görünür.",
+          "Reyon filtresini açık unutup “kaydım yok” sanmak."
+        ]
+      },
+      {
+        "title": "Kontrol, karar, kayıt",
+        "body": "Barkodu doğrula, ürünün fiziksel durumunu kontrol et, gerekçeyi ve miktarı kaydet. Yetkili kararından sonra işlem geçmişini incele.",
+        "exercise": "Örnek ürün için kontrol kaydı aç ve geçmişini bul.",
+        "inApp": "MuScan Lite ile başla, sonucu personel panelindeki “Kendi İşlem Geçmişim” ekranında izle.",
+        "steps": [
+          "Barkodu okut ve ürünü fiziksel olarak karşılaştır.",
+          "İşlem türünü seç: SKT, blokaj, iade veya depo farkı.",
+          "Lot, miktar ve gerekçeyi yazıp kaydet.",
+          "Yönetici kararından sonra kaydın durumunu kontrol et."
+        ],
+        "mistakes": [
+          "Gerekçeye yalnızca “sorunlu” yazmak. Ne gördüğünü kısa ve net anlat.",
+          "Talep gönderince işin bittiğini düşünmek. Sonucu takip et."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Ürün kontrolünü kim başlatır?",
+        "options": [
+          "Personel",
+          "Her zaman genel merkez",
+          "Müşteri"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Karar geçmişi neden tutulur?",
+        "options": [
+          "Barkodu değiştirmek için",
+          "Şifre paylaşmak için",
+          "İzlenebilirlik için"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "MuTerminal’in temel amacı nedir?",
+        "options": [
+          "Ürün kontrolü, talep ve onayları kayıt altına almak",
+          "Kasa satışlarını tahsil etmek",
+          "Personel maaşlarını hesaplamak"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Şube yöneticisini kim tanımlar?",
+        "options": [
+          "Firma admini",
+          "Personel",
+          "Müşteri"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Şube personelini kim tanımlar?",
+        "options": [
+          "Şube yöneticisi",
+          "Depo şoförü",
+          "Başka şubenin personeli"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Panel girişi nasıl çalışır?",
+        "options": [
+          "Herkes aynı formdan girer, hesap kendi paneline açılır",
+          "Her rol için ayrı uygulama indirilir",
+          "Giriş için barkod okutmak yeterlidir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuTerminal, ERP sisteminin yerine geçer mi?",
+        "options": [
+          "Hayır, onunla birlikte çalışır ve kararları kaydeder",
+          "Evet, ERP’ye gerek kalmaz",
+          "Yalnızca hafta sonları geçer"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Bir işlemin doğru sırası hangisidir?",
+        "options": [
+          "Kontrol, gerekçeli talep, yönetici kararı, geçmiş",
+          "Yönetici kararı, kontrol, talep, geçmiş",
+          "Geçmiş, talep, karar, kontrol"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İyi bir gerekçe nasıl yazılır?",
+        "options": [
+          "Görülen durum ve miktar açıkça belirtilir",
+          "Yalnızca “sorunlu” yazılır",
+          "Boş bırakılır, yönetici tamamlar"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Listede kaydını göremiyorsan önce neyi kontrol edersin?",
+        "options": [
+          "Seçili reyon filtresini",
+          "Telefonun parlaklığını",
+          "Mağazanın açılış saatini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Başkasının hesabıyla işlem yaparsan ne olur?",
+        "options": [
+          "Kayıt o kişinin adına görünür",
+          "Kayıt anonim olur",
+          "Kayıt otomatik düzelir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Personel hangi kayıtları görür?",
+        "options": [
+          "Kendi şubesindeki kendi işlemlerini",
+          "Bütün firmaların işlemlerini",
+          "Yalnızca diğer personelin işlemlerini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Talebin sonucunu nereden öğrenirsin?",
+        "options": [
+          "Kendi İşlem Geçmişim ekranından",
+          "Ürünün arkasındaki etiketten",
+          "Kasa fişinden"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Lot numarası neyi gösterir?",
+        "options": [
+          "Ürünün üretim partisini",
+          "Ürünün raf yüksekliğini",
+          "Ürünün satış fiyatını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Firma admini hangi işi yapar?",
+        "options": [
+          "Şubeleri düzenler ve yöneticileri tanımlar",
+          "Her ürünü tek tek sayar",
+          "Müşteriye fiş keser"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Talep gönderildikten sonra ne yapılmalıdır?",
+        "options": [
+          "Karar durumu takip edilmelidir",
+          "Ürün hemen satılmalıdır",
+          "Aynı talep tekrar tekrar gönderilmelidir"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuTerminal, market ekiplerinin ürün kontrolünü, karar talebini ve yönetici onayını tek yerde toplayan bir mağaza operasyon platformudur. Kâğıt, telefon ve mesajla yürüyen işler burada ürün ve lot bazında kayda dönüşür. Böylece kimin, neyi, neden yaptığı sonradan görülebilir. MuTerminal kasa, ERP veya WMS sisteminin yerine geçmez; onların yanında çalışır ve kararların kaydını tutar.",
+    "frames": [
+      {
+        "scene": "store",
+        "title": "Herkesin kendi paneli var",
+        "text": "Firma admini şubeleri, yönetici personeli tanımlar. Personel yalnızca kendi şubesinde çalışır."
+      },
+      {
+        "scene": "scan",
+        "title": "İş barkodla başlar",
+        "text": "Personel ürünü okutur, doğru ürün olduğunu kontrol eder ve yapacağı işlemi seçer."
+      },
+      {
+        "scene": "send",
+        "title": "Talep yöneticiye gider",
+        "text": "Lot, miktar ve gerekçe kaydedilir. Talep şube yöneticisinin ekranına düşer."
+      },
+      {
+        "scene": "log",
+        "title": "Karar geçmişte kalır",
+        "text": "Yönetici karar verir. İşlem, gerekçesi ve sonucuyla birlikte geçmişte görünür."
+      }
+    ]
+  },
+  {
+    "id": "AK-002",
+    "module": "MuScan",
+    "title": "Barkod ve ürün kontrolü",
+    "role": "both",
+    "level": 2,
+    "minutes": 8,
+    "description": "Barkod okutma, ürün eşleştirme ve kanıt ekleme.",
+    "lessons": [
+      {
+        "title": "Ürün tarama",
+        "body": "Doğru mağazayı seç. Barkodu okut veya okunmuyorsa yetkili manuel arama yöntemini kullan. Ürün adı, ambalaj ve birim bilgisini fiziksel ürünle karşılaştır.",
+        "exercise": "Örnek 1 L süt barkodunu tara ve ambalaj bilgilerini karşılaştır.",
+        "inApp": "Panelde “MuScan Lite” düğmesi. Kamera izni verilmediyse veya barkod okunmuyorsa ürün kodu elle yazılır.",
+        "steps": [
+          "MuScan Lite ekranını aç ve kameraya izin ver.",
+          "Barkodu okut; okunmazsa kodu elle yaz.",
+          "Ürün adını, gramajı ve birimi ürünle karşılaştır.",
+          "Doğruysa ürün kartından yapacağın işlemi seç."
+        ],
+        "mistakes": [
+          "Koli barkodunu ürün barkodu sanmak: miktar yanlış çıkar.",
+          "Benzer ambalajlı ürünü kontrol etmeden seçmek."
+        ]
+      },
+      {
+        "title": "Kontrol kaydı",
+        "body": "Lot, tarih ve miktarı ambalajdan kontrol et. Fotoğraf gerekiyorsa kişisel veri içermeyen net bir görsel ekle. Ürün bulunamadığında yanlış eşleştirme yapma; ilgili sorumluya bildir.",
+        "exercise": "Okunmayan bir barkod için hata kaydı senaryosunu dene.",
+        "inApp": "Ürün kartından açılan işlem formu. Fotoğraf alanı “MuEvidence · Fotoğraflı kanıt” başlığı altındadır.",
+        "steps": [
+          "Lot numarasını ambalajdan aynen yaz.",
+          "Son kullanma tarihini ve saydığın adedi gir.",
+          "Fotoğraf ekliyorsan kanıt türünü seç.",
+          "Gerekçeyi yaz, kaydet ve durum mesajını bekle."
+        ],
+        "mistakes": [
+          "Farklı lotları tek kayıtta toplamak. Her lot ayrı kaydedilir.",
+          "Fotoğrafa müşteri yüzü veya kişisel bilgi almak."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Barkod başka ürün gösterirse ne yapılır?",
+        "options": [
+          "İlk sonuç kabul edilir",
+          "Rastgele ürün seçilir",
+          "Eşleştirme doğrulanır, uyuşmazlık bildirilir"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Lot bilgisi nereden doğrulanır?",
+        "options": [
+          "Başka üründen",
+          "Fiziksel ürün veya yetkili kayıt",
+          "Tahminden"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Barkod kamerayla okunmuyorsa ne yapılır?",
+        "options": [
+          "Ürün kodu elle yazılır",
+          "Benzer bir ürün seçilir",
+          "Kontrol iptal edilir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ürün kartı açılınca ilk iş nedir?",
+        "options": [
+          "Ad ve ambalajı fiziksel ürünle karşılaştırmak",
+          "Hemen iade talebi açmak",
+          "Kartı kapatıp tahminle devam etmek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Koli barkodunu ürün barkodu sanmak neye yol açar?",
+        "options": [
+          "Miktarın yanlış kaydedilmesine",
+          "Kameranın kapanmasına",
+          "Şifrenin değişmesine"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İki farklı lot varsa nasıl kaydedilir?",
+        "options": [
+          "Her lot ayrı kaydedilir",
+          "İkisi tek kayıtta toplanır",
+          "Yalnızca büyük olan yazılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Barkodda ışık yansıması varsa ne denenir?",
+        "options": [
+          "Ürünü hafifçe eğmek",
+          "Barkodu kazımak",
+          "Barkodun üstünü kapatmak"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hangisi fotoğraflı kanıt türlerinden biridir?",
+        "options": [
+          "Hasarlı ambalaj",
+          "Müşteri portresi",
+          "Personel kimliği"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Fotoğraflı kanıt hangi paketlerde bulunur?",
+        "options": [
+          "MuPro ve üzeri",
+          "Yalnızca ücretsiz denemede",
+          "Hiçbir pakette"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Son kullanma tarihi nereden okunur?",
+        "options": [
+          "Ürünün kendi ambalajından",
+          "Yan raftaki üründen",
+          "Geçen haftaki kayıttan"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Kamera ekranı açılmıyorsa neyi kontrol edersin?",
+        "options": [
+          "Tarayıcının kamera iznini",
+          "Mağazanın kira sözleşmesini",
+          "Ürünün rengini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ürün sistemde bulunamazsa ne yapılır?",
+        "options": [
+          "Yanlış eşleştirmeden sorumluya bildirilir",
+          "En benzer ürünle devam edilir",
+          "Ürün çöpe atılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gramajı farklı, adı aynı iki ürün için hangisi doğrudur?",
+        "options": [
+          "Gramaj da karşılaştırılmalıdır",
+          "Ad aynıysa fark önemsizdir",
+          "İkisi tek ürün sayılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuScan Lite’tan hangi adım başlatılabilir?",
+        "options": [
+          "SKT veya iade gibi ilgili işlem",
+          "Banka havalesi",
+          "Müşteri üyeliği"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Kaydettikten sonra neyi beklersin?",
+        "options": [
+          "Durum mesajını",
+          "Telefonun kapanmasını",
+          "Müşteri onayını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Kanıt fotoğrafında ne görünmelidir?",
+        "options": [
+          "Ürün ve ilgili etiket",
+          "Kasa kuyruğu",
+          "Çalışanların yüzleri"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuScan Lite, MuTerminal’deki işlemlerin başlangıç noktasıdır. Barkodu kamerayla okutabilir veya ürün kodunu elle yazabilirsin. Açılan ürün kartı doğru ürünü bulduğunu gösterir ve SKT, iade veya fark gibi işlemleri oradan başlatmanı sağlar. MuPro ve üzeri paketlerde talebe fotoğraflı kanıt da eklenebilir.",
+    "frames": [
+      {
+        "scene": "scan",
+        "title": "Barkodu okut",
+        "text": "Barkodu kameranın ortasına getir. Işık yansıyorsa ürünü hafifçe eğ."
+      },
+      {
+        "scene": "product",
+        "title": "Ürün kartını karşılaştır",
+        "text": "Ekrandaki ad ve ambalaj bilgisi elindeki ürünle aynı olmalı."
+      },
+      {
+        "scene": "form",
+        "title": "Lot ve miktarı gir",
+        "text": "Bilgileri ambalajdan oku; tahmin etme, başka üründen kopyalama."
+      },
+      {
+        "scene": "camera",
+        "title": "Gerekirse fotoğraf ekle",
+        "text": "Hasarlı ambalaj, ürün etiketi veya SKT bilgisini net biçimde çek."
+      }
+    ]
+  },
+  {
+    "id": "AK-003",
+    "module": "MuExpiry",
+    "title": "SKT ve tarih kontrolü",
+    "role": "both",
+    "level": 2,
+    "minutes": 10,
+    "description": "Tarih riski tespiti ve doğru talep oluşturma.",
+    "lessons": [
+      {
+        "title": "Tarihi doğrulama",
+        "body": "Ambalajdaki STT veya TETT bilgisini ayırt et; tarihi, lotu ve miktarı kaydet. Kurumun ürün grubu prosedürünü uygula. STT geçmiş ürünü satışa sunma; TETT için kurumun kalite prosedürünü izle.",
+        "exercise": "Örnek tarihe sahip altı ürünün kontrol kaydını oluştur.",
+        "inApp": "MuExpiry · SKT Kontrol formundaki “Son kullanma tarihi” alanı. Yaklaşan tarihler MuDashboard Lite içindeki “SKT riskleri” listesinde de görünür.",
+        "steps": [
+          "Ambalajda STT mi TETT mi yazdığını oku.",
+          "Tarihi gün, ay ve yıl olarak kontrol ederek gir.",
+          "Aynı raftaki diğer lotlara da bak.",
+          "Her lotun adedini ayrı say ve kaydet."
+        ],
+        "mistakes": [
+          "STT ile TETT’yi karıştırmak. STT geçmiş gıda güvenli kabul edilmez; TETT ise kalite tarihidir.",
+          "Yalnızca öndeki ürüne bakıp arkadaki lotu atlamak."
+        ]
+      },
+      {
+        "title": "Risk ve işlem",
+        "body": "Riskli ürünü yetkili prosedüre göre ayır, gerekçeli talep aç ve yönetici kararını bekle. Karar verilene kadar satışa uygunluk konusunda varsayım yapma.",
+        "exercise": "SKT riski tespit edilen altı adet için talep oluştur.",
+        "inApp": "Kayıttaki karar seçenekleri: “Riskli ürünü ayır”, “Depoya iade” ve “İncelemeye sevk”. Talep MuApproval Lite ekranına düşer.",
+        "steps": [
+          "Ürünü satış alanından ayır ve etiketle.",
+          "Duruma uyan kararı seç.",
+          "Kaç adet olduğunu ve nedenini gerekçeye yaz.",
+          "Yönetici kararını geçmişten takip et."
+        ],
+        "mistakes": [
+          "Karar beklerken ürünü rafa geri koymak.",
+          "SKT etiketini değiştirmek veya kapatmak. Bu kesinlikle yapılmaz."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "STT geçmiş ürün için ne yapılır?",
+        "options": [
+          "Satışa devam edilir",
+          "Satışa sunulmaz ve prosedür izlenir",
+          "Etiket değiştirilir"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Talepte hangi veriler gerekir?",
+        "options": [
+          "Ürün, tarih, lot, miktar ve gerekçe",
+          "Sadece ürün rengi",
+          "Sadece personel adı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "STT ne anlama gelir?",
+        "options": [
+          "Son tüketim tarihi",
+          "Satış takip tablosu",
+          "Standart taşıma türü"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "TETT ne anlama gelir?",
+        "options": [
+          "Tavsiye edilen tüketim tarihi",
+          "Toplam etiket takip tutarı",
+          "Ters etiket tespit tablosu"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "STT ile TETT arasındaki temel fark nedir?",
+        "options": [
+          "STT gıda güvenliğiyle, TETT kaliteyle ilgilidir",
+          "İkisi tamamen aynıdır",
+          "TETT yalnızca içeceklerde kullanılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Rafta yalnızca öndeki ürüne bakmak neden yanlıştır?",
+        "options": [
+          "Arkada farklı lot ve tarih olabilir",
+          "Öndeki ürün daha ağırdır",
+          "Arkadaki ürünlerin barkodu olmaz"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uyarının kaç gün önce başlayacağı nereden belirlenir?",
+        "options": [
+          "Ayarlardaki SKT uyarı süresinden",
+          "Ürünün renginden",
+          "Personelin seçtiği dilden"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "SKT riskleri toplu olarak nerede görünür?",
+        "options": [
+          "MuDashboard Lite içinde",
+          "Giriş sayfasında",
+          "KVKK metninde"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hangisi SKT kaydındaki karar seçeneklerindendir?",
+        "options": [
+          "Riskli ürünü ayır",
+          "Ürünün adını değiştir",
+          "Fiyatı iki katına çıkar"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Karar beklenirken riskli ürün nerede durur?",
+        "options": [
+          "Satış alanından ayrı bir yerde",
+          "Rafın en önünde",
+          "Kasanın üstünde"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "SKT etiketini değiştirmek için hangisi doğrudur?",
+        "options": [
+          "Kesinlikle yapılmaz",
+          "Yönetici yoksa yapılır",
+          "Bir gün kaldıysa yapılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aynı üründen iki farklı tarih bulursan ne yaparsın?",
+        "options": [
+          "Her lotu ayrı sayıp kaydederim",
+          "Yeni tarihi hepsine yazarım",
+          "Eski tarihli olanı yok sayarım"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "“SKT’ye 2 gün” uyarısı ne demektir?",
+        "options": [
+          "Son kullanma tarihine iki gün kalmıştır",
+          "Ürün iki gün önce gelmiştir",
+          "İki adet ürün kalmıştır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Riskli ürünü depoya göndermek için hangi karar seçilir?",
+        "options": [
+          "Depoya iade",
+          "Blokajı kaldır",
+          "Sevkiyata yönlendir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "SKT kontrolü hangi paketlerde bulunur?",
+        "options": [
+          "Bütün paketlerde",
+          "Yalnızca MuBusiness’ta",
+          "Hiçbir pakette"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İyi bir SKT gerekçesi hangisidir?",
+        "options": [
+          "“Rafta 6 adet, SKT’ye 2 gün kaldı”",
+          "“Bence kötü”",
+          "“Bakılsın”"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuExpiry, son kullanma tarihini lot bazında izler. Girilen tarihe göre MuTerminal ürünü “SKT geçmiş”, “SKT bugün” veya “SKT’ye … gün” olarak işaretler; uyarının kaç gün önce başlayacağı ayarlardan belirlenir. Amaç, riskli ürünü müşteri görmeden bulmak ve ne yapılacağına kayıtlı bir kararla karar vermektir. SKT kontrolü bütün paketlerde bulunur.",
+    "frames": [
+      {
+        "scene": "scan",
+        "title": "Ürünü okut",
+        "text": "Barkodu okut ve ürün kartından SKT işlemini aç."
+      },
+      {
+        "scene": "calendar",
+        "title": "Tarihi ve lotu gir",
+        "text": "MuTerminal kalan günü hesaplar ve riskli lotu işaretler."
+      },
+      {
+        "scene": "lock",
+        "title": "Riskli ürünü ayır",
+        "text": "Ürünü kurum prosedürüne göre satış alanından ayır."
+      },
+      {
+        "scene": "approve",
+        "title": "Karar kaydedilir",
+        "text": "Yönetici ürünü ayırma, depoya iade veya inceleme talebini değerlendirir."
+      }
+    ]
+  },
+  {
+    "id": "AK-004",
+    "module": "MuBlock",
+    "title": "RKS blokaj yönetimi",
+    "role": "both",
+    "level": 2,
+    "minutes": 8,
+    "description": "Kurumun blokaj uyarısını doğru ele alma.",
+    "lessons": [
+      {
+        "title": "Blokaj kontrolü",
+        "body": "Ürün barkodunu ve sistemdeki blokaj durumunu kontrol et. RKS kurum içi bir kod veya blokaj süreci olabilir; kesin anlamını kurum kılavuzundan doğrula.",
+        "exercise": "Demo blokaj uyarısını incele ve ürünün eşleşmesini doğrula.",
+        "inApp": "Sol menüde RKS Blokaj, Delist Blokaj ve Geçici Blokaj işlemleri. Geçici blokajda “Blokaj bitişi” tarihi ve saati girilir.",
+        "steps": [
+          "Ürünü okut ve uyarıyı oku.",
+          "Blokaj türünü belirle: RKS, delist veya geçici.",
+          "Lotun blokajlı lotla aynı olup olmadığını kontrol et.",
+          "Emin değilsen ürünü ayır ve yöneticine sor."
+        ],
+        "mistakes": [
+          "RKS kodunu tahminle yorumlamak. Anlamını kurum kılavuzundan doğrula.",
+          "Aynı ürünün diğer lotlarını kontrol etmemek."
+        ]
+      },
+      {
+        "title": "Blokaj talebi",
+        "body": "Blokajlı ürünü kurumun prosedürüne göre satıştan ayır ve yetkiliye bildir. Gerekçe ve miktarı kaydet. Onay verilmesi tek başına ERP blokajının kalktığını göstermez.",
+        "exercise": "Blokaj gerekçesiyle talep aç ve sonucu bekle.",
+        "inApp": "RKS kaydındaki karar seçenekleri: “Blokaj devam”, “İncelemeye sevk” ve “Blokaj kaldırma talebi”.",
+        "steps": [
+          "Blokaj nedenini açık biçimde yaz.",
+          "Uygun talebi seç ve gönder.",
+          "Kaldırma talebinde yetkili sistemin sonucunu bekle.",
+          "Geçici blokajda bitiş zamanı dolmadan ürünü açma."
+        ],
+        "mistakes": [
+          "Yönetici onayını görünce ürünü hemen satışa açmak.",
+          "Süresi dolan geçici blokajı kapatmayı unutmak."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Blokajlı ürün için doğru yaklaşım?",
+        "options": [
+          "Prosedüre göre ayır ve bildir",
+          "Uyarıyı yok say",
+          "Kendi başına blokajı kaldır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuTerminal onayı ERP blokajını kesin kaldırır mı?",
+        "options": [
+          "Her zaman",
+          "Barkod değişirse",
+          "Hayır, entegrasyon sonucu doğrulanır"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "MuBlock neyi takip eder?",
+        "options": [
+          "Satışı durdurulan ürünleri",
+          "Müşteri puanlarını",
+          "Vardiya saatlerini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Delist blokajı ne için kullanılır?",
+        "options": [
+          "Listeden çıkarılan ürünler için",
+          "Yeni gelen ürünler için",
+          "Kampanyalı ürünler için"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Geçici blokajı diğerlerinden ayıran alan hangisidir?",
+        "options": [
+          "Blokaj bitiş zamanı",
+          "Ürün rengi",
+          "Kasa numarası"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "RKS kaydında hangi talep seçeneği vardır?",
+        "options": [
+          "Blokaj kaldırma talebi",
+          "Fiyat artırma talebi",
+          "Reyon boyama talebi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Blokaj kaldırma talebi hangi durumda kalır?",
+        "options": [
+          "Yetkili sistem doğrulaması bekliyor",
+          "Satıldı",
+          "Teslim edildi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Geçici blokaj ne zaman kaldırılabilir?",
+        "options": [
+          "Bitiş zamanı dolunca",
+          "Ürün okutulur okutulmaz",
+          "Müşteri isteyince"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "RKS kodunun anlamı nereden doğrulanır?",
+        "options": [
+          "Kurumun kendi kılavuzundan",
+          "Tahminle",
+          "Ürünün kokusundan"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aynı ürünün başka lotu varsa ne yapılır?",
+        "options": [
+          "O lotun durumu da kontrol edilir",
+          "Otomatik olarak satışa açılır",
+          "Kayıttan silinir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yönetici talebi onayladı. Ürün hemen satılabilir mi?",
+        "options": [
+          "Hayır, yetkili sistemdeki sonuç beklenir",
+          "Evet, beklemeye gerek yok",
+          "Yalnızca indirimle satılabilir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Blokaj nedeni neden yazılır?",
+        "options": [
+          "Kararı verecek kişi durumu anlasın diye",
+          "Barkod uzasın diye",
+          "Ürün hafiflesin diye"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uyarıdan emin değilsen ne yaparsın?",
+        "options": [
+          "Ürünü ayırır, yöneticime sorarım",
+          "Uyarıyı kapatır, satarım",
+          "Başka barkod okuturum"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuBlock hangi paketlerde bulunur?",
+        "options": [
+          "MuCore ve üzeri",
+          "Yalnızca MuStart",
+          "Yalnızca ek modül olarak"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "“Blokaj devam” kararı ne anlatır?",
+        "options": [
+          "Ürün kapalı kalmaya devam eder",
+          "Ürün satışa açılır",
+          "Ürün iade edilmiştir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Blokajlı ürün fiziksel olarak nerede tutulur?",
+        "options": [
+          "Prosedüre göre ayrılmış alanda",
+          "Kasa önünde",
+          "Kampanya standında"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuBlock, satışı durdurulan ürünleri takip eder. Üç tür vardır: RKS blokajı, listeden çıkarılan ürünler için delist blokajı ve bitiş zamanı olan geçici blokaj. MuTerminal blokajı ve kararını kaydeder; asıl sistemdeki blokajı kendisi kaldırmaz. Bu yüzden kaldırma talebi “Yetkili sistem doğrulaması bekliyor” durumunda kalır. MuBlock, MuCore ve üzeri paketlerde bulunur.",
+    "frames": [
+      {
+        "scene": "scan",
+        "title": "Blokajı fark et",
+        "text": "Barkod okutulduğunda ürünün açık bir blokajı varsa uyarı görünür."
+      },
+      {
+        "scene": "lock",
+        "title": "Satıştan ayır",
+        "text": "Ürünü kurum prosedürüne göre ayır. Karar verilene kadar satışa sunma."
+      },
+      {
+        "scene": "form",
+        "title": "Nedeni kaydet",
+        "text": "Blokaj nedenini, lotu ve miktarı yaz."
+      },
+      {
+        "scene": "info",
+        "title": "Yetkili sistemi bekle",
+        "text": "Onay, ERP’deki blokajın kalktığı anlamına gelmez. Sonuç ayrıca doğrulanır."
+      }
+    ]
+  },
+  {
+    "id": "AK-005",
+    "module": "MuReturn",
+    "title": "Depo iade işlemleri",
+    "role": "both",
+    "level": 2,
+    "minutes": 10,
+    "description": "İade gerekçesi, miktar ve sevkiyat takibi.",
+    "lessons": [
+      {
+        "title": "İade hazırlığı",
+        "body": "İade nedenini, ürün ve lot bilgisini, miktarı ve varsa hasar fotoğrafını kaydet. Depo kabul koşullarını ve ürünün saklama gerekliliklerini kontrol et.",
+        "exercise": "Örnek hasarlı üç ürün için iade talebi aç.",
+        "inApp": "MuReturn · Depo İade formu: “İade miktarı” ve “İade gerekçesi” alanları.",
+        "steps": [
+          "Ürünü okut ve lotunu doğrula.",
+          "İade edilecek adedi say.",
+          "Gerekçeyi yaz: hasar, SKT, yanlış ürün gibi.",
+          "Soğuk zincir ürününü bekletme, uygun yerde sakla."
+        ],
+        "mistakes": [
+          "Hasarlı ve sağlam ürünü aynı kayıtta toplamak.",
+          "Sayım yapmadan irsaliyedeki adedi yazmak."
+        ]
+      },
+      {
+        "title": "Onay ve teslim",
+        "body": "Yetkili kararından sonra ürünü kurum prosedürüne göre hazırla. Depo teslim referansını ve durumu kaydet; fiziksel teslimi doğrulamadan iade tamamlandı olarak işaretleme.",
+        "exercise": "İade kabul referansını demo kaydına ekle.",
+        "inApp": "İade kaydındaki adımlar: “İadeyi gönder”, “Teslimi kaydet” ve “İade sorunu bildir”. Bu adımları onay yetkisi olan kullanıcı yürütür.",
+        "steps": [
+          "Ürünü iade kaydıyla eşleşecek şekilde paketle.",
+          "Araç çıkınca gönderimi kaydettir.",
+          "Depo teslim aldığında adedi karşılaştır.",
+          "Eksik veya hasar varsa iade sorunu bildir."
+        ],
+        "mistakes": [
+          "Araç yola çıktığında iadeyi tamamlanmış saymak.",
+          "Sorunlu iadeyi silip yeni kayıt açmak; geçmiş kopar."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "İade ne zaman tamamlandı sayılır?",
+        "options": [
+          "Talep açılınca",
+          "Fotoğraf çekilince",
+          "Teslim ve kayıt doğrulandıktan sonra"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "İade talebinde neden miktar tutulur?",
+        "options": [
+          "Şifre yenilemek için",
+          "Mutabakat ve izlenebilirlik için",
+          "Ekran rengini seçmek için"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "İade kaydı hangi durumla başlar?",
+        "options": [
+          "İade bekliyor",
+          "Teslim edildi",
+          "Satıldı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İade gönderilince kayıt hangi duruma geçer?",
+        "options": [
+          "Teslimat bekliyor",
+          "İade bekliyor",
+          "Normal"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Depoda eksik çıkarsa hangi adım seçilir?",
+        "options": [
+          "İade sorunu bildir",
+          "Blokajı kaldır",
+          "Teslimi kaydet"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sorun bildirilen iade hangi duruma alınır?",
+        "options": [
+          "İade incelemede",
+          "Sevkiyata uygun",
+          "Ayrıldı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İade miktarı nasıl belirlenir?",
+        "options": [
+          "Ürün sayılarak",
+          "İrsaliyeye bakıp tahmin edilerek",
+          "Her zaman 10 yazılarak"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Soğuk zincir ürünü iade beklerken ne yapılır?",
+        "options": [
+          "Uygun sıcaklıkta saklanır",
+          "Rampada bekletilir",
+          "Vitrine konur"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hasarlı ve sağlam ürünler nasıl kaydedilir?",
+        "options": [
+          "Ayrı kayıtlarda",
+          "Tek kayıtta karışık",
+          "Hiç kaydedilmez"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Araç yola çıktı. İade bitti mi?",
+        "options": [
+          "Hayır, teslim doğrulanmalıdır",
+          "Evet, kayıt kapatılır",
+          "Evet, ürün silinir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sorunlu iadeyi silip yenisini açmak neden yanlıştır?",
+        "options": [
+          "Geçmiş kopar, ürün izlenemez",
+          "Kayıt sayısı artar diye",
+          "Barkod bozulur diye"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hangisi geçerli bir iade gerekçesidir?",
+        "options": [
+          "Ambalaj hasarlı, 3 adet",
+          "Canım istemedi",
+          "Boş bırakılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuReturn’ün asıl faydası nedir?",
+        "options": [
+          "Yolda eksilen iadeyi fark ettirmesi",
+          "Araç yakıtını ölçmesi",
+          "Müşteriye mesaj atması"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gönderim ve teslim adımlarını kim yürütür?",
+        "options": [
+          "Onay yetkisi olan kullanıcı",
+          "Herhangi bir müşteri",
+          "Yalnızca şoför"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Teslimde ilk olarak ne karşılaştırılır?",
+        "options": [
+          "Kayıttaki ve gelen adet",
+          "Aracın rengi",
+          "Hava sıcaklığı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İncelemedeki iade devam edecekse hangi adım seçilir?",
+        "options": [
+          "İadeyi yeniden başlat",
+          "Delist blokajı aç",
+          "Teşhiri onayla"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuReturn, depoya geri gönderilecek ürünün yolculuğunu baştan sona izler. Kayıt “İade bekliyor” ile başlar, gönderilince “Teslimat bekliyor” olur ve depo teslim alınca “Teslim edildi” ile kapanır. Sorun çıkarsa “İade incelemede” durumuna alınır. Böylece yolda kaybolan veya eksik teslim edilen iade fark edilir. MuReturn, MuCore ve üzeri paketlerde bulunur.",
+    "frames": [
+      {
+        "scene": "form",
+        "title": "İadeyi hazırla",
+        "text": "Ürün, lot, iade miktarı ve gerekçe kaydedilir."
+      },
+      {
+        "scene": "approve",
+        "title": "Yönetici değerlendirir",
+        "text": "Yönetici kaydı inceler ve gönderime karar verir."
+      },
+      {
+        "scene": "truck",
+        "title": "Ürün yola çıkar",
+        "text": "İade gönderilince kaydın durumu “Teslimat bekliyor” olur."
+      },
+      {
+        "scene": "count",
+        "title": "Teslim sayılır",
+        "text": "Depoya ulaşan miktar doğrulanır, sonra kayıt kapatılır."
+      }
+    ]
+  },
+  {
+    "id": "AK-006",
+    "module": "MuDifference",
+    "title": "Depo ve stok farkı",
+    "role": "both",
+    "level": 2,
+    "minutes": 10,
+    "description": "Fiziksel miktar ve sistem kaydını karşılaştırma.",
+    "lessons": [
+      {
+        "title": "Fark tespiti",
+        "body": "Aynı ürün, birim, mağaza ve sevkiyat kaydını doğrula. Fiziksel miktarı yeniden say. Örnek: sistem 20, fiziksel 18 ise eksik 2 adettir.",
+        "exercise": "20 beklenen ve 18 gelen ürünü karşılaştır.",
+        "inApp": "MuDifference · Depo Fark formu: “Sistem stoku” ve “Fiziksel sayım” alanları.",
+        "steps": [
+          "Ürünün birimini kontrol et: adet mi, koli mi?",
+          "Reyonu, depoyu ve teşhir alanını birlikte say.",
+          "Fark çıkarsa bir kez daha say.",
+          "İki değeri de kaydet."
+        ],
+        "mistakes": [
+          "Koliyi bir adet saymak.",
+          "Depodaki veya kasa önündeki ürünü unutmak."
+        ]
+      },
+      {
+        "title": "Mutabakat talebi",
+        "body": "Fark yönünü, miktarı ve referans belgesini yaz. Yetkili incelemesi olmadan ERP stok düzeltmesi yapma. Karar ile fiili kayıt güncellemesini ayrı takip et.",
+        "exercise": "İki adet eksik için gerekçeli fark talebi oluştur.",
+        "inApp": "Kayıttaki “Düzeltme talebi oluştur” işlemi. Sonuç “Düzeltme talebi onaylandı” veya “Düzeltme talebi reddedildi” olur.",
+        "steps": [
+          "Farkın yönünü yaz: eksik mi, fazla mı?",
+          "Olası nedeni ve belge numarasını ekle.",
+          "Talebi gönder ve kararı bekle.",
+          "Onaydan sonra stokun yetkili sistemde düzeldiğini doğrula."
+        ],
+        "mistakes": [
+          "Nedeni bilinmeyen farkı tahmini nedenle kapatmak.",
+          "Reddedilen talebi gerekçeyi düzeltmeden yeniden göndermek."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "20 beklenen 18 gelen ürünün farkı?",
+        "options": [
+          "38 fazla",
+          "2 eksik",
+          "2 fazla"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Fark tespiti sonrası ilk adım?",
+        "options": [
+          "Sayım ve referansı doğrulamak",
+          "Stok kaydını silmek",
+          "Farkı gizlemek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuDifference hangi iki değeri karşılaştırır?",
+        "options": [
+          "Sistem stoku ve fiziksel sayım",
+          "Fiyat ve KDV",
+          "Raf boyu ve ürün boyu"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sistem 12, sayım 15 ise sonuç nedir?",
+        "options": [
+          "3 fazla",
+          "3 eksik",
+          "27 fazla"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sistem 40, sayım 34 ise sonuç nedir?",
+        "options": [
+          "6 eksik",
+          "6 fazla",
+          "4 eksik"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Saymadan önce neyi netleştirirsin?",
+        "options": [
+          "Birimin adet mi koli mi olduğunu",
+          "Ürünün reklamını",
+          "Kasanın markasını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İçinde 12 adet olan 2 koli ve 5 tek ürün kaç adettir?",
+        "options": [
+          "29",
+          "17",
+          "19"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sayım hangi alanları kapsamalıdır?",
+        "options": [
+          "Reyon, depo ve teşhir alanını",
+          "Yalnızca ön rafı",
+          "Yalnızca kasayı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Fark çıkınca ilk yapılacak nedir?",
+        "options": [
+          "Bir kez daha saymak",
+          "Stok kaydını silmek",
+          "Farkı gizlemek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuTerminal kaynak stok sistemini değiştirir mi?",
+        "options": [
+          "Hayır, düzeltme yetkili sistemde yapılır",
+          "Evet, anında değiştirir",
+          "Yalnızca gece değiştirir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Düzeltme talebini kim sonuçlandırır?",
+        "options": [
+          "Onay yetkisi olan yönetici",
+          "Talebi açan personel",
+          "Tedarikçi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Talep reddedildiyse ne yapılır?",
+        "options": [
+          "Gerekçe düzeltilip yeniden gönderilir",
+          "Aynı talep aynen tekrarlanır",
+          "Ürün rafa kilitlenir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Talebe ne eklemek faydalıdır?",
+        "options": [
+          "Olası neden ve belge numarası",
+          "Müşterinin telefonu",
+          "Kendi şifren"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Nedeni bilinmeyen farkta hangisi doğrudur?",
+        "options": [
+          "Nedenin bilinmediği açıkça yazılır",
+          "Rastgele bir neden uydurulur",
+          "Fark kaydedilmez"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sayım sırasında en sık unutulan yer hangisi olabilir?",
+        "options": [
+          "Kasa önü teşhiri",
+          "Mağazanın çatısı",
+          "Otopark"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Fiziksel sayım alanına ne yazılır?",
+        "options": [
+          "Elle sayılan gerçek adet",
+          "Sistemdeki adedin aynısı",
+          "Geçen ayın adedi"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuDifference, sistemdeki stok ile elle sayılan miktar arasındaki farkı kaydeder. Sistem stokunu ve fiziksel sayımı girersin, MuTerminal farkı gösterir ve düzeltme talebi oluşturmanı sağlar. MuTerminal kaynak stok sistemini değiştirmez; resmî düzeltme yetkili ERP veya WMS üzerinde yapılır. MuDifference, MuCore ve üzeri paketlerde bulunur.",
+    "frames": [
+      {
+        "scene": "count",
+        "title": "Say ve karşılaştır",
+        "text": "Sistemde 20, rafta ve depoda 18 adet varsa 2 adet eksik vardır."
+      },
+      {
+        "scene": "form",
+        "title": "Farkı kaydet",
+        "text": "Sistem stokunu ve fiziksel sayımı ayrı alanlara gir."
+      },
+      {
+        "scene": "send",
+        "title": "Düzeltme talebi oluştur",
+        "text": "Gerekçeyi yaz. Talep yöneticinin ekranına gider."
+      },
+      {
+        "scene": "approve",
+        "title": "Yönetici karar verir",
+        "text": "Onay kaydedilir; stok düzeltmesi yetkili sistemde yapılır."
+      }
+    ]
+  },
+  {
+    "id": "AK-007",
+    "module": "MuDock",
+    "title": "Cross-Dock kontrolü",
+    "role": "both",
+    "level": 3,
+    "minutes": 8,
+    "description": "Aktarma ürünlerinde hedef ve sevkiyat doğrulaması.",
+    "lessons": [
+      {
+        "title": "Aktarma kontrolü",
+        "body": "Cross-dock kullanılıyorsa giriş ve çıkış referanslarını, ürün miktarını, hedef mağazayı ve teslim koşullarını karşılaştır. Bu süreç yalnızca kurumda aktifse kullanılır.",
+        "exercise": "Örnek koli için hedef mağaza ve sevkiyat numarasını kontrol et.",
+        "inApp": "MuDock · Cross-Dock kaydı. Kayıt “Kontrol bekliyor” durumuyla başlar ve “Sevkiyat kontrol notu” içerir.",
+        "steps": [
+          "Giriş belgesini ve koli etiketini karşılaştır.",
+          "Adedi ve ambalaj durumunu kontrol et.",
+          "Hedef mağazayı doğrula.",
+          "Kontrol notunu yazıp kaydet."
+        ],
+        "mistakes": [
+          "Etiketi okumadan koliyi en yakın çıkışa koymak.",
+          "SKT’si yaklaşan ürünü kontrolsüz sevk etmek."
+        ]
+      },
+      {
+        "title": "Uyuşmazlık yönetimi",
+        "body": "Yanlış hedef veya miktar farkını kaydet. Kurum prosedürüne göre sevkiyatı ayır ve yetkiliye ilet. Düzeltme sonrasında teslim referansını doğrula.",
+        "exercise": "Yanlış mağaza etiketli koli için örnek bildirim aç.",
+        "inApp": "Karar seçenekleri: “Sevkiyata uygun”, “Sevkiyata uygun değil” ve “Sevkiyata yönlendir”.",
+        "steps": [
+          "Uyuşmazlık varsa koliyi ayır.",
+          "“Sevkiyata uygun değil” talebini gerekçesiyle gönder.",
+          "Yetkilinin kararını bekle.",
+          "Düzeltmeden sonra hedefi yeniden doğrula."
+        ],
+        "mistakes": [
+          "Etiketi elle düzeltip göndermek.",
+          "Sorunu yalnızca sözlü bildirmek; kayıt kalmaz."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Hedef mağaza yanlışsa ne yapılır?",
+        "options": [
+          "Uyuşmazlık bildirilir ve prosedür izlenir",
+          "Koli olduğu gibi gönderilir",
+          "Etiket rastgele değiştirilir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hangi bilgi doğrulanır?",
+        "options": [
+          "Sadece araç rengi",
+          "Sadece saat",
+          "Hedef, ürün, miktar ve sevkiyat"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Cross-dock nedir?",
+        "options": [
+          "Gelen ürünün rafa konmadan hedefe gönderilmesi",
+          "Ürünün kasada iki kez okutulması",
+          "Reyonların yer değiştirmesi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuDock kaydı hangi durumla başlar?",
+        "options": [
+          "Kontrol bekliyor",
+          "Teslim edildi",
+          "Delist blokajlı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Blokajlı ürün sevkiyata uygun sayılır mı?",
+        "options": [
+          "Hayır",
+          "Evet, her zaman",
+          "Koli sağlamsa evet"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Koli üstünde neyi mutlaka okursun?",
+        "options": [
+          "Hedef mağaza etiketini",
+          "Koli üreticisinin adını",
+          "Bandın rengini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uygun üründe sonraki karar hangisidir?",
+        "options": [
+          "Sevkiyata yönlendir",
+          "Blokajı kaldır",
+          "Depoya iade"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Adet belgeden farklıysa ne yapılır?",
+        "options": [
+          "Koli ayrılır ve fark kaydedilir",
+          "Belge elle değiştirilir",
+          "Koli olduğu gibi gönderilir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yanlış etiketi kendi başına düzeltmek neden risklidir?",
+        "options": [
+          "Sevkiyat kaydıyla koli uyuşmaz",
+          "Kalem biter",
+          "Koli ağırlaşır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sorunu yalnızca sözlü bildirmenin sakıncası nedir?",
+        "options": [
+          "Kayıt kalmaz, takip edilemez",
+          "Ses yorulur",
+          "Sakıncası yoktur"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "SKT’si yaklaşan ürün sevk edilmeden önce ne yapılır?",
+        "options": [
+          "Uygunluğu kontrol edilir",
+          "En alta konur",
+          "Etiketi sökülür"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Cross-dock’un sağladığı fayda hangisidir?",
+        "options": [
+          "Ürünün depoda bekleme süresini azaltması",
+          "Ürünün fiyatını artırması",
+          "Barkodu gereksiz kılması"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuDock her hesapta açık mıdır?",
+        "options": [
+          "Hayır, kurumda etkinse kullanılır",
+          "Evet, herkese açıktır",
+          "Yalnızca müşterilere açıktır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Varış noktası ne zaman kaydedilir?",
+        "options": [
+          "Ürün uygun bulunup yönlendirilirken",
+          "Ürün satıldıktan sonra",
+          "Hiç kaydedilmez"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Düzeltmeden sonra ne yapılır?",
+        "options": [
+          "Hedef yeniden doğrulanır",
+          "Kontrol atlanır",
+          "Kayıt silinir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sevkiyat kontrol notuna ne yazılır?",
+        "options": [
+          "Kontrolde görülen durum",
+          "Öğle yemeği menüsü",
+          "Müşteri şikâyeti"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "Cross-dock, gelen ürünün depoda rafa konmadan doğrudan hedef mağazaya gönderilmesidir. MuDock bu akışta ürünün sevkiyata uygun olup olmadığını ve varış noktasını kaydeder. Riskli veya blokajlı ürün sevkiyata uygun olarak işaretlenemez. MuDock her hesapta açık değildir; kurumunda etkin değilse bu dersi genel bilgi olarak izle.",
+    "frames": [
+      {
+        "scene": "scan",
+        "title": "Gelen ürünü kontrol et",
+        "text": "Barkodu, miktarı ve sevkiyat bilgisini karşılaştır."
+      },
+      {
+        "scene": "approve",
+        "title": "Uygunluğu değerlendir",
+        "text": "Blokaj veya SKT riski varsa ürün sevkiyata uygun sayılmaz."
+      },
+      {
+        "scene": "route",
+        "title": "Doğru hedefe yönlendir",
+        "text": "Varış noktası kaydedilir ve ürün doğru çıkışa gider."
+      },
+      {
+        "scene": "log",
+        "title": "Teslimi izle",
+        "text": "Yönlendirme ve sonucu geçmişte görünür."
+      }
+    ]
+  },
+  {
+    "id": "AK-008",
+    "module": "MuDecision",
+    "title": "Talep ve yönetici onayı",
+    "role": "yonetici",
+    "level": 4,
+    "minutes": 12,
+    "description": "Gerekçeli onay, red ve ek bilgi süreçleri.",
+    "lessons": [
+      {
+        "title": "Talebi değerlendirme",
+        "body": "Ürün, mağaza, gerekçe, miktar, lot ve kanıtları incele. Kendi yetki alanın dışında kalan talebi yetkili birime yönlendir. Eksik kanıtta ek bilgi iste.",
+        "exercise": "Altı riskli ürün talebinin kanıtlarını incele.",
+        "inApp": "Yönetici panelinde “MuApproval Lite” · “Bekleyen onaylar” listesi. Ürünün önceki kararları MuDecision dosyasındadır.",
+        "steps": [
+          "Önce SKT ve blokaj riski olan talepleri aç.",
+          "Lot ve miktarın tutarlı olduğunu kontrol et.",
+          "Ürünün geçmiş kararlarına bak.",
+          "Emin değilsen ürünü rafta kendin gör."
+        ],
+        "mistakes": [
+          "Talepleri okumadan sırayla onaylamak.",
+          "Aynı ürün için daha önce verilen kararı görmemek."
+        ]
+      },
+      {
+        "title": "Karar ve takip",
+        "body": "Kurum prosedürüne göre onay veya red ver. Karar gerekçesini yaz ve gerekli ise düzeltme talep et. Uygulama veya ERP aktarım sonucunu ayrı doğrula.",
+        "exercise": "Örnek eksik fotoğraflı talebi ek bilgi için geri gönder.",
+        "inApp": "Talep kartındaki onay, ret ve ek kontrol seçenekleri ile karar gerekçesi alanı.",
+        "steps": [
+          "Kararını seç ve nedenini bir cümleyle yaz.",
+          "Ek kontrolde tam olarak ne istediğini belirt.",
+          "Kararın uygulandığını takip et.",
+          "Stok ve blokaj değişikliğini yetkili sistemde doğrula."
+        ],
+        "mistakes": [
+          "Ret nedenini yazmamak: personel neyi düzelteceğini bilemez.",
+          "Onayı, ERP işleminin yapıldığı anlamında kullanmak."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Kanıt eksikse ne yapılır?",
+        "options": [
+          "Otomatik onaylanır",
+          "Geçmiş silinir",
+          "Ek bilgi istenir"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Red kararında ne kaydedilir?",
+        "options": [
+          "Personelin şifresi",
+          "Karar gerekçesi",
+          "Sadece ekran rengi"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Bekleyen talepler nerede listelenir?",
+        "options": [
+          "MuApproval Lite ekranında",
+          "Fiyatlandırma sayfasında",
+          "Barkodun altında"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yöneticinin üç seçeneği hangisidir?",
+        "options": [
+          "Onay, ret, ek kontrol",
+          "Sat, sakla, sil",
+          "Aç, kapat, yazdır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Önce hangi talepler incelenmelidir?",
+        "options": [
+          "SKT ve blokaj riski olanlar",
+          "En kısa yazılmış olanlar",
+          "En son gelenler"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ek kontrol isterken ne yazılır?",
+        "options": [
+          "Tam olarak hangi bilginin gerektiği",
+          "Yalnızca “tekrar”",
+          "Hiçbir şey"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gerekçesiz ret neden sorundur?",
+        "options": [
+          "Personel neyi düzelteceğini bilemez",
+          "Ekran kapanır",
+          "Barkod silinir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ürünün önceki kararları nerede bulunur?",
+        "options": [
+          "MuDecision dosyasında",
+          "Kasa rulosunda",
+          "Giriş formunda"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Lot bilgisi ile fotoğraf uyuşmuyorsa ne yapılır?",
+        "options": [
+          "Ek kontrol istenir",
+          "Doğrudan onaylanır",
+          "Fotoğraf yok sayılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Onay, ERP işleminin yapıldığını gösterir mi?",
+        "options": [
+          "Hayır, ayrıca doğrulanır",
+          "Evet, her zaman",
+          "Yalnızca hafta içi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Kararın sonucunu personel nerede görür?",
+        "options": [
+          "Kendi işlem geçmişinde",
+          "Ürün kolisinde",
+          "Maaş bordrosunda"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Emin olamadığın bir talepte en doğru adım nedir?",
+        "options": [
+          "Ürünü rafta görmek",
+          "Yazı tura atmak",
+          "Talebi görmezden gelmek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Talepleri okumadan sırayla onaylamak neye yol açar?",
+        "options": [
+          "Riskli ürünün gözden kaçmasına",
+          "Daha doğru kararlara",
+          "Stokun artmasına"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yetkin dışındaki talebi ne yaparsın?",
+        "options": [
+          "Yetkili birime yönlendiririm",
+          "Yine de onaylarım",
+          "Silerim"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aynı ürün için önceki ret kararı varsa ne yaparsın?",
+        "options": [
+          "Nedenini okur, durumun değişip değişmediğine bakarım",
+          "Hiç bakmadan onaylarım",
+          "Eski kararı gizlerim"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yönetici onayı hangi paketlerde bulunur?",
+        "options": [
+          "MuCore ve üzeri",
+          "Yalnızca MuStart",
+          "Hiçbir pakette"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuDecision, her ürün ve lot için bir karar dosyası tutar. MuApproval Lite ise bekleyen talepleri yöneticinin önüne getirir. Yönetici talebi onaylar, reddeder veya ek kontrol ister; gerekçesi ve sonucu personelin geçmişinde görünür. Böylece kararlar telefonda veya mesajda kaybolmaz. Yönetici onayı MuCore ve üzeri paketlerde bulunur.",
+    "frames": [
+      {
+        "scene": "send",
+        "title": "Talep gelir",
+        "text": "Personelin talebi “Bekleyen onaylar” listesine düşer."
+      },
+      {
+        "scene": "product",
+        "title": "Kanıtı incele",
+        "text": "Ürün, lot, miktar, gerekçe ve varsa fotoğrafa bak."
+      },
+      {
+        "scene": "info",
+        "title": "Eksikse geri gönder",
+        "text": "Bilgi yetersizse ek kontrol iste; tahminle karar verme."
+      },
+      {
+        "scene": "approve",
+        "title": "Gerekçeli karar ver",
+        "text": "Onay veya ret nedenini yaz. Personel sonucu kendi ekranında görür."
+      }
+    ]
+  },
+  {
+    "id": "AK-009",
+    "module": "MuLog",
+    "title": "İşlem geçmişi ve izlenebilirlik",
+    "role": "both",
+    "level": 3,
+    "minutes": 8,
+    "description": "Denetim izi ve kayıtların güvenli kullanımı.",
+    "lessons": [
+      {
+        "title": "Geçmişi okuma",
+        "body": "İşlem kimliği, tarih, kullanıcı, önceki durum ve karar bilgilerini kendi erişim yetkin içinde incele. Ürün ve mağaza filtreleriyle ilgili kaydı bul.",
+        "exercise": "Demo işlem numarasını geçmişte ara.",
+        "inApp": "Personelde “Kendi İşlem Geçmişim”, yöneticide “Karar Geçmişi” ekranı.",
+        "steps": [
+          "Arama alanına ürün, barkod veya lot yaz.",
+          "Tarihi ve mağazayı kontrol et.",
+          "Gerekçe ile sonucu birlikte oku.",
+          "Gerekirse ürünün karar dosyasını aç."
+        ],
+        "mistakes": [
+          "Yalnızca son karara bakıp önceki adımları atlamak.",
+          "Benzer adlı başka ürünün kaydını okumak."
+        ]
+      },
+      {
+        "title": "Kayıt bütünlüğü",
+        "body": "Yanlış kayıt varsa kurumun düzeltme akışını kullan. Eski kaydı gizlemeye çalışma. Düzeltme gerekçesi ve yeni işlem bağlantısı tutulmalıdır.",
+        "exercise": "Hatalı miktar kaydı için düzeltme talebi senaryosu oluştur.",
+        "inApp": "Hatalı kayıtta yöneticine “Yöneticime bilgi gönder” alanından haber verebilirsin.",
+        "steps": [
+          "Hatanın hangi kayıtta olduğunu bul.",
+          "Yöneticine hangi bilginin yanlış olduğunu yaz.",
+          "Doğru bilgiyle yeni kaydı gerekçeli oluştur.",
+          "Eski ve yeni kaydın geçmişte göründüğünü kontrol et."
+        ],
+        "mistakes": [
+          "Hatayı saklamak. Erken bildirilen hata kolay düzelir.",
+          "Düzeltme nedenini yazmamak."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Hatalı geçmiş kaydı nasıl ele alınır?",
+        "options": [
+          "Başka kullanıcıya atayarak",
+          "İzlenebilir düzeltme süreciyle",
+          "Sessizce silerek"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Denetim izinde ne bulunur?",
+        "options": [
+          "İşlem, zaman, kullanıcı ve durum",
+          "Yalnızca logo",
+          "Yalnızca ekran boyutu"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuLog neyi gösterir?",
+        "options": [
+          "Gerekçeli karar geçmişini",
+          "Hava durumunu",
+          "Müşteri adreslerini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Personel geçmişte kimin işlemlerini görür?",
+        "options": [
+          "Kendi işlemlerini",
+          "Bütün firmanın işlemlerini",
+          "Rakip firmanın işlemlerini"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Geçmişte arama hangi bilgiyle yapılır?",
+        "options": [
+          "Ürün, barkod veya lotla",
+          "Müşterinin yaşıyla",
+          "Raf rengiyle"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yöneticinin geçmiş ekranının adı nedir?",
+        "options": [
+          "Karar Geçmişi",
+          "Alışveriş Sepeti",
+          "Reyon Boyası"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hatalı kaydı fark edince ilk ne yaparsın?",
+        "options": [
+          "Yöneticime bildiririm",
+          "Kimseye söylemem",
+          "Hesabımı kapatırım"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Düzeltme kaydında ne mutlaka bulunur?",
+        "options": [
+          "Düzeltmenin gerekçesi",
+          "Ürünün reklam metni",
+          "Başkasının şifresi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yalnızca son karara bakmak neden yetersizdir?",
+        "options": [
+          "Önceki adımlar nedeni açıklar",
+          "Son karar hep yanlıştır",
+          "Ekran küçüktür"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuTrace Lite ne sağlar?",
+        "options": [
+          "Aynı barkodun bütün lotlarının geçmişini",
+          "Kasa açığını kapatmayı",
+          "Personel izin planını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "MuTrace Lite hangi pakettedir?",
+        "options": [
+          "MuBusiness",
+          "MuStart",
+          "Ücretsiz deneme"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İzlenebilirlik ne zaman en çok işe yarar?",
+        "options": [
+          "Bir ürünle ilgili soru veya şikâyet geldiğinde",
+          "Mağaza kapalıyken",
+          "Yalnızca yılbaşında"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Benzer adlı iki üründe doğru kaydı nasıl ayırırsın?",
+        "options": [
+          "Barkod ve lotu karşılaştırarak",
+          "Adı kısa olanı seçerek",
+          "İlk çıkanı seçerek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Geçmiş kayıtları hangi çıktının kaynağıdır?",
+        "options": [
+          "Yönetici raporlarının",
+          "Ürün ambalajının",
+          "Kira faturasının"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yöneticine uygulama içinden nasıl haber verirsin?",
+        "options": [
+          "“Yöneticime bilgi gönder” alanından",
+          "Ürüne not yapıştırarak",
+          "Karar geçmişini silerek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Eski hatalı kayıt düzeltmeden sonra ne olur?",
+        "options": [
+          "Geçmişte görünmeye devam eder",
+          "Başka şubeye taşınır",
+          "Müşteriye gönderilir"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuLog, yapılan kontrollerin ve kararların gerekçeli geçmişidir. Personel yalnızca kendi işlemlerini, yönetici şubesinin kararlarını görür. Bir ürünle ilgili soru geldiğinde kimin, ne zaman, hangi gerekçeyle işlem yaptığı buradan bulunur. MuBusiness paketindeki MuTrace Lite aynı barkodun bütün lotlarını bir arada gösterir.",
+    "frames": [
+      {
+        "scene": "log",
+        "title": "Her işlem iz bırakır",
+        "text": "Tarih, ürün, lot, karar, gerekçe ve sonuç birlikte saklanır."
+      },
+      {
+        "scene": "product",
+        "title": "Aradığını bul",
+        "text": "Ürün adı, barkod veya lot yazarak ilgili kayda ulaş."
+      },
+      {
+        "scene": "form",
+        "title": "Hatayı kayıtla düzelt",
+        "text": "Yanlış bilgi yeni ve gerekçeli bir işlemle düzeltilir."
+      },
+      {
+        "scene": "chart",
+        "title": "Rapora dönüştür",
+        "text": "Kayıtlar, yöneticinin indirdiği raporların kaynağıdır."
+      }
+    ]
+  },
+  {
+    "id": "AK-010",
+    "module": "MuAnalytics",
+    "title": "Yönetici raporları ve KPI",
+    "role": "yonetici",
+    "level": 4,
+    "minutes": 12,
+    "description": "Operasyon göstergelerini yorumlama ve iyileştirme.",
+    "lessons": [
+      {
+        "title": "Göstergeleri oku",
+        "body": "Tamamlanan kontrol, bekleyen talep, ürün kaybı ve karar süresini doğru zaman aralığında izle. Mağazalar arası kıyaslamada hacim farklarını ve veri kalitesini dikkate al.",
+        "exercise": "20 kontrolden 5 riskli ürün kaydı için risk oranını hesapla: yüzde 25.",
+        "inApp": "Yönetici panelinde “MuDashboard Lite”; raporlar “Operasyon raporu” ve “Reyon raporu” bölümlerinden indirilir.",
+        "steps": [
+          "Önce bekleyen taleplere, sonra SKT risklerine bak.",
+          "Oranı hesapla: 5 riskli / 20 kontrol = %25.",
+          "Reyonları aynı dönem için karşılaştır.",
+          "Kayıt girilmeyen günleri not et."
+        ],
+        "mistakes": [
+          "Az kontrol yapan reyonu “sorunsuz” sanmak.",
+          "Tek günün sayısına bakarak sonuca varmak."
+        ]
+      },
+      {
+        "title": "Aksiyon planı",
+        "body": "Sık tekrar eden nedenleri gruplandır. Kök neden için saha ekibiyle doğrulama yap. Hedef, sorumlu ve takip tarihi belirle; tek bir göstergeyle personel hakkında kesin yargıya varma.",
+        "exercise": "Tekrarlanan SKT riski için haftalık kontrol aksiyonu tanımla.",
+        "inApp": "Reyon takvimi, hangi gün hangi kaydın açıldığını gösterir. Rapor dosyasını ekip toplantısında kullanabilirsin.",
+        "steps": [
+          "En sık tekrar eden nedeni seç.",
+          "Reyon sorumlusuyla yerinde kontrol et.",
+          "Bir sorumlu, bir hedef ve bir tarih belirle.",
+          "Bir hafta sonra aynı rakama yeniden bak."
+        ],
+        "mistakes": [
+          "Bir anda çok sayıda aksiyon başlatmak.",
+          "Rakamı kişiyi suçlamak için kullanmak; ekip kayıt girmekten kaçınır."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "5 riskli / 20 kontrol oranı?",
+        "options": [
+          "Yüzde 25",
+          "Yüzde 5",
+          "Yüzde 40"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "KPI tek başına kesin neden gösterir mi?",
+        "options": [
+          "Her zaman",
+          "Sadece grafikteyse",
+          "Hayır, saha doğrulaması gerekir"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "MuDashboard Lite ne gösterir?",
+        "options": [
+          "Kontrol, karar, bekleyen talep ve SKT risklerini",
+          "Çalışanların özel mesajlarını",
+          "Rakip fiyatlarını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Raporlardaki rakamlar nereden gelir?",
+        "options": [
+          "MuTerminal’e girilen kayıtlardan",
+          "Tahminlerden",
+          "Sosyal medyadan"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "40 kontrolde 8 riskli kayıt oranı kaçtır?",
+        "options": [
+          "Yüzde 20",
+          "Yüzde 8",
+          "Yüzde 48"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "50 talebin 45’i karara bağlandı. Oran kaçtır?",
+        "options": [
+          "Yüzde 90",
+          "Yüzde 45",
+          "Yüzde 95"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Bir reyonda hiç kayıt yoksa ne düşünürsün?",
+        "options": [
+          "Kontrol yapılmamış olabilir",
+          "Kesinlikle sorun yoktur",
+          "Reyon kapanmıştır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Karşılaştırma için hangi dönemler seçilir?",
+        "options": [
+          "Birbirine benzer dönemler",
+          "Bayram günü ile sıradan bir gece",
+          "Rastgele iki gün"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İyi bir aksiyon planında ne bulunur?",
+        "options": [
+          "Sorumlu, hedef ve tarih",
+          "Yalnızca iyi niyet",
+          "Suçlanacak kişi"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aynı anda 15 aksiyon başlatmanın riski nedir?",
+        "options": [
+          "Hiçbirinin takip edilememesi",
+          "Raporun renginin değişmesi",
+          "Riski yoktur"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Rakamları kişiyi suçlamak için kullanmak neye yol açar?",
+        "options": [
+          "Ekibin kayıt girmekten kaçınmasına",
+          "Daha çok doğru kayda",
+          "Stokun artmasına"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Bekleyen talep sayısı sürekli artıyorsa ilk neye bakılır?",
+        "options": [
+          "Onay sürecindeki gecikmeye",
+          "Mağaza tabelasına",
+          "Ürün kokusuna"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aksiyonun işe yaradığını nasıl anlarsın?",
+        "options": [
+          "Aynı göstergeyi yeniden ölçerek",
+          "Hiç bakmayarak",
+          "Göstergeyi değiştirerek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Raporlar nereden indirilir?",
+        "options": [
+          "Yönetici panelindeki rapor bölümlerinden",
+          "Ürün etiketinden",
+          "Müşteri fişinden"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gelişmiş raporlar hangi paketlerde bulunur?",
+        "options": [
+          "MuPro ve üzeri",
+          "Yalnızca MuStart",
+          "Hiçbir pakette"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Büyük ve küçük mağaza nasıl karşılaştırılır?",
+        "options": [
+          "Hacim farkı dikkate alınarak",
+          "Yalnızca toplam sayıyla",
+          "Alfabetik sırayla"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuDashboard Lite, şubenin günlük resmini verir: kontrol kayıtları, karar işlemleri, bekleyen talepler ve SKT riskleri. Yönetici operasyon ve reyon raporlarını indirip ekibiyle paylaşabilir. Rakamlar MuTerminal’e girilen kayıtlardan oluşur; kayıt girilmeyen iş raporda görünmez. Gelişmiş raporlar MuPro ve üzeri paketlerde bulunur.",
+    "frames": [
+      {
+        "scene": "chart",
+        "title": "Panoya bak",
+        "text": "Kontrol, karar, bekleyen talep ve SKT riski sayılarını gör."
+      },
+      {
+        "scene": "calendar",
+        "title": "Doğru dönemi seç",
+        "text": "Günleri ve haftaları benzer dönemlerle karşılaştır."
+      },
+      {
+        "scene": "info",
+        "title": "Nedenini araştır",
+        "text": "Sayı sorunu gösterir, nedenini sahada ekiple bulursun."
+      },
+      {
+        "scene": "send",
+        "title": "Aksiyonu paylaş",
+        "text": "Sorumlu kişi ve tarih belirle, sonucu tekrar ölç."
+      }
+    ]
+  },
+  {
+    "id": "AK-011",
+    "module": "MuSecurity",
+    "title": "Veri güvenliği ve erişim",
+    "role": "both",
+    "level": 1,
+    "minutes": 8,
+    "description": "Kullanıcı hesabı, erişim ve güvenli kullanım.",
+    "lessons": [
+      {
+        "title": "Hesap güvenliği",
+        "body": "Kişisel hesabını paylaşma, ortak cihazda oturumunu kapat ve şüpheli girişleri bildir. Varsa çok faktörlü doğrulamayı etkinleştir.",
+        "exercise": "Ortak el terminalinde güvenli oturum kapatma işlemini prova et.",
+        "inApp": "Panelin sağ üstündeki “Oturumu kapat” düğmesi. Yöneticiler şifresini “Hesap ayarları” bölümünden değiştirir.",
+        "steps": [
+          "Başka yerde kullanmadığın bir şifre seç.",
+          "Şifreni kâğıda veya cihazın arkasına yazma.",
+          "Ortak cihazda her vardiya sonunda çıkış yap.",
+          "Yapmadığın bir işlem görürsen hemen bildir."
+        ],
+        "mistakes": [
+          "“Hızlı olsun” diye tek hesabı paylaşmak.",
+          "Tarayıcıya ortak cihazda şifre kaydettirmek."
+        ]
+      },
+      {
+        "title": "Veri ve fotoğraf",
+        "body": "Görev için gerekli kadar veri kaydet. Müşteri yüzü, kimlik bilgisi veya ilgisiz kişisel verileri fotoğrafa alma. Yetkisiz kişilere ekran görüntüsü gönderme.",
+        "exercise": "Kişisel veri içeren fotoğrafı kullanmadan yeni kanıt oluştur.",
+        "inApp": "Fotoğraf ekleme alanı dört tür kabul eder: hasarlı ambalaj, ürün etiketi, SKT bilgisi ve teşhir fotoğrafı.",
+        "steps": [
+          "Çekmeden önce arka planı kontrol et.",
+          "Yalnızca ürünü ve gerekli etiketi kadraja al.",
+          "Gerekçeye kişisel bilgi yazma.",
+          "Ekran görüntüsünü iş dışı gruplarda paylaşma."
+        ],
+        "mistakes": [
+          "Müşterinin göründüğü fotoğrafı göndermek.",
+          "Müşteri adı veya telefonunu açıklamaya yazmak."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Ortak cihazda iş bitince?",
+        "options": [
+          "Şifre paylaşılır",
+          "Hesap açık bırakılır",
+          "Oturum kapatılır"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Fotoğrafta ilgisiz kişisel veri varsa?",
+        "options": [
+          "Olduğu gibi paylaşılır",
+          "Kullanılmaz, uygun kanıt yeniden alınır",
+          "Herkese gönderilir"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Hesabını arkadaşınla paylaşmak neden yanlıştır?",
+        "options": [
+          "Onun işlemleri senin adına kaydedilir",
+          "Uygulama yavaşlar",
+          "Yanlış değildir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Personel şifresini unutursa kime başvurur?",
+        "options": [
+          "Yöneticisine",
+          "Müşteriye",
+          "Kargo firmasına"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yönetici şifresini unutursa kime başvurur?",
+        "options": [
+          "Firma adminine",
+          "Kasiyere",
+          "Tedarikçiye"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Biri telefonda şifreni istedi. Ne yaparsın?",
+        "options": [
+          "Vermem ve yöneticime bildiririm",
+          "Yarısını söylerim",
+          "Mesajla gönderirim"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hangisi güvenli bir şifre alışkanlığıdır?",
+        "options": [
+          "Başka yerde kullanılmayan bir şifre seçmek",
+          "Doğum tarihini kullanmak",
+          "Cihazın arkasına yazmak"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ortak cihazda tarayıcı “şifre kaydedilsin mi?” derse?",
+        "options": [
+          "Hayır derim",
+          "Evet derim",
+          "Başkasına sorarım"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yapmadığın bir işlem kendi geçmişinde görünüyor. Ne yaparsın?",
+        "options": [
+          "Hemen bildiririm",
+          "Önemsemem",
+          "Gizlerim"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Gerekçe alanına hangisi yazılmaz?",
+        "options": [
+          "Müşterinin telefon numarası",
+          "Ürünün lot numarası",
+          "Hasarın türü"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Ekran görüntüsünü nerede paylaşabilirsin?",
+        "options": [
+          "Yalnızca işle ilgili yetkili kişiyle",
+          "Herkese açık sosyal medyada",
+          "Aile grubunda"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Şube yöneticisi neyi görür?",
+        "options": [
+          "Kendi şubesinin kayıtlarını",
+          "Bütün firmaların kayıtlarını",
+          "Banka hesaplarını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Fotoğraf çekmeden önce neyi kontrol edersin?",
+        "options": [
+          "Arka planda kişi veya belge olmamasını",
+          "Telefonun markasını",
+          "Saatin çift olmasını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Oturumu kapatma düğmesi nerededir?",
+        "options": [
+          "Panelin sağ üstünde",
+          "Ürün barkodunda",
+          "Fiyat etiketinde"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Vardiyan bitti, cihazı arkadaşına bırakıyorsun. Ne yaparsın?",
+        "options": [
+          "Oturumumu kapatırım",
+          "Açık bırakırım",
+          "Şifremi söylerim"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Hesap güvenliği kayıtları nasıl etkiler?",
+        "options": [
+          "Kaydın kime ait olduğuna güvenilmesini sağlar",
+          "Etkilemez",
+          "Kayıtları yavaşlatır"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "MuTerminal’de her işlem bir hesaba bağlıdır; bu yüzden hesabını korumak kayıtların güvenilirliğini de korur. Firma admini kendi firmasını, yönetici kendi şubesini, personel ise kendi işlemlerini görür. Şifreni unutursan personel yöneticisine, yönetici firma adminine başvurur. MuTerminal ekibi senden sohbette veya telefonda şifre istemez.",
+    "frames": [
+      {
+        "scene": "shield",
+        "title": "Hesabın sana ait",
+        "text": "Yapılan her işlem giriş yapan kişinin adıyla kaydedilir."
+      },
+      {
+        "scene": "store",
+        "title": "Herkes kendi alanını görür",
+        "text": "Şubeler birbirinin kayıtlarını göremez."
+      },
+      {
+        "scene": "camera",
+        "title": "Fotoğrafta yalnızca ürün",
+        "text": "Müşteri, çalışan yüzü veya belge görünmemeli."
+      },
+      {
+        "scene": "logout",
+        "title": "İşin bitince çık",
+        "text": "Ortak cihazda oturumu kapat."
+      }
+    ]
+  },
+  {
+    "id": "AK-012",
+    "module": "MuPractice",
+    "title": "Uygulamalı mağaza senaryosu",
+    "role": "both",
+    "level": 3,
+    "minutes": 15,
+    "description": "Uçtan uca ürün kontrolü ve karar pratiği.",
+    "lessons": [
+      {
+        "title": "Personel senaryosu",
+        "body": "Demo ürünü tara. Altı adet için tarih riskini tespit et, lot ve miktarı yaz, gerekçeli talep aç. Gerçek satış veya stok işlemi yapma.",
+        "exercise": "Süt 1 L, lot MU-001, miktar 6: kontrol ve talep sürecini canlandır.",
+        "inApp": "MuScan Lite → SKT Kontrol formu → “Kendi İşlem Geçmişim”.",
+        "steps": [
+          "Ürünü okut, ad ve ambalajı karşılaştır.",
+          "Lot MU-001, miktar 6 ve tarihi yaz.",
+          "Gerekçe örneği: “Rafta 6 adet, SKT’ye 2 gün kaldı.”",
+          "Talebi gönder ve durumunu geçmişte bul."
+        ],
+        "mistakes": [
+          "Lotu boş bırakmak veya “yok” yazmak.",
+          "Denemeyi gerçek ürün stokuyla yapmak."
+        ]
+      },
+      {
+        "title": "Yönetici senaryosu",
+        "body": "Demo talebi incele. Eksik bilgi varsa geri gönder, tam ise kurum prosedürüne uygun karar ver. Sonucu işlem geçmişinde kontrol et. Personel ve yönetici görev ayrımını koru.",
+        "exercise": "Örnek kararı gerekçesiyle kaydet ve işlem geçmişini kontrol et.",
+        "inApp": "MuApproval Lite → “Bekleyen onaylar” → “Karar Geçmişi”.",
+        "steps": [
+          "Talebi aç; lot, tarih ve miktarı kontrol et.",
+          "Eksik bilgi varsa ek kontrol iste.",
+          "Bilgi tamamsa kararını gerekçesiyle ver.",
+          "Kaydın geçmişte doğru göründüğünü doğrula."
+        ],
+        "mistakes": [
+          "Kendi açtığın talebi kendin onaylamak: görev ayrımı bozulur.",
+          "Kararı yazıp personele neden geri döndüğünü anlatmamak."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Personel talebi sonrası kim karar verir?",
+        "options": [
+          "Rastgele kullanıcı",
+          "Yetkili yönetici",
+          "Her müşteri"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Süreç tamamlanınca ne doğrulanır?",
+        "options": [
+          "Karar ve işlem geçmişi",
+          "Yalnızca uygulama logosu",
+          "Telefon duvar kağıdı"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Rafta SKT’si 2 gün sonra dolacak 6 süt buldun. İlk adım?",
+        "options": [
+          "Barkodu okutup ürünü doğrulamak",
+          "Sütleri eve götürmek",
+          "Etiketi değiştirmek"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Bu senaryoda en uygun gerekçe hangisidir?",
+        "options": [
+          "“Lot MU-001, 6 adet, SKT’ye 2 gün”",
+          "“Süt var”",
+          "“Acil”"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Talep gönderildi. Ürünler nerede bekler?",
+        "options": [
+          "Satış alanından ayrı yerde",
+          "Aynı rafta en önde",
+          "Kasada"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yönetici talepte lot göremedi. Ne yapar?",
+        "options": [
+          "Ek kontrol ister",
+          "Tahmini lot yazar",
+          "Onaylar"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aynı kişi hem talep açıp hem onaylarsa ne bozulur?",
+        "options": [
+          "Görev ayrımı",
+          "Barkod okuyucu",
+          "Soğuk zincir"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Alıştırmada neden örnek ürün kullanılır?",
+        "options": [
+          "Gerçek stok ve satış etkilenmesin diye",
+          "Daha hızlı olsun diye",
+          "Kurallar geçersiz olsun diye"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Sayımda 6 yerine 5 süt çıktı. Ne yaparsın?",
+        "options": [
+          "Yeniden sayar, gerçek adedi yazarım",
+          "6 yazmaya devam ederim",
+          "Kaydı boş bırakırım"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Okutulan barkod “yoğurt” gösterdi, elindeki süt. Ne yaparsın?",
+        "options": [
+          "Durur, uyuşmazlığı bildiririm",
+          "Yoğurt olarak devam ederim",
+          "Sütü yoğurt reyonuna koyarım"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Yönetici “Depoya iade” onayladı. Sırada ne var?",
+        "options": [
+          "İadeyi hazırlayıp teslimini takip etmek",
+          "Ürünü rafa geri koymak",
+          "Kaydı unutmak"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Aynı sütün başka bir lotu da var. Ne yaparsın?",
+        "options": [
+          "Onu ayrıca kontrol edip kaydederim",
+          "Aynı kayda eklerim",
+          "Görmezden gelirim"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Karar reddedildi. Personel ne yapar?",
+        "options": [
+          "Gerekçeyi okur, eksikse tamamlar",
+          "Ürünü saklar",
+          "Aynı talebi on kez yollar"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Senaryonun sonunda iki taraf neyi kontrol eder?",
+        "options": [
+          "Kaydın geçmişte doğru göründüğünü",
+          "Mağaza müziğini",
+          "Ürünün reklamını"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "İki süt kolisinden biri blokajlı. Hangisi doğrudur?",
+        "options": [
+          "Blokajlı koli ayrılır, diğeri ayrıca kontrol edilir",
+          "İkisi birlikte satılır",
+          "Blokaj yok sayılır"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Uçtan uca süreçte en önemli alışkanlık hangisidir?",
+        "options": [
+          "Her adımı gerekçesiyle kaydetmek",
+          "Adımları akılda tutmak",
+          "Kontrolü yarına bırakmak"
+        ],
+        "answer": 0
+      }
+    ],
+    "about": "Bu eğitim öğrendiklerini tek bir senaryoda birleştirir: rafta SKT’si yaklaşan altı adet süt var. Personel kontrol edip talep açar, yönetici inceleyip karar verir. Senaryoyu bir arkadaşınla iki rolü paylaşarak çalışabilirsin. Gerçek satış veya stok işlemi yapma; örnek ürün kullan.",
+    "frames": [
+      {
+        "scene": "scan",
+        "title": "1. Ürünü bul",
+        "text": "Süt 1 L ürününü okut ve ürün kartını karşılaştır."
+      },
+      {
+        "scene": "calendar",
+        "title": "2. Riski gör",
+        "text": "Lot MU-001 için tarihi gir; altı adet riskli çıkıyor."
+      },
+      {
+        "scene": "send",
+        "title": "3. Talep aç",
+        "text": "Miktarı ve gerekçeyi yazıp yöneticiye gönder."
+      },
+      {
+        "scene": "approve",
+        "title": "4. Karar ve kayıt",
+        "text": "Yönetici gerekçesini yazar; ikiniz de geçmişi kontrol edersiniz."
+      }
+    ]
+  }
+]

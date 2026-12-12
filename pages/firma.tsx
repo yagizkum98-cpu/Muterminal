@@ -65,6 +65,7 @@ export default function CompanyPanel({ overview, email, displayName }: Props) {
             <summary>Hesap ayarları</summary>
             <div className="settings-popover"><ChangePassword signIn="/?panel=admin&password=changed#admin-giris" /></div>
           </details>
+          <a href="/admin/academy">Akademi</a>
           <form method="post" action="/admin/logout"><button type="submit" className="secondary">Oturumu kapat</button></form>
         </div>
       </div>

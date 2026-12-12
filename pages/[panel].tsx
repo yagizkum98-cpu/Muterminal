@@ -12,13 +12,14 @@ import type { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import Script from 'next/script';
 import { isPlatformAdmin } from '../server/subscription-access';
+import { openAssignments } from '../server/academy';
 import { getSession } from '../server/application';
 import { scanEnabled } from '../server/features';
 import { isPanel, panelTitles, type PanelRole } from '../server/panels';
 import { mobileStaffState } from '../server/mobile-access';
 import { mayManagePaidSubscriptions } from '../server/subscription-access';
 
-interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean; showSubscriptions: boolean;
+interface Props { title: string; role: PanelRole; showScan: boolean; mobile: boolean; canSwitchPanels: boolean; showSubscriptions: boolean; openTrainings: number;
   subscription: { plan: string; seats: number; trial: boolean; expiresAt: string | null } | null }
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params, query, req, res }) => {
@@ -36,14 +37,14 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params, qu
   const destination = session?.role === panel ? null : handoff ? `/?panel=manager&talep=${handoff}${mobileParam}#admin-giris`
     : !session ? `/?panel=${panel}${mobileParam}#admin-giris` : session.role === 'company' ? '/firma' : mobile ? '/mobil' : `/${session.role}`;
   if (destination) return { redirect: { destination, permanent: false } };
-  return { props: { title: panelTitles[panel], role: panel, showScan, mobile, canSwitchPanels: isPlatformAdmin(session),
+  return { props: { title: panelTitles[panel], role: panel, openTrainings: session ? await openAssignments(session) : 0, showScan, mobile, canSwitchPanels: isPlatformAdmin(session),
     showSubscriptions: mayManagePaidSubscriptions(session),
     subscription: session?.subscription ? { plan: session.subscription.plan, seats: session.subscription.seats,
       trial: session.subscription.trial === true, expiresAt: session.subscription.expiresAt ?? null } : null,
     language: languageFromCookie(req.headers.cookie) } };
 };
 
-export default function Panel({ title, role, showScan, mobile, canSwitchPanels, showSubscriptions, subscription }: Props) {
+export default function Panel({ title, role, showScan, mobile, canSwitchPanels, showSubscriptions, openTrainings, subscription }: Props) {
   const t = useTranslate();
   const evidenceAvailable = !subscription || ['pro', 'business'].includes(subscription.plan);
   return <>
@@ -76,6 +77,7 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         <button type="button" data-module="mudecision" aria-pressed="true">MuDecision</button>
       </nav>
       <a className="workspace-addon" href={`/magaza-operasyonlari?panel=${role}${mobile ? '&mobil=1' : ''}`}>{t('Mağaza operasyonları')}{addOnsInDevelopment && !canSwitchPanels && <span className="soon-badge">{t('Yakında')}</span>}</a>
+      <a className="workspace-addon" href="/academy">{t('MuTerminal Akademi')}{openTrainings > 0 && <span className="soon-badge">{t('{count} atanan eğitim', { count: openTrainings })}</span>}</a>
       {showSubscriptions && <a className="workspace-addon" href="/admin/subscriptions">{t('Süper admin paneli')}</a>}
       {role !== 'staff' && <details className="workspace-links">
         <summary>{t('Bağlantılar')}</summary>

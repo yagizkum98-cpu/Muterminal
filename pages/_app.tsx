@@ -4,7 +4,7 @@ import MuAssistant from '../components/MuAssistant';
 import type { Language } from '../lib/language';
 
 /** MU appears on the public pages and in the panels; scanning and mobile screens keep their full height. */
-const publicPages = ['/', '/pricing', '/register', '/kvkk'];
+const publicPages = ['/', '/pricing', '/register', '/kvkk', '/academy/[[...section]]'];
 const panelPages = ['/[panel]', '/firma', '/magaza-operasyonlari'];
 
 export default function App({ Component, pageProps, router }: AppProps<{ language?: Language }>) {

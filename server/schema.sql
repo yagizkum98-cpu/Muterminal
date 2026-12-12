@@ -544,3 +544,49 @@ CREATE TABLE IF NOT EXISTS staff_messages (
   read_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS staff_messages_store_idx ON staff_messages (store_id, created_at DESC);
+
+-- MuTerminal Akademi: course content lives in server/academy-courses.json, these tables hold each account's results.
+CREATE TABLE IF NOT EXISTS academy_progress (
+  account text NOT NULL,
+  course_id text NOT NULL,
+  lessons integer[] NOT NULL DEFAULT '{}',
+  attempts integer NOT NULL DEFAULT 0,
+  best_score integer NOT NULL DEFAULT 0,
+  passed_at timestamptz,
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (account, course_id)
+);
+CREATE TABLE IF NOT EXISTS academy_assignments (
+  account text NOT NULL,
+  course_id text NOT NULL,
+  due_date date,
+  assigned_by text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (account, course_id)
+);
+CREATE TABLE IF NOT EXISTS academy_certificates (
+  id text PRIMARY KEY,
+  account text NOT NULL,
+  award text NOT NULL, -- course id or track name
+  holder text NOT NULL,
+  issued_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  UNIQUE (account, award)
+);
+-- A started exam: the drawn questions, their option order and the deadline. Visitors have no account.
+CREATE TABLE IF NOT EXISTS academy_exams (
+  id uuid PRIMARY KEY,
+  account text,
+  course_id text NOT NULL,
+  questions jsonb NOT NULL,
+  expires_at timestamptz NOT NULL,
+  submitted_at timestamptz,
+  score integer
+);
+CREATE INDEX IF NOT EXISTS academy_exams_account_idx ON academy_exams (account, course_id);
+CREATE TABLE IF NOT EXISTS academy_missions (
+  account text NOT NULL,
+  mission_id text NOT NULL,
+  stars integer NOT NULL CHECK (stars BETWEEN 0 AND 3),
+  plays integer NOT NULL DEFAULT 1,
+  PRIMARY KEY (account, mission_id)
+);
