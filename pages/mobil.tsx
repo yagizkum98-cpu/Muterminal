@@ -116,8 +116,8 @@ export default function MobileHome({ account, approval, invalidCode }: Props) {
           <span>{t("Reçete kartlarını açın ve üretim kontrolü kaydedin.")}</span></a>}
         {account.corePath && <a href={`${account.corePath}#muapproval-lite`}><strong>MuApproval Lite</strong>
           <span>{t("Karar taleplerini ve sonuçlarını görün.")}</span></a>}
-        <a href="/academy"><strong>MuTerminal Akademi</strong>
-          <span>{t("Kısa dersler ve mini sınavlarla uygulamayı öğrenin.")}</span></a>
+        {account.corePath && <a href="/academy"><strong>MuTerminal Akademi</strong>
+          <span>{t("Kısa dersler ve mini sınavlarla uygulamayı öğrenin.")}</span></a>}
         {account.canScan && <a href="/staff/scan?mobil=1"><strong>MuTerminal Scan</strong>
           <span>{t("Fiziksel ürün kontrolü yapın.")}</span></a>}
       </div>}

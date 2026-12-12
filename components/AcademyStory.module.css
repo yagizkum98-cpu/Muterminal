@@ -1,7 +1,7 @@
 .story { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); margin: 0 0 1.3rem; overflow: hidden; border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
 .stage { position: relative; background: #eaf5ee; }
 .stage svg { display: block; width: 100%; height: auto; }
-.timer { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #17905c; transform-origin: left; animation: growX linear both; }
+.timer { position: absolute; left: 0; bottom: 0; height: 4px; background: #17905c; transition: width .4s; }
 .caption { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.1rem, 2.5vw, 1.8rem); }
 .caption h2 { margin: .2rem 0 .5rem; font-size: 1.35rem; letter-spacing: -.02em; }
 .caption p { margin: 0; line-height: 1.6; }
@@ -9,7 +9,17 @@
 .controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
 .controls button { min-width: 2.5rem; min-height: 2.5rem; padding: .3rem .7rem; border: 1px solid #c9d9d0; border-radius: .6rem; background: #fff; color: var(--ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .controls button[aria-current] { border-color: var(--green); background: var(--pale); }
+.controls button[aria-pressed='true'] { background: var(--pale); }
 .controls .play { border-color: var(--green); background: var(--green); color: #fff; }
+
+.story:fullscreen { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; border: 0; border-radius: 0; }
+.story:fullscreen .stage { align-self: stretch; display: grid; align-items: center; }
+.story:fullscreen .caption h2 { font-size: 2rem; }
+.story:fullscreen .caption p { font-size: 1.4rem; }
+.video { margin: 0 0 1.3rem; }
+.video button { display: flex; align-items: center; gap: .8rem; width: 100%; padding: 1rem 1.2rem; border: 1px solid var(--green); border-radius: .9rem; background: #fff; color: var(--forest); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.video button span { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; flex: none; border-radius: 50%; background: var(--green); color: #fff; }
+.video :is(video, iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .9rem; background: #000; }
 
 /* Parts only move while the story plays; otherwise every picture rests in its finished state. */
 .move { transform-box: fill-box; transform-origin: center; }
@@ -39,4 +49,5 @@
 @keyframes flash { 0% { opacity: 0; } 25% { opacity: .9; } 100% { opacity: 0; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-@media (max-width: 52rem) { .story { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .timer { transition: none; } }
+@media (max-width: 52rem) { .story, .story:fullscreen { grid-template-columns: minmax(0, 1fr); } }

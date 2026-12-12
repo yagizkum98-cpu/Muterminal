@@ -43,7 +43,7 @@ MuEnterprise (5 ve üzeri mağaza, özel teklif): ${enterpriseFeatures.join(', '
 Ek modüller geliştirme aşamasındadır ve henüz satın alınamaz.
 </product_information>`;
 
-async function aiAnswer(messages: ChatMessage[], language: Language) {
+async function aiAnswer(messages: ChatMessage[], language: Language, system: string) {
   const client = new Anthropic({ timeout: 40_000, maxRetries: 0 });
   const response = await client.beta.messages.create({
     model: 'claude-opus-5-5',
@@ -65,8 +65,9 @@ const dailyAiLimit = () => {
   return Number.isInteger(configured) && configured >= 0 ? configured : 300;
 };
 
-/** Returns null when this visitor sent too many messages. Without an API key MU answers from the guide. */
-export async function answerChat(request: IncomingMessage, messages: ChatMessage[], language: Language): Promise<AssistantReply | null> {
+/** Returns null when this visitor sent too many messages. Without an API key `guide` answers. */
+export async function answerWith(request: IncomingMessage, messages: ChatMessage[], language: Language, instructions: string,
+  guide: () => { text: string; link?: AssistantLink }): Promise<AssistantReply | null> {
   let counted = true;
   try {
     if (!await consumeLimit(`assistant:${requestIp(request)}`, 20, 300)) return null;
@@ -78,7 +79,7 @@ export async function answerChat(request: IncomingMessage, messages: ChatMessage
   if (counted && process.env.ANTHROPIC_API_KEY) {
     try {
       // The site-wide daily cap keeps a public endpoint from running up the API bill.
-      const reply = await consumeLimit('assistant-ai-daily', dailyAiLimit(), 86_400) && await aiAnswer(messages, language);
+      const reply = await consumeLimit('assistant-ai-daily', dailyAiLimit(), 86_400) && await aiAnswer(messages, language, instructions);
       if (reply) return { reply, source: 'ai' };
     } catch (error) {
       if (error instanceof Anthropic.AuthenticationError) console.error('MU assistant: the API key is not valid.');
@@ -87,6 +88,9 @@ export async function answerChat(request: IncomingMessage, messages: ChatMessage
       else throw error;
     }
   }
-  const guide = guideAnswer(messages[messages.length - 1].content, language);
-  return { reply: guide.text, source: 'guide', link: guide.link };
+  const { text, link } = guide();
+  return { reply: text, source: 'guide', link };
 }
+
+export const answerChat = (request: IncomingMessage, messages: ChatMessage[], language: Language) =>
+  answerWith(request, messages, language, system, () => guideAnswer(messages[messages.length - 1].content, language));

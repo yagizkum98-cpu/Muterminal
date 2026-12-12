@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import type { Frame, SceneName } from '../lib/academy';
-import { useTranslate } from './LanguagePicker';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { videoSource, type Frame, type SceneName } from '../lib/academy';
+import { useLanguage, useTranslate } from './LanguagePicker';
 import styles from './AcademyStory.module.css';
 
 type Motion = 'pop' | 'rise' | 'left' | 'drop' | 'growX' | 'growY' | 'fly' | 'drive' | 'scan' | 'stamp' | 'draw' | 'flash';
@@ -13,7 +13,8 @@ function Move({ by, at = 0, children }: { by: Motion; at?: number; children: Rea
 function Text({ x, y, children, size = 13, fill = '#15382d', anchor = 'middle' }: {
   x: number; y: number; children: ReactNode; size?: number; fill?: string; anchor?: 'start' | 'middle';
 }) {
-  return <text x={x} y={y} fontSize={size} fontWeight="700" fill={fill} textAnchor={anchor}>{children}</text>;
+  const t = useTranslate();
+  return <text x={x} y={y} fontSize={size} fontWeight="700" fill={fill} textAnchor={anchor}>{typeof children === 'string' ? t(children) : children}</text>;
 }
 
 function Person({ x, y, color, label }: { x: number; y: number; color: string; label: string }) {
@@ -84,7 +85,7 @@ const scenes: Record<SceneName, () => ReactNode> = {
   truck: () => <><rect x="20" y="92" width="92" height="100" fill="#fff" stroke="#c9ded2" strokeWidth="2" /><path d="M14 92h104v-20H14z" fill="#17905c" /><Text x={66} y={87} size={12} fill="#fff">MAĞAZA</Text><path d="M368 108 418 72l50 36v84H368z" fill="#fff" stroke="#c9ded2" strokeWidth="2" /><rect x="392" y="134" width="52" height="58" fill="#124c39" /><Text x={418} y={124} size={12}>DEPO</Text>
     <path d="M10 222h460" stroke="#9db5a9" strokeWidth="4" strokeDasharray="18 12" />
     <Move by="drive"><rect x="212" y="122" width="96" height="66" rx="5" fill="#e0a233" /><Text x={260} y={161} size={15} fill="#15382d">İADE</Text><path d="M308 142h30l20 24v22h-50z" fill="#124c39" /><path d="M318 149h16l12 15h-28z" fill="#b9dcf2" />{[240, 332].map(x => <g key={x}><circle cx={x} cy="192" r="14" fill="#15382d" /><circle cx={x} cy="192" r="6" fill="#e3ece7" /></g>)}</Move></>,
-  count: () => <>{([[40, 'Sistem', 20], [260, 'Sayılan', 18]] as const).map(([x, label, amount], side) => <g key={label}><rect x={x} y="24" width="180" height="172" rx="12" fill="#fff" stroke="#c9ded2" strokeWidth="2" /><Text x={x + 90} y={50} size={15}>{`${label}: ${amount}`}</Text>
+  count: () => <>{([[40, 'Sistem', 20], [260, 'Sayılan', 18]] as const).map(([x, label, amount], side) => <g key={label}><rect x={x} y="24" width="180" height="172" rx="12" fill="#fff" stroke="#c9ded2" strokeWidth="2" /><Text x={x + 78} y={50} size={15}>{label}</Text><Text x={x + 128} y={50} size={15}>{String(amount)}</Text>
     {Array.from({ length: 20 }, (_, index) => { const bx = x + 18 + index % 5 * 30; const by = 64 + Math.floor(index / 5) * 31;
       return index < amount ? <Move key={index} by="pop" at={side * 1 + index * .05}><rect x={bx} y={by} width="24" height="24" rx="4" fill={side ? '#17905c' : '#8fbcd8'} /></Move>
         : <rect key={index} x={bx} y={by} width="24" height="24" rx="4" fill="none" stroke="#c8503a" strokeWidth="2" strokeDasharray="4 3" />; })}</g>)}
@@ -110,46 +111,118 @@ const scenes: Record<SceneName, () => ReactNode> = {
     <Move by="drop" at={1.4}><path d="M352 126v-24a28 28 0 0 1 56 0v24" fill="none" stroke="#15382d" strokeWidth="10" /><rect x="334" y="124" width="92" height="72" rx="11" fill="#17905c" /><path d="m362 160 13 14 24-28" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></Move></>,
 };
 
-const frameSeconds = 7;
+/** One caption at a time, so the picture, the text and the voice stay together. */
+const sentences = (text: string) => text.replace(/([.!?:]["”’)]?)\s+(?=["“(]?[A-ZÇĞİÖŞÜ0-9])/g, '$1\n').split('\n');
+const readingTime = (text: string) => Math.max(2600, 1300 + text.length * 58);
+const voiceKey = 'muacademy-voice';
 
-/** An animated walk through the course. With reduced motion it waits, still and complete, until the learner presses play. */
-export default function AcademyStory({ frames }: { frames: Frame[] }) {
+/** The device's own voice for the page language, if it has one. */
+function useVoice(language: 'tr' | 'en') {
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    const read = () => setVoices(speechSynthesis.getVoices());
+    read();
+    speechSynthesis.addEventListener('voiceschanged', read);
+    return () => speechSynthesis.removeEventListener('voiceschanged', read);
+  }, []);
+  return voices.find(voice => voice.lang.toLowerCase().startsWith(language)) ?? null;
+}
+
+/**
+ * A narrated, animated film of a course or lesson: pictures, captions and the device's own voice.
+ * `autoPlay` starts it silently, because browsers only allow sound after a click; with reduced motion it waits, still and complete.
+ */
+export default function AcademyStory({ frames, label, autoPlay = false }: { frames: Frame[]; label: string; autoPlay?: boolean }) {
   const t = useTranslate();
-  const [index, setIndex] = useState(0);
+  const language = useLanguage();
+  const voice = useVoice(language);
+  const lines = useMemo(() => frames.flatMap((frame, clip) => sentences(frame.text).map(text => ({ clip, text }))), [frames]);
+  const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
-  // Restarts the pictures when the same frame is played again.
+  const [sound, setSound] = useState(false);
+  // Restarts the pictures when the same clip is played again.
   const [run, setRun] = useState(0);
-  const last = index === frames.length - 1;
-  const frame = frames[index];
+  const [wide, setWide] = useState(false);
+  const box = useRef<HTMLElement>(null);
+  const line = lines[Math.min(at, lines.length - 1)];
+  const frame = frames[line.clip];
+  const last = at >= lines.length - 1;
 
-  useEffect(() => { setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches); }, []);
+  // iPhones have no full screen for a page element.
+  useEffect(() => setWide(document.fullscreenEnabled === true), []);
+  useEffect(() => { if (autoPlay) setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches); }, [autoPlay]);
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(() => last ? setPlaying(false) : setIndex(index + 1), frameSeconds * 1000);
-    return () => clearTimeout(timer);
-  }, [playing, index, last, run]);
+    let over = false;
+    const next = () => {
+      if (over) return;
+      over = true;
+      if (last) setPlaying(false); else setAt(at + 1);
+    };
+    const speaking = sound && voice !== null;
+    let spoken: SpeechSynthesisUtterance | null = null;
+    if (speaking) {
+      spoken = new SpeechSynthesisUtterance(line.text);
+      spoken.voice = voice;
+      spoken.lang = voice.lang;
+      spoken.onend = next;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(spoken);
+    }
+    // Some browsers never report the end of a sentence, so a timer always continues the film.
+    const timer = setTimeout(next, readingTime(line.text) * (speaking ? 2 : 1));
+    return () => {
+      over = true;
+      clearTimeout(timer);
+      if (spoken) { spoken.onend = null; speechSynthesis.cancel(); }
+    };
+  }, [playing, at, last, line.text, sound, voice, run]);
 
   function play() {
     if (playing) return setPlaying(false);
-    if (last) setIndex(0);
+    if (last) setAt(0);
+    let wanted = true;
+    try { wanted = localStorage.getItem(voiceKey) !== 'off'; } catch { /* Storage is blocked. */ }
+    setSound(wanted);
     setRun(run + 1);
     setPlaying(true);
   }
-  function show(next: number) { setPlaying(false); setIndex(next); }
+  function toggleSound() {
+    setSound(!sound);
+    try { localStorage.setItem(voiceKey, sound ? 'off' : 'on'); } catch { /* Storage is blocked. */ }
+  }
+  function show(clip: number) {
+    setAt(lines.findIndex(item => item.clip === clip));
+    setRun(run + 1);
+  }
 
-  return <section className={styles.story} aria-label={t('Animasyonlu anlatım')}>
+  return <section ref={box} className={styles.story} aria-label={label}>
     <div className={styles.stage} data-playing={playing || undefined} aria-hidden="true">
-      <svg key={`${index}-${run}`} viewBox="0 0 480 270">{scenes[frame.scene]()}</svg>
-      {playing && <span key={`bar-${index}-${run}`} className={styles.timer} style={{ animationDuration: `${frameSeconds}s` }} />}
+      <svg key={`${line.clip}-${run}`} viewBox="0 0 480 270">{scenes[frame.scene]()}</svg>
+      <span className={styles.timer} style={{ width: `${(at + 1) / lines.length * 100}%` }} />
     </div>
     <div className={styles.caption}>
-      <p className={styles.count}>{t('Adım {step} / {count}', { step: index + 1, count: frames.length })}</p>
-      <div aria-live={playing ? 'off' : 'polite'}><h2>{frame.title}</h2><p>{frame.text}</p></div>
+      <p className={styles.count}>{label} · {line.clip + 1} / {frames.length}</p>
+      <div aria-live={playing ? 'off' : 'polite'}><h2>{frame.title}</h2><p>{playing || frame.text.length > 220 ? line.text : frame.text}</p></div>
       <div className={styles.controls}>
-        <button type="button" className={styles.play} onClick={play}>{playing ? `❚❚ ${t('Duraklat')}` : `▶ ${t(last ? 'Baştan oynat' : 'Oynat')}`}</button>
-        {frames.map((item, number) => <button key={item.title} type="button" aria-current={number === index ? 'step' : undefined}
+        <button type="button" className={styles.play} onClick={play}>{playing ? `❚❚ ${t('Duraklat')}` : `▶ ${t(last && at > 0 ? 'Baştan oynat' : 'Oynat')}`}</button>
+        {voice && <button type="button" aria-pressed={sound} aria-label={t('Sesli anlatım')} title={t('Sesli anlatım')} onClick={toggleSound}>{sound ? '🔊' : '🔇'}</button>}
+        {wide && <button type="button" aria-label={t('Tam ekran')} title={t('Tam ekran')} onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : box.current?.requestFullscreen())}>⛶</button>}
+        {frames.map((item, number) => <button key={number} type="button" aria-current={number === line.clip ? 'step' : undefined}
           aria-label={`${number + 1}. ${item.title}`} onClick={() => show(number)}>{number + 1}</button>)}
       </div>
     </div>
   </section>;
+}
+
+/** A video added by link. Nothing is loaded from the video site before the click. */
+export function LinkedVideo({ link, title }: { link: string; title: string }) {
+  const t = useTranslate();
+  const [open, setOpen] = useState(false);
+  const source = videoSource(link);
+  if (!source) return null;
+  return <div className={styles.video}>{!open ? <button type="button" onClick={() => setOpen(true)}><span aria-hidden="true">▶</span>{t('Videoyu izle')}: {title}</button>
+    : source.kind === 'file' ? <video src={source.src} controls autoPlay playsInline />
+      : <iframe src={source.src} title={title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />}</div>;
 }

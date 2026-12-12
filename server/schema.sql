@@ -545,7 +545,7 @@ CREATE TABLE IF NOT EXISTS staff_messages (
 );
 CREATE INDEX IF NOT EXISTS staff_messages_store_idx ON staff_messages (store_id, created_at DESC);
 
--- MuTerminal Akademi: course content lives in server/academy-courses.json, these tables hold each account's results.
+-- MuTerminal Akademi: the built-in courses live in server/academy-courses.json; academy_courses holds what the super admin changed or added.
 CREATE TABLE IF NOT EXISTS academy_progress (
   account text NOT NULL,
   course_id text NOT NULL,
@@ -590,3 +590,58 @@ CREATE TABLE IF NOT EXISTS academy_missions (
   plays integer NOT NULL DEFAULT 1,
   PRIMARY KEY (account, mission_id)
 );
+ALTER TABLE academy_exams ADD COLUMN IF NOT EXISTS pass_mark integer NOT NULL DEFAULT 70;
+ALTER TABLE academy_exams ADD COLUMN IF NOT EXISTS wrong integer[];
+ALTER TABLE academy_certificates ADD COLUMN IF NOT EXISTS company text;
+ALTER TABLE academy_certificates ADD COLUMN IF NOT EXISTS score integer;
+ALTER TABLE academy_certificates ADD COLUMN IF NOT EXISTS revoked_at timestamptz;
+-- A null document means the built-in text of the course.
+CREATE TABLE IF NOT EXISTS academy_courses (
+  id text PRIMARY KEY,
+  document jsonb,
+  status text NOT NULL CHECK (status IN ('draft', 'published', 'archived')),
+  revision integer NOT NULL,
+  updated_by text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE TABLE IF NOT EXISTS academy_course_versions (
+  course_id text NOT NULL,
+  revision integer NOT NULL,
+  document jsonb,
+  status text NOT NULL,
+  updated_by text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (course_id, revision)
+);
+CREATE TABLE IF NOT EXISTS academy_settings (
+  id boolean PRIMARY KEY CHECK (id),
+  document jsonb NOT NULL,
+  updated_by text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE TABLE IF NOT EXISTS academy_personal (
+  account text NOT NULL,
+  course_id text NOT NULL,
+  favourite boolean NOT NULL DEFAULT false,
+  note text NOT NULL DEFAULT '',
+  rating integer CHECK (rating BETWEEN 1 AND 5),
+  comment text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (account, course_id)
+);
+-- Akademi 2.0 replaced the first twelve courses. Passed exams, assignments and certificates move to the matching course; its lessons are new.
+CREATE OR REPLACE FUNCTION academy_new_course(old text) RETURNS text LANGUAGE sql IMMUTABLE AS $$
+  SELECT COALESCE('{"AK-001":"P01","AK-002":"P02","AK-003":"P03","AK-004":"P04","AK-005":"P05","AK-006":"P06","AK-007":"P07","AK-008":"Y08","AK-009":"P09","AK-010":"Y11","AK-011":"P10","AK-012":"P12"}'::jsonb ->> old, old)
+$$;
+INSERT INTO academy_progress (account, course_id, attempts, best_score, passed_at, updated_at)
+  SELECT account, academy_new_course(course_id), attempts, best_score, passed_at, updated_at FROM academy_progress WHERE course_id LIKE 'AK-%'
+  ON CONFLICT DO NOTHING;
+DELETE FROM academy_progress WHERE course_id LIKE 'AK-%';
+INSERT INTO academy_assignments (account, course_id, due_date, assigned_by, created_at)
+  SELECT account, academy_new_course(course_id), due_date, assigned_by, created_at FROM academy_assignments WHERE course_id LIKE 'AK-%'
+  ON CONFLICT DO NOTHING;
+DELETE FROM academy_assignments WHERE course_id LIKE 'AK-%';
+UPDATE academy_certificates SET award = academy_new_course(award) WHERE award LIKE 'AK-%'
+  AND NOT EXISTS (SELECT 1 FROM academy_certificates newer WHERE newer.account = academy_certificates.account AND newer.award = academy_new_course(academy_certificates.award));
+DELETE FROM academy_exams WHERE course_id LIKE 'AK-%' AND submitted_at IS NULL;
+UPDATE academy_exams SET course_id = academy_new_course(course_id) WHERE course_id LIKE 'AK-%';

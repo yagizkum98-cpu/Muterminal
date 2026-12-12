@@ -63,3 +63,10 @@
 @media (max-width: 60rem) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 43rem) { .list { grid-template-columns: minmax(0, 1fr); } .shelf, .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } .cards button { font-size: .82rem; } }
 @media (prefers-reduced-motion: reduce) { .missions * { animation: none !important; transition: none !important; } }
+.choices { display: grid; gap: .6rem; }
+.choices button { min-height: 3rem; padding: .7rem 1rem; border: 2px solid #c9d9d0; border-radius: .7rem; background: #fff; color: var(--ink); font-weight: 650; text-align: left; }
+.choices button:hover:enabled { border-color: #17905c; }
+.choices button[data-result='right'] { border-color: #17905c; background: #d9f4df; }
+.choices button[data-result='wrong'] { border-color: #c8503a; background: #fdf1ee; }
+.why[data-wrong] { border-color: #c8503a; background: #fdf1ee; }
+.status > strong { padding: .05rem .6rem; border-radius: 1rem; background: #fdf0cf; color: #704a08; font-size: .85rem; }

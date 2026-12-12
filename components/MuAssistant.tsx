@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { assistantTopics, type AssistantLink } from '../lib/assistant-knowledge';
+import { assistantTopics } from '../lib/assistant-knowledge';
 import { useLanguage, useTranslate } from './LanguagePicker';
 import styles from './MuAssistant.module.css';
-
-type Message = { role: 'user' | 'assistant'; content: string; source?: 'ai' | 'guide'; link?: AssistantLink };
+import { useChat } from './useChat';
 
 const visitorQuestions = ['general', 'pricing', 'trial', 'expiry'];
 const panelQuestions = ['expiry', 'block', 'approval', 'difference'];
@@ -13,10 +12,7 @@ export default function MuAssistant({ panel }: { panel: boolean }) {
   const t = useTranslate();
   const language = useLanguage();
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const { messages, draft, setDraft, busy, error, ask: send } = useChat('/api/assistant', { language });
   const launcher = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
@@ -36,27 +32,7 @@ export default function MuAssistant({ panel }: { panel: boolean }) {
   }
 
   async function ask(question: string) {
-    const content = question.trim();
-    if (!content || busy) return;
-    const next: Message[] = [...messages, { role: 'user', content }];
-    setMessages(next);
-    setDraft('');
-    setError('');
-    setBusy(true);
-    try {
-      const response = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ language, messages: next.slice(-13).map(message => ({ role: message.role, content: message.content })) }) });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error);
-      setMessages([...next, { role: 'assistant', content: result.reply, source: result.source, link: result.link }]);
-    } catch (problem) {
-      // The question goes back to the box so that the visitor can send it again.
-      setMessages(messages);
-      setDraft(content);
-      setError(problem instanceof Error && !(problem instanceof TypeError) && !(problem instanceof SyntaxError) && problem.message
-        ? problem.message : 'MU şu anda yanıt veremiyor. Lütfen tekrar deneyin.');
-    }
-    setBusy(false);
+    await send(question);
     input.current?.focus();
   }
 
