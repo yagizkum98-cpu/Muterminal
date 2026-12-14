@@ -58,11 +58,11 @@ export default function Panel({ title, role, showScan, mobile, canSwitchPanels, 
         <p id="panel-account"></p>
       </div>
       <div className="actions header-actions">
+        <NotificationSettings panel={role} mobile={mobile} compact />
         <details className="header-settings">
           <summary>{t('Hesap ayarları')}</summary>
           <div className="settings-popover">
             <ChangePassword mobile={mobile} signIn={`/?panel=${role}&password=changed${mobile ? '&mobil=1' : ''}#admin-giris`} />
-            <NotificationSettings panel={role} mobile={mobile} />
           </div>
         </details>
         <LanguagePicker /><form method="post" action={mobile ? '/admin/logout?mobil=1' : '/admin/logout'}>

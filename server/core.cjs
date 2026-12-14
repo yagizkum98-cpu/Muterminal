@@ -361,7 +361,7 @@ function createCore(database, challenge, { scanEnabled, crossDockEnabled, tester
           if (!notifications.pushConfiguration()) throw new RequestError(503, 'Bildirimler şu anda kapalı.');
           const saved = await notifications.saveDevice(session, sessionToken(request), await readJson(request), request.headers.cookie, mobile);
           if (!saved) throw new RequestError(400, 'Geçerli bir cihaz aboneliği veya bildirim türü seçin.');
-          response.writeHead(204).end();
+          json(response, 200, { welcome: await notifications.sendWelcome(saved) });
           return;
         }
         if (method === 'DELETE') {

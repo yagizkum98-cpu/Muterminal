@@ -1,0 +1,36 @@
+/** Short daily tips from MU, sent to devices that chose "MU ipuçları". One a day, in turn. */
+export const notificationTips: { tr: [string, string]; en: [string, string] }[] = [
+  { tr: ['🎯 Günün görevi', 'Raftaki en yakın son kullanma tarihini bul ve öne al. Kaç saniyede bulacaksın?'],
+    en: ['🎯 Today’s mission', 'Find the nearest expiry date on the shelf and bring it to the front. How fast can you do it?'] },
+  { tr: ['🔍 Dedektif modu', 'Barkod okutmadan önce ürünün adını ve gramajını kontrol et. Küçük fark, büyük hata!'],
+    en: ['🔍 Detective mode', 'Check the product name and size before you scan. A small difference is a big mistake!'] },
+  { tr: ['⭐ Seri yap', 'Bugün üç kontrolü eksiksiz kaydet: ürün, lot, adet. Üçü tamsa yıldız senin.'],
+    en: ['⭐ Keep the streak', 'Record three complete checks today: product, lot, quantity. All three complete earns the star.'] },
+  { tr: ['🧊 Soğuk zincir', 'Soğutucu reyonu en son doldurulur, ilk kontrol edilir. Sıcaklığı bir bakışta not et.'],
+    en: ['🧊 Cold chain', 'The chiller is filled last and checked first. Note the temperature at a glance.'] },
+  { tr: ['📸 Kanıt avcısı', 'Hasarlı üründe net bir fotoğraf, uzun bir açıklamadan daha hızlı karar getirir.'],
+    en: ['📸 Evidence hunter', 'A clear photo of a damaged product brings a faster decision than a long text.'] },
+  { tr: ['🔒 Blokaj ustası', 'Blokajlı ürünü ayrı alana koy ve etiketle. Müşteri isteği blokajı kaldırmaz.'],
+    en: ['🔒 Block master', 'Put a blocked product in the separate area and label it. A customer request never lifts a block.'] },
+  { tr: ['🧮 İki kez say', 'Sistemle fark mı var? Önce yeniden say, sonra kaydet. Doğru sayım altın değerinde.'],
+    en: ['🧮 Count twice', 'A difference with the system? Count again first, then record it. A right count is worth gold.'] },
+  { tr: ['🏁 Hızlı tur', 'Vardiya başında beş dakikalık SKT turu, gün sonundaki sürprizleri önler.'],
+    en: ['🏁 Quick lap', 'A five-minute expiry lap at the start of the shift prevents surprises at closing.'] },
+  { tr: ['💬 Net gerekçe', 'Talep yazarken neden, ne kadar ve ne yapılsın sorularını yanıtla. Onay hızlanır.'],
+    en: ['💬 Clear reason', 'When you write a request, answer why, how many and what to do. Approval gets faster.'] },
+  { tr: ['🎓 Akademi molası', 'Bugün bir mini görev oyna; beş dakikada yıldız topla, liderlik tablosunda yüksel!'],
+    en: ['🎓 Academy break', 'Play a mini mission today; collect stars in five minutes and climb the leaderboard!'] },
+  { tr: ['🚚 Koli kontrolü', 'Teslim alırken koli sayısını belgeyle karşılaştır. Eksik varsa hemen not al.'],
+    en: ['🚚 Box check', 'Compare the box count with the delivery note on arrival. Note anything missing right away.'] },
+  { tr: ['🛡️ Güvenli oturum', 'Ortak cihazdan çıkarken oturumu kapat. Hesabın sadece sana ait.'],
+    en: ['🛡️ Safe session', 'Sign out when you leave a shared device. Your account belongs only to you.'] },
+  { tr: ['🌟 Takım oyunu', 'Bir arkadaşının gözden kaçırdığı tarihi nazikçe hatırlat. Mağaza birlikte kazanır.'],
+    en: ['🌟 Team play', 'Kindly remind a teammate of a date they missed. The store wins together.'] },
+  { tr: ['📋 Temiz kayıt', 'Lot numarasını etiketteki gibi yaz; tahmin etme. Temiz kayıt, temiz rapor.'],
+    en: ['📋 Clean record', 'Write the lot number exactly as on the label; never guess. Clean records, clean reports.'] },
+];
+
+export const welcomeNotification = {
+  tr: ['🎉 MU burada! Bildirimler açık', 'Kontroller, SKT uyarıları ve günün ipuçları artık anında sana gelecek. İlk görev hazır: Akademi’de bir oyun oyna! ⭐'],
+  en: ['🎉 MU is here! Notifications are on', 'Checks, expiry alerts and daily tips now reach you instantly. Your first mission is ready: play a game in the Academy! ⭐'],
+} as const;

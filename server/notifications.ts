@@ -5,6 +5,7 @@ import { resolveTraceAccess, type AccountScope } from './trace-access';
 import { mobileStaffKey } from './mobile-access';
 import { languageFromCookie, translate, type Language } from '../lib/language';
 import { notificationCategories, type NotificationCategory } from '../lib/notification-categories';
+import { notificationTips, welcomeNotification } from '../lib/notification-tips';
 
 interface Session {
   email: string;
@@ -29,6 +30,7 @@ const messages = {
   expiry: 'Son kullanma tarihi uyarısı var.',
   operation: 'Önemli bir operasyon güncellendi.',
   warehouse: 'Yeni bir depo işlemi veya lot ataması var.',
+  tips: 'MU’dan yeni bir ipucu var.',
 } as const;
 
 export function pushConfiguration() {
@@ -100,7 +102,8 @@ export async function removeDevice(session: Session, id: unknown) {
     [id, session.email, accountSource(session)]);
 }
 
-export async function saveDevice(session: Session, token: string, body: Record<string, unknown>, cookie: string | undefined, mobile: boolean) {
+/** Saves the device and returns its id, or false. */
+export async function saveDevice(session: Session, token: string, body: Record<string, unknown>, cookie: string | undefined, mobile: boolean): Promise<string | false> {
   const { endpoint, keys, categories } = body;
   if (!supportedEndpoint(endpoint) || !keys || typeof keys !== 'object' || !Array.isArray(categories) ||
     categories.length === 0 || categories.length > Object.keys(notificationCategories).length ||
@@ -137,7 +140,7 @@ export async function saveDevice(session: Session, token: string, body: Record<s
       id, session.email, accountSource(session), hashToken(token), endpoint, p256dh, auth,
       languageFromCookie(cookie), [...new Set(categories)], coreStores, storeIds, tenantId, warehouseId, personal, mobile, target,
     ]);
-    return true;
+    return id;
   });
 }
 
@@ -184,10 +187,61 @@ interface Delivery {
   target: string;
 }
 
+type Device = { id: string; endpoint: string; p256dh: string; auth: string; language: Language; target: string };
+/** Picture, icon and buttons of a MU notification. iPhone shows the title and text with the app icon; Android also shows the picture and the buttons. */
+type Push = { title: string; body: string; target: string; tag: string; image?: string; actions?: { action: string; title: string; target: string }[] };
+
+/** Sends one notification at once; a device that no longer exists is removed. */
+async function sendNow(device: Device, push: Push, urgency: 'high' | 'normal') {
+  const vapidDetails = pushConfiguration();
+  if (!vapidDetails || !supportedEndpoint(device.endpoint)) return false;
+  try {
+    await webPush.sendNotification({ endpoint: device.endpoint, keys: { p256dh: device.p256dh, auth: device.auth } }, JSON.stringify(push),
+      { vapidDetails, TTL: 3600, timeout: 5000, topic: push.tag, urgency });
+    return true;
+  } catch (error) {
+    const status = (error as { statusCode?: number }).statusCode;
+    if (status === 404 || status === 410) await query('DELETE FROM notification_subscriptions WHERE id = $1 AND endpoint = $2', [device.id, device.endpoint]);
+    return false;
+  }
+}
+const deviceColumns = 'id, endpoint, p256dh, auth, language, target';
+
+/** The first notification, right after the button is pressed. */
+export async function sendWelcome(id: string) {
+  const { rows: [device] } = await query<Device>(`SELECT ${deviceColumns} FROM notification_subscriptions WHERE id = $1`, [id]);
+  if (!device) return false;
+  const [title, body] = welcomeNotification[device.language];
+  const en = device.language === 'en';
+  return sendNow(device, { title, body, target: device.target, tag: 'mu-welcome', image: '/notifications/mu-welcome.png',
+    actions: [{ action: 'academy', title: en ? '🎮 Play' : '🎮 Oyna', target: '/academy/practice' }, { action: 'panel', title: en ? 'Open panel' : 'Paneli aç', target: device.target }] }, 'high');
+}
+
+/** One tip a day, after nine in the morning in Turkey, to the devices that chose tips. */
+async function sendDailyTip() {
+  const { rows: [turn] } = await query<{ day: number }>(`INSERT INTO notification_tip_day VALUES (true, (now() AT TIME ZONE 'Europe/Istanbul')::date)
+    ON CONFLICT (id) DO UPDATE SET day = EXCLUDED.day
+    WHERE notification_tip_day.day < EXCLUDED.day AND (now() AT TIME ZONE 'Europe/Istanbul')::time >= '09:00'
+    RETURNING (day - date '2026-01-01')::int AS day`);
+  if (!turn) return 0;
+  const tip = notificationTips[((turn.day % notificationTips.length) + notificationTips.length) % notificationTips.length];
+  const { rows } = await query<Device>(`SELECT ${deviceColumns} FROM notification_subscriptions WHERE 'tips' = ANY(categories)`);
+  for (let start = 0; start < rows.length; start += 20) {
+    await Promise.all(rows.slice(start, start + 20).map(device => {
+      const [title, body] = tip[device.language];
+      return sendNow(device, { title: `MU · ${title}`, body, target: device.target, tag: 'mu-tip', image: '/notifications/mu-tip.png',
+        actions: [{ action: 'academy', title: device.language === 'en' ? '⭐ Collect stars' : '⭐ Yıldız topla', target: '/academy/practice' }] }, 'normal');
+    }));
+  }
+  return rows.length;
+}
+
 export async function dispatchNotifications() {
   const vapidDetails = pushConfiguration();
   if (!vapidDetails) return { enabled: false, processed: 0 };
+  await ensureSchema();
   await queueExpiryNotices();
+  await sendDailyTip();
   const { rows } = await query<Delivery>(`WITH ready AS (
     SELECT event_id, subscription_id FROM notification_deliveries WHERE available_at <= now() AND expires_at > now()
     ORDER BY available_at LIMIT 16 FOR UPDATE SKIP LOCKED

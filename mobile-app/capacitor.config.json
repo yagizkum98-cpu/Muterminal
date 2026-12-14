@@ -1,0 +1,18 @@
+{
+  "appId": "app.muterminal.mobile",
+  "appName": "MuTerminal",
+  "webDir": "www",
+  "server": {
+    "url": "https://muterminal.vercel.app/mobil",
+    "cleartext": false,
+    "allowNavigation": ["muterminal.vercel.app"]
+  },
+  "backgroundColor": "#12372d",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "automatic", "limitsNavigationsToAppBoundDomains": true },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#12372d", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#12372d" },
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

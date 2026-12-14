@@ -361,6 +361,12 @@ CREATE TABLE IF NOT EXISTS notification_deliveries (
 );
 CREATE INDEX IF NOT EXISTS notification_deliveries_ready_idx ON notification_deliveries (available_at);
 
+-- The day on which MU's daily tip was last sent.
+CREATE TABLE IF NOT EXISTS notification_tip_day (
+  id boolean PRIMARY KEY CHECK (id),
+  day date NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS notification_expiry_check (
   id boolean PRIMARY KEY CHECK (id),
   checked_at timestamptz NOT NULL

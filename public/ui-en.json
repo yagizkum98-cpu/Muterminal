@@ -2075,5 +2075,15 @@
   "Yönetici eğitimleri yalnızca MuTerminal CORE’da yönetici olarak tanımlanan hesaplara açıktır.": "Manager courses are open only to accounts defined as managers in MuTerminal CORE.",
   "Personel eğitimleri MuTerminal CORE’da tanımlanan personel ve yönetici hesaplarına açıktır.": "Staff courses are open to staff and manager accounts defined in MuTerminal CORE.",
   "MU, derslerle ilgili sorularınızı yanıtlar. Sormak için MuTerminal CORE hesabınızla giriş yapın.": "MU answers your questions about the lessons. Sign in with your MuTerminal CORE account to ask.",
-  "Bu eğitim hesabınıza açık değil.": "This course is not open to your account."
+  "Bu eğitim hesabınıza açık değil.": "This course is not open to your account.",
+  "MU ipuçları": "MU tips",
+  "iPhone ve iPad’de bildirim için 3 adım": "3 steps for notifications on iPhone and iPad",
+  "Safari’de Paylaş düğmesine dokunun.": "Tap the Share button in Safari.",
+  "“Ana Ekrana Ekle”yi seçin.": "Choose “Add to Home Screen”.",
+  "MuTerminal’i Ana Ekran’dan açın ve “Bildirimleri aç”a dokunun.": "Open MuTerminal from the Home Screen and tap “Turn on notifications”.",
+  "Bu tarayıcı anlık bildirimleri desteklemiyor. Chrome, Edge, Firefox veya Safari’nin güncel sürümünü kullanın.": "This browser does not support push notifications. Use a current version of Chrome, Edge, Firefox or Safari.",
+  "Bildirim izni kapalı. Cihaz veya tarayıcı ayarlarından MuTerminal için bildirimlere izin verin.": "Notification permission is off. Allow notifications for MuTerminal in your device or browser settings.",
+  "MU bildirimleri": "MU notifications",
+  "Açık · Kontroller, SKT uyarıları ve günün ipuçları anında gelir.": "On · Checks, expiry alerts and daily tips arrive instantly.",
+  "Kapalı · Aç, MU sana görevleri ve günün ipuçlarını anında göndersin.": "Off · Turn on and MU will send you missions and daily tips instantly."
 }

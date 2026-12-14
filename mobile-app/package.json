@@ -1,0 +1,26 @@
+{
+  "name": "muterminal-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MuTerminal iOS ve Android uygulama kabuğu (Capacitor). Canlı siteyi https://muterminal.vercel.app/mobil üzerinden açar.",
+  "scripts": {
+    "add:android": "cap add android",
+    "add:ios": "cap add ios",
+    "assets": "capacitor-assets generate --assetPath resources --iconBackgroundColor '#f3f6f5' --splashBackgroundColor '#12372d'",
+    "sync": "cap sync",
+    "open:android": "cap open android",
+    "open:ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@capacitor/push-notifications": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.0",
+    "@capacitor/cli": "^7.0.0"
+  }
+}
