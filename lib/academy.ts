@@ -45,7 +45,7 @@ export type Settings = { pass: number; points: { lesson: number; pass: number; p
 export const defaultSettings: Settings = { pass: 80, points: { lesson: 10, pass: 50, perfect: 25, star: 10 } };
 
 export type CourseProgress = { lessons: number[]; passed: boolean; score: number };
-/** Best result (0–3 stars) of each game and, as `sim:P01`, of each course simulation. */
+/** Best result (0–3 stars) of each game and, as `sim:P01` and `game:P01`, of the simulation and the games of each course. */
 export type Missions = Record<string, number>;
 export type Progress = Record<string, CourseProgress>;
 export type Assignment = { courseId: string; dueDate: string | null };
@@ -69,7 +69,7 @@ export const tracks: Record<Track, { slug: string; name: string; program: string
 export const trackNames = Object.keys(tracks) as Track[];
 export const trackOfSlug = (slug: string) => trackNames.find(track => tracks[track].slug === slug);
 export const courseTrack = (id: string): Track => id.startsWith('Y') ? 'yonetici' : 'personel';
-export const courseHref = (id: string, step?: number | 'simulation' | 'exam') =>
+export const courseHref = (id: string, step?: number | 'games' | 'simulation' | 'exam') =>
   `/academy/${tracks[courseTrack(id)].slug}/courses/${id}${step === undefined ? '' : `/${step}`}`;
 
 /** Certificates besides the one of each course. */
@@ -138,6 +138,19 @@ export function badges(courses: Pick<Outline, 'id' | 'icon' | 'module' | 'title'
     { id: 'stars', icon: '🌟', name: 'Yıldız Ustası', text: 'Bütün görevlerden üç yıldız al', earned: missionIds.every(id => missions[id] === 3) },
   ];
 }
+
+/* The games of a course use its own concepts and steps, so an edited or added course gets them too. */
+type GameSource = { lessons: Pick<Lesson, 'title' | 'concepts' | 'steps'>[] };
+export function courseConcepts({ lessons }: GameSource): Concept[] {
+  return [...new Map(lessons.flatMap(lesson => lesson.concepts).map(concept => [concept.term, concept])).values()];
+}
+/** Concepts whose name is long enough to be a puzzle and short enough for a phone. */
+export const courseWords = (course: GameSource) => courseConcepts(course).filter(({ term }) => {
+  const letters = term.match(/[\p{L}\p{N}]/gu) ?? [];
+  return letters.length >= 5 && letters.length <= 16 && new Set(letters).size > 1;
+});
+export const courseOrders = ({ lessons }: GameSource) => lessons.filter(({ steps }) => steps.length >= 3 && new Set(steps).size === steps.length);
+export const hasGames = (course: GameSource) => courseConcepts(course).length >= 4 && courseWords(course).length > 0 && courseOrders(course).length > 0;
 
 /** Lesson and course videos are links; only these hosts and plain video files are played. */
 export function videoSource(link: string): { kind: 'frame' | 'file'; src: string } | null {

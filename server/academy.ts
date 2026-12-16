@@ -2,7 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 import { QRCodeDecoderErrorCorrectionLevel, QRCodeEncoder } from '@zxing/library';
 import type { PoolClient } from 'pg';
-import { awardCourses, awards, badges, courseTrack, examRules, isFinished, learnerLevel, lessonsDone, levels, missionIds, points, tracks, type Assignment, type Certificate,
+import { awardCourses, awards, badges, courseTrack, examRules, isFinished, learnerLevel, lessonsDone, levels, hasGames, missionIds, points, tracks, type Assignment, type Certificate,
   type CertificateWithQr, type Course, type Exam, type ExamRecord, type ExamResult, type LeaderRow, type Missions, type Outline, type Personal, type Progress, type Settings, type Track } from '../lib/academy';
 import { languageFromCookie, translate, type Language } from '../lib/language';
 import { AcademyError, academySettings, fail, localized, mayEditContent, outline, published, requireEditor, storedCourses, type StoredCourse } from './academy-content';
@@ -268,11 +268,13 @@ export async function submitExam(session: Session, body: Body): Promise<ExamResu
   });
 }
 
-/** Games and course simulations (`sim:P01`) are scored in the browser, so a result is worth little and only the best one counts. */
+/** Games, course simulations (`sim:P01`) and course games (`game:P01`) are scored in the browser, so a result is worth little and only the best one counts. */
 export async function saveMission(session: Session, body: Body) {
   const mission = typeof body.mission === 'string' ? body.mission : '';
   if (mission.startsWith('sim:')) {
     if (!(await courseOf(session, mission.slice(4))).document.simulation.length) fail(404, 'Simülasyon bulunamadı.');
+  } else if (mission.startsWith('game:')) {
+    if (!hasGames((await courseOf(session, mission.slice(5))).document)) fail(404, 'Oyun bulunamadı.');
   } else if (!missionIds.some(id => id === mission)) fail(400, 'Geçersiz istek.');
   if (typeof body.stars !== 'number' || ![0, 1, 2, 3].includes(body.stars)) fail(400, 'Geçersiz istek.');
   await query(`INSERT INTO academy_missions (account, mission_id, stars) VALUES ($1,$2,$3)

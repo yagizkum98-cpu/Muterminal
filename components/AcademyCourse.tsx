@@ -1,15 +1,16 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
-import { completion, courseHref, levels, lessonsDone, tracks, type Course, type Exam, type ExamResult, type Frame, type Lesson, type Missions, type Personal, type Progress, type Settings } from '../lib/academy';
+import { completion, courseHref, hasGames, levels, lessonsDone, tracks, type Course, type Exam, type ExamResult, type Frame, type Lesson, type Missions, type Personal, type Progress, type Settings } from '../lib/academy';
 import styles from './Academy.module.css';
 import AcademyExam from './AcademyExam';
+import AcademyGames from './AcademyGames';
 import AcademySimulation from './AcademySimulation';
 import AcademyStory, { LinkedVideo } from './AcademyStory';
 import { useTranslate } from './LanguagePicker';
 import { Bar } from './AcademyParts';
 
-type Step = number | 'simulation' | 'exam';
+type Step = number | 'games' | 'simulation' | 'exam';
 
 /** The film of a lesson is made from its own text, with the pictures of the course. */
 function lessonFilm(lesson: Lesson, course: Course, index: number, t: (text: string) => string): Frame[] {
@@ -82,13 +83,15 @@ export default function AcademyCourse({ course, step: opened, progress, missions
   const router = useRouter();
   const top = useRef<HTMLDivElement>(null);
   const entry = progress[course.id];
-  const [chosen, setChosen] = useState<Step | null>(opened === null ? null : opened === 'simulation' || opened === 'exam' ? opened : Number(opened) - 1);
+  const [chosen, setChosen] = useState<Step | null>(opened === null ? null : opened === 'games' || opened === 'simulation' || opened === 'exam' ? opened : Number(opened) - 1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const firstOpen = course.lessons.findIndex((_, index) => !entry?.lessons.includes(index));
   const step: Step = chosen ?? (firstOpen < 0 ? 'exam' : firstOpen);
   const lesson = typeof step === 'number' ? course.lessons[step] : null;
   const preview = course.status !== 'published';
+  const games = hasGames(course);
+  const afterGames = course.simulation.length ? 'simulation' : 'exam';
 
   function open(next: Step) {
     setChosen(next);
@@ -105,7 +108,7 @@ export default function AcademyCourse({ course, step: opened, progress, missions
   }
   const finishLesson = (index: number) => run(async () => {
     await complete(course, index);
-    open(index + 1 < course.lessons.length ? index + 1 : course.simulation.length ? 'simulation' : 'exam');
+    open(index + 1 < course.lessons.length ? index + 1 : games ? 'games' : afterGames);
   });
 
   return <>
@@ -129,6 +132,8 @@ export default function AcademyCourse({ course, step: opened, progress, missions
       <nav className={styles.steps} aria-label={t('Ders içeriği')}>
         {course.lessons.map((item, index) => <button key={index} type="button" aria-current={step === index ? 'step' : undefined} onClick={() => open(index)}>
           {entry?.lessons.includes(index) ? '✓ ' : ''}{index + 1}. {item.title}</button>)}
+        {games && <button type="button" aria-current={step === 'games' ? 'step' : undefined} onClick={() => open('games')}>
+          {missions[`game:${course.id}`] ? '✓ ' : ''}{t('Oyunlar')}</button>}
         {course.simulation.length > 0 && <button type="button" aria-current={step === 'simulation' ? 'step' : undefined} onClick={() => open('simulation')}>
           {missions[`sim:${course.id}`] ? '✓ ' : ''}{t('Simülasyon')}</button>}
         <button type="button" aria-current={step === 'exam' ? 'step' : undefined} onClick={() => open('exam')}>{entry?.passed ? '✓ ' : ''}{t('Sınav')}</button>
@@ -154,6 +159,10 @@ export default function AcademyCourse({ course, step: opened, progress, missions
             <small>{t('Örnek eğitim senaryosudur; gerçek sistemde işlem başlatmaz.')}</small></div>
           <QuickCheck key={`check-${step}`} course={course} index={step} />
           {!preview && <button type="button" className="button" disabled={busy} onClick={() => finishLesson(step)}>{t('Dersi tamamla ve ilerle')}</button>}
+        </> : step === 'games' ? <>
+          <p className={styles.code}>{t('Oyunlar')}</p><h2>{t('Oynayarak pekiştir')}</h2>
+          <AcademyGames course={course} best={missions[`game:${course.id}`] ?? 0} star={settings.points.star} save={stars => preview ? Promise.resolve() : saveMission(`game:${course.id}`, stars)} />
+          <div className={styles.actions}><button type="button" className={styles.secondary} onClick={() => open(afterGames)}>{t(afterGames === 'exam' ? 'Sınava geç' : 'Simülasyona geç')} →</button></div>
         </> : step === 'simulation' ? <>
           <p className={styles.code}>{t('Simülasyon')}</p><h2>{t('Karar sende')}</h2>
           <AcademySimulation steps={course.simulation} star={settings.points.star} save={stars => preview ? Promise.resolve() : saveMission(`sim:${course.id}`, stars)} />

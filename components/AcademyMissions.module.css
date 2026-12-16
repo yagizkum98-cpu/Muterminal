@@ -70,3 +70,31 @@
 .choices button[data-result='wrong'] { border-color: #c8503a; background: #fdf1ee; }
 .why[data-wrong] { border-color: #c8503a; background: #fdf1ee; }
 .status > strong { padding: .05rem .6rem; border-radius: 1rem; background: #fdf0cf; color: #704a08; font-size: .85rem; }
+
+/* Course games: concept hunt, letter puzzle and step order. */
+.missions .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.stages li { display: flex; align-items: flex-start; gap: .6rem; margin: 0; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; line-height: 1.35; }
+.stages li > span { font-size: 1.4rem; line-height: 1.2; }
+.stages li > div { display: grid; gap: .2rem; min-width: 0; }
+.stages small { color: var(--muted); font-size: .86rem; }
+.stages [aria-current] { border-color: var(--green); background: var(--pale); }
+.stages [data-done] { background: #f2faf5; }
+.word { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.3rem; margin: 1.3rem 0; }
+.word > span { display: flex; flex-wrap: wrap; gap: .3rem; }
+.word b { display: grid; place-items: center; width: 2.1rem; height: 2.5rem; border-bottom: 3px solid #b9cfc3; border-radius: .35rem .35rem 0 0; background: #fbfdfc; font-size: 1.25rem; }
+.word b[data-open] { border-color: var(--green); background: var(--mint); color: var(--forest); }
+.word i { align-self: end; font-style: normal; font-weight: 700; }
+.letters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0; }
+.letters button { width: 2.9rem; height: 2.9rem; padding: 0; border: 1px solid #b9cfc3; border-bottom-width: 3px; border-radius: .65rem; background: #fff; color: var(--forest); font-size: 1.2rem; font-weight: 750; touch-action: manipulation; }
+.letters button:disabled { opacity: .25; }
+.letters button[data-result='wrong'] { border-color: #c9604a; background: #fdf4f1; }
+.missions .sortable { display: grid; gap: .55rem; margin: 1rem 0; padding: 0; list-style: none; }
+.sortable li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; margin: 0; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; line-height: 1.4; }
+.sortable li > b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--pale); color: var(--forest); }
+.sortable li > div { display: flex; gap: .35rem; }
+.sortable em { font-size: .86rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.sortable button { width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #b9cfc3; border-radius: .6rem; background: #fff; color: var(--forest); touch-action: manipulation; }
+.sortable button:disabled { opacity: .3; }
+.sortable li[data-result='right'] { border-color: var(--green); background: #f2faf5; }
+.sortable li[data-result='wrong'] { border-color: #c9604a; background: #fdf4f1; }
+@media (max-width: 43rem) { .missions .stages { grid-template-columns: minmax(0, 1fr); } }

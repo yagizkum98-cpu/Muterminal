@@ -1,6 +1,6 @@
 import type { GetServerSideProps } from 'next';
 import Academy, { type AcademyProps, type Section } from '../../components/Academy';
-import { courseHref, courseTrack, trackOfSlug, tracks } from '../../lib/academy';
+import { courseHref, courseTrack, hasGames, trackOfSlug, tracks } from '../../lib/academy';
 import { languageFromCookie } from '../../lib/language';
 import { academySession, academyUser, certificatesOf, leaderboard, learnerData, mayOpen, openCourse, outlines } from '../../server/academy';
 import { academySettings } from '../../server/academy-content';
@@ -55,7 +55,7 @@ export const getServerSideProps: GetServerSideProps<AcademyProps> = async ({ req
     course = await openCourse(session, third, language);
     if (!course) return { notFound: true };
     const step = fourth === undefined || fourth === 'exam' || (fourth === 'simulation' && course.simulation.length > 0)
-      || (/^[1-9]\d?$/.test(fourth) && Number(fourth) <= course.lessons.length);
+      || (fourth === 'games' && hasGames(course)) || (/^[1-9]\d?$/.test(fourth) && Number(fourth) <= course.lessons.length);
     if (!step) return { notFound: true };
   }
   const settings = await academySettings();

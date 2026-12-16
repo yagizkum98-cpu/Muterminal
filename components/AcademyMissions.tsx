@@ -8,7 +8,7 @@ type Translate = ReturnType<typeof useTranslate>;
 type Round = { picture: ReactNode; question: string; options: string[]; answer: number; why: string };
 
 const random = (from: number, to: number) => from + Math.floor(Math.random() * (to - from + 1));
-function shuffled<T>(items: readonly T[]) {
+export function shuffled<T>(items: readonly T[]) {
   const result = [...items];
   for (let index = result.length - 1; index > 0; index--) {
     const other = random(0, index);
@@ -73,7 +73,8 @@ function ExpiryHunt({ finish }: { finish: Finish }) {
 
 /* Question rounds: manager decisions, cross-dock and shelf counting. */
 
-function Rounds({ make, finish, seconds }: { make: (t: Translate) => Round[]; finish: Finish; seconds?: number }) {
+/** `last` is the text of the final button. */
+export function Rounds({ make, finish, seconds, last: ending = 'Sonucu gör' }: { make: (t: Translate) => Round[]; finish: Finish; seconds?: number; last?: string }) {
   const t = useTranslate();
   const [rounds] = useState(() => make(t));
   const [index, setIndex] = useState(0);
@@ -100,7 +101,7 @@ function Rounds({ make, finish, seconds }: { make: (t: Translate) => Round[]; fi
         data-result={choice === null ? undefined : number === round.answer ? 'right' : number === choice ? 'wrong' : undefined}>{option}</button>)}</div>
     </div>
     {choice !== null && <><p className={styles.why} role="status">{choice === round.answer ? `✓ ${t('Doğru.')} ` : `✗ ${t('Olmadı.')} `}{round.why}</p>
-      <button type="button" className="button" onClick={next} autoFocus>{t(last ? 'Sonucu gör' : 'Sıradaki')}</button></>}
+      <button type="button" className="button" onClick={next} autoFocus>{t(last ? ending : 'Sıradaki')}</button></>}
   </>;
 }
 
