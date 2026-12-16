@@ -1738,7 +1738,7 @@
   "Örnek verilerle karar verin, her seçimin sonucunu görün. Simülasyonlar gerçek stok, onay veya karar kaydını değiştirmez.": "Make decisions with sample data and see the result of every choice. Simulations never change real stock, approval or decision records.",
   "{count} karar adımı": "{count} decision steps",
   "Simülasyonu aç": "Open the simulation",
-  "Dersler bitince sınav açılır: her seferinde değişen {questions} soru, {minutes} dakika, geçme puanı {pass}. Geçene rozet ve sertifika verilir.": "The exam opens after the lessons: {questions} questions that change every time, {minutes} minutes, pass mark {pass}. Passing earns a badge and a certificate.",
+  "Dersler, oyunlar ve simülasyon bitince sınav açılır: her seferinde değişen {questions} soru, {minutes} dakika, geçme puanı {pass}. Geçene rozet ve sertifika verilir.": "The exam opens after the lessons, the games and the simulation: {questions} questions that change every time, {minutes} minutes, pass mark {pass}. Passing earns a badge and a certificate.",
   "Kilitli": "Locked",
   "Seviye": "Level",
   "Sınav puanı": "Exam score",
@@ -2120,5 +2120,15 @@
   "Yalnızca en iyi sonucun sayılır.": "Only your best result counts.",
   "Yeni sorularla tekrar oyna": "Play again with new questions",
   "Cevap: {word}": "Answer: {word}",
-  "Oyun bulunamadı.": "Game not found."
+  "Oyun bulunamadı.": "Game not found.",
+  "Zorunlu: sınav, üç oyunu bir kez bitirince açılır. Yıldız sayısı sınavı etkilemez.": "Required: the exam opens once you have finished the three games. Your stars do not affect the exam.",
+  "Sınavdan önce oyunları tamamlayın.": "Complete the games before the exam.",
+  "Oyunlara git": "Go to the games",
+  "Önce oyunlar": "Games first",
+  "Sınavdan önce simülasyonu tamamlayın.": "Complete the simulation before the exam.",
+  "Simülasyona git": "Go to the simulation",
+  "Önce simülasyon": "Simulation first",
+  "Simülasyona başla": "Start the simulation",
+  "{count} senaryo, {count} karar. Her denemede senaryolar değişir, şıkların yeri karışır.": "{count} cases, {count} decisions. The cases change with every try and the options are mixed.",
+  "Zorunlu: sınav, bütün senaryoları cevaplayınca açılır. Her denemede farklı senaryolar gelir, şıkların yeri değişir.": "Required: the exam opens once you have answered all the cases. Every try brings different cases and the options change places."
 }

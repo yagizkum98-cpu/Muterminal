@@ -17,10 +17,10 @@ export type Question = { prompt: string; options: string[]; answer: number; why:
 /** What lists and progress rules need. `locked` courses are shown but cannot be opened by this visitor. */
 export type Outline = {
   id: string; module: string; icon: string; role: Track; level: number; minutes: number; title: string; description: string;
-  lessons: string[]; simulation: number; locked?: boolean;
+  lessons: string[]; games: boolean; simulation: number; locked?: boolean;
 };
 /** An opened course in one language, without its exam questions. */
-export type Course = Omit<Outline, 'lessons' | 'simulation' | 'locked'> & {
+export type Course = Omit<Outline, 'lessons' | 'games' | 'simulation' | 'locked'> & {
   status: CourseStatus; about: string; why: string; goals: string[]; note?: string; video?: string; frames: Frame[]; lessons: Lesson[]; simulation: SimulationStep[];
 };
 
@@ -151,6 +151,15 @@ export const courseWords = (course: GameSource) => courseConcepts(course).filter
 });
 export const courseOrders = ({ lessons }: GameSource) => lessons.filter(({ steps }) => steps.length >= 3 && new Set(steps).size === steps.length);
 export const hasGames = (course: GameSource) => courseConcepts(course).length >= 4 && courseWords(course).length > 0 && courseOrders(course).length > 0;
+
+/** How many cases one play of a simulation draws from the cases of the course. */
+export const simulationLength = (cases: number) => cases >= 8 ? 5 : Math.min(3, cases);
+
+/** The exam opens after the games and the simulation were finished once, with any result. Whoever already passed may take it again without them. */
+export function practiceLeft({ id, games, simulation }: Pick<Outline, 'id' | 'games' | 'simulation'>, progress: Progress, missions: Missions): 'games' | 'simulation' | null {
+  if (progress[id]?.passed) return null;
+  return games && missions[`game:${id}`] === undefined ? 'games' : simulation > 0 && missions[`sim:${id}`] === undefined ? 'simulation' : null;
+}
 
 /** Lesson and course videos are links; only these hosts and plain video files are played. */
 export function videoSource(link: string): { kind: 'frame' | 'file'; src: string } | null {

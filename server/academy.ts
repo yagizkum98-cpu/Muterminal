@@ -2,7 +2,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 import { QRCodeDecoderErrorCorrectionLevel, QRCodeEncoder } from '@zxing/library';
 import type { PoolClient } from 'pg';
-import { awardCourses, awards, badges, courseTrack, examRules, isFinished, learnerLevel, lessonsDone, levels, hasGames, missionIds, points, tracks, type Assignment, type Certificate,
+import { awardCourses, awards, badges, courseTrack, examRules, isFinished, learnerLevel, lessonsDone, levels, hasGames, missionIds, practiceLeft, points, tracks, type Assignment, type Certificate,
   type CertificateWithQr, type Course, type Exam, type ExamRecord, type ExamResult, type LeaderRow, type Missions, type Outline, type Personal, type Progress, type Settings, type Track } from '../lib/academy';
 import { languageFromCookie, translate, type Language } from '../lib/language';
 import { AcademyError, academySettings, fail, localized, mayEditContent, outline, published, requireEditor, storedCourses, type StoredCourse } from './academy-content';
@@ -227,6 +227,9 @@ export async function startExam(session: Session, body: Body, request: IncomingM
     const { rows: [open] } = await client.query<ExamRow>(`SELECT ${examColumns} FROM academy_exams
       WHERE account = $1 AND course_id = $2 AND submitted_at IS NULL AND expires_at > now()`, [account, course.id]);
     if (open) return open;
+    const { rows: played } = await client.query<MissionRow>(`SELECT ${missionColumns} FROM academy_missions WHERE account = $1 AND mission_id = ANY($2)`, [account, [`game:${course.id}`, `sim:${course.id}`]]);
+    const left = practiceLeft({ id: course.id, games: hasGames(course.document), simulation: course.document.simulation.length }, toProgress(rows), toMissions(played));
+    if (left) fail(409, left === 'games' ? 'Sınavdan önce oyunları tamamlayın.' : 'Sınavdan önce simülasyonu tamamlayın.');
     const draw = shuffled(course.document.questions).slice(0, examRules.questions).map((question): Draw => {
       const { prompt, options, why } = language === 'en' && question.en ? question.en : question;
       const order = shuffled(options.map((_, option) => option));

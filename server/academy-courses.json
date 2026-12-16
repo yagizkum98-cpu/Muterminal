@@ -337,6 +337,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Kayıp kayıt",
+    "info": "Deterjan için açtığın kayıt listede görünmüyor. Üstte “Süt reyonu” filtresi açık.",
+    "question": "İlk ne yaparsın?",
+    "options": [
+     {
+      "text": "Filtreyi kaldırıp listeye yeniden bakarım.",
+      "feedback": "Doğru. Filtre yalnızca seçili reyonu gösterir; kayıt büyük olasılıkla oradadır."
+     },
+     {
+      "text": "Aynı kaydı yeniden açarım.",
+      "feedback": "Yanlış. Aynı ürün iki kez incelenir."
+     },
+     {
+      "text": "Sistemin bozuk olduğunu bildiririm.",
+      "feedback": "Yanlış. Önce filtreye bakmak birkaç saniye sürer."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Missing record",
+     "info": "The record you opened for detergent is not in the list. The “Dairy department” filter is on.",
+     "question": "What do you do first?",
+     "options": [
+      {
+       "text": "I remove the filter and look at the list again.",
+       "feedback": "Right. The filter shows only the chosen department; the record is most likely there."
+      },
+      {
+       "text": "I open the same record again.",
+       "feedback": "Wrong. The same product would be checked twice."
+      },
+      {
+       "text": "I report that the system is broken.",
+       "feedback": "Wrong. Checking the filter first takes a few seconds."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Acil onay",
+    "info": "Yöneticin izinli. Acil bir iade için onay düğmesini arıyorsun ama panelinde yok.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Yöneticimin hesabıyla girerim.",
+      "feedback": "Yanlış. Kayıt onun adına görünür; bu yetki ihlalidir."
+     },
+     {
+      "text": "Talebi gerekçesiyle açar, vekil yöneticiye haber veririm.",
+      "feedback": "Doğru. Personel talep açar, kararı yetkili kişi verir."
+     },
+     {
+      "text": "Onay olmadan ürünü depoya yollarım.",
+      "feedback": "Yanlış. Kararı olmayan iade izlenemez."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Urgent approval",
+     "info": "Your manager is on leave. You look for the approve button for an urgent return, but your panel has none.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I sign in with my manager’s account.",
+       "feedback": "Wrong. The record would carry their name; that is a breach of access rights."
+      },
+      {
+       "text": "I open the request with a reason and tell the deputy manager.",
+       "feedback": "Right. Staff open requests; the authorised person decides."
+      },
+      {
+       "text": "I send the product to the warehouse without approval.",
+       "feedback": "Wrong. A return without a decision cannot be traced."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Panel açıldı",
+    "info": "Girişten sonra üstte başka bir şubenin adı yazıyor.",
+    "question": "Çalışmaya nasıl devam edersin?",
+    "options": [
+     {
+      "text": "Fark etmez der, ürünleri kaydederim.",
+      "feedback": "Yanlış. Kayıtlar başka şubenin listesine düşer."
+     },
+     {
+      "text": "Her gerekçeye kendi şubemin adını yazarım.",
+      "feedback": "Yanlış. Kayıt yine yanlış şubede kalır."
+     },
+     {
+      "text": "İşleme başlamadan durur, şube bilgisini yöneticime düzelttiririm.",
+      "feedback": "Doğru. Yanlış şubede açılan kayıt senin mağazanda bulunamaz."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Panel opened",
+     "info": "After signing in, the top of the panel shows the name of another branch.",
+     "question": "How do you carry on?",
+     "options": [
+      {
+       "text": "It makes no difference; I record the products.",
+       "feedback": "Wrong. The records land in the other branch’s list."
+      },
+      {
+       "text": "I write my own branch in every reason.",
+       "feedback": "Wrong. The record still stays in the wrong branch."
+      },
+      {
+       "text": "I stop before starting and ask my manager to correct the branch.",
+       "feedback": "Right. A record opened in the wrong branch cannot be found in your store."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Dünkü talep",
+    "info": "Sabah geçmişte dünkü talebinin “lot eksik” notuyla reddedildiğini gördün.",
+    "question": "Sıradaki adım ne?",
+    "options": [
+     {
+      "text": "Üründen lotu okur, ekler ve talebi yeniden gönderirim.",
+      "feedback": "Doğru. Eksik bilgi tamamlanınca karar verilebilir."
+     },
+     {
+      "text": "Reddedildi, iş bitti derim.",
+      "feedback": "Yanlış. Ürünün durumu hâlâ belirsizdir."
+     },
+     {
+      "text": "Aklımda kalan bir lotu yazarım.",
+      "feedback": "Yanlış. Tahmin edilen lot yanlış ürünü işaret eder."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Yesterday’s request",
+     "info": "In the morning your history shows that yesterday’s request was rejected with the note “batch missing”.",
+     "question": "What is the next step?",
+     "options": [
+      {
+       "text": "I read the batch on the product, add it and send the request again.",
+       "feedback": "Right. With the missing detail added, a decision can be made."
+      },
+      {
+       "text": "It was rejected, so the job is done.",
+       "feedback": "Wrong. The state of the product is still unclear."
+      },
+      {
+       "text": "I write a batch that I remember.",
+       "feedback": "Wrong. A guessed batch points to the wrong product."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -981,6 +1137,162 @@
       {
        "text": "I scribble over the barcode.",
        "feedback": "Wrong. The product can no longer be identified at all."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Su 6’lı paket",
+    "info": "Koli üzerindeki barkodu okuttun. Ekranda “1 adet” değil “6’lı paket” yazıyor. Rafta 3 paket var.",
+    "question": "Adedi nasıl girersin?",
+    "options": [
+     {
+      "text": "18 yazar, birime bakmam.",
+      "feedback": "Yanlış. 18 paket anlamına gelir; stok şişer."
+     },
+     {
+      "text": "Birimi kontrol eder, 3 paket olarak yazarım.",
+      "feedback": "Doğru. Adet, ekrandaki birime göre yazılır."
+     },
+     {
+      "text": "1 yazarım, koli tektir.",
+      "feedback": "Yanlış. Rafta 3 paket var."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Water, pack of 6",
+     "info": "You scanned the barcode on the case. The screen says “pack of 6”, not “1 item”. There are 3 packs on the shelf.",
+     "question": "How do you enter the quantity?",
+     "options": [
+      {
+       "text": "I write 18 without looking at the unit.",
+       "feedback": "Wrong. That would mean 18 packs and inflate the stock."
+      },
+      {
+       "text": "I check the unit and write 3 packs.",
+       "feedback": "Right. The quantity follows the unit on the screen."
+      },
+      {
+       "text": "I write 1 because it is one case.",
+       "feedback": "Wrong. There are 3 packs on the shelf."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Okunmayan barkod",
+    "info": "Şampuanın barkodu çizik, okuyucu üç kez hata verdi.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Yanındaki benzer şampuanı okuturum.",
+      "feedback": "Yanlış. Kayıt başka bir ürüne açılır."
+     },
+     {
+      "text": "Ürünü kayıtsız bırakırım.",
+      "feedback": "Yanlış. Sorun görünmez kalır."
+     },
+     {
+      "text": "Aynı ürünün sağlam paketini okutur, olmazsa kodu elle girip ürün kartını karşılaştırırım.",
+      "feedback": "Doğru. Elle girilen kod mutlaka ürünle karşılaştırılır."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Unreadable barcode",
+     "info": "The barcode on a shampoo is scratched and the scanner failed three times.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I scan a similar shampoo next to it.",
+       "feedback": "Wrong. The record would be opened for another product."
+      },
+      {
+       "text": "I leave the product without a record.",
+       "feedback": "Wrong. The problem stays invisible."
+      },
+      {
+       "text": "I scan an undamaged pack of the same product; if there is none, I type the code and compare the product card.",
+       "feedback": "Right. A typed code must always be compared with the product."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Raf etiketi",
+    "info": "Etikette “Pirinç 1 kg”, raftaki pakette “Pirinç 2,5 kg” yazıyor.",
+    "question": "Doğru adım hangisi?",
+    "options": [
+     {
+      "text": "Ürünü okutur, doğru etiketi bulur, uyuşmazlığı bildiririm.",
+      "feedback": "Doğru. Ürünün kimliği etiketten değil barkoddan doğrulanır."
+     },
+     {
+      "text": "Etiketteki ürünü kaydederim.",
+      "feedback": "Yanlış. Gramajı farklı başka bir ürün kaydedilmiş olur."
+     },
+     {
+      "text": "Etiketi kalemle düzeltirim.",
+      "feedback": "Yanlış. Elle düzeltme müşteriyi ve kaydı yanıltır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Shelf label",
+     "info": "The label says “Rice 1 kg” but the pack on the shelf says “Rice 2.5 kg”.",
+     "question": "Which step is right?",
+     "options": [
+      {
+       "text": "I scan the product, find the right label and report the mismatch.",
+       "feedback": "Right. A product is identified by its barcode, not by the shelf label."
+      },
+      {
+       "text": "I record the product on the label.",
+       "feedback": "Wrong. A different size would be recorded."
+      },
+      {
+       "text": "I correct the label with a pen.",
+       "feedback": "Wrong. A handwritten change misleads customers and records."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yeni ambalaj",
+    "info": "Çayın ambalajı değişmiş. Barkodu okuttun, ürün kartında eski görsel var; ad ve gramaj aynı.",
+    "question": "Nasıl ilerlersin?",
+    "options": [
+     {
+      "text": "Ürünü sahte diye atarım.",
+      "feedback": "Yanlış. Tek fark görsel; böyle bir karar için kanıt yok."
+     },
+     {
+      "text": "Ad, gramaj ve kod tuttuğu için devam eder, görselin eski olduğunu bildiririm.",
+      "feedback": "Doğru. Görsel değişebilir; eşleştirmede ad, gramaj ve kod esastır."
+     },
+     {
+      "text": "Başka bir çay kartı seçerim.",
+      "feedback": "Yanlış. Kod doğruyken başka kart seçmek kaydı bozar."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "New packaging",
+     "info": "The packaging of a tea has changed. You scanned it and the card shows the old picture; name and size match.",
+     "question": "How do you go on?",
+     "options": [
+      {
+       "text": "I throw the product away as a fake.",
+       "feedback": "Wrong. Only the picture differs; there is no evidence for that."
+      },
+      {
+       "text": "Name, size and code match, so I continue and report the old picture.",
+       "feedback": "Right. Pictures change; name, size and code decide the match."
+      },
+      {
+       "text": "I choose another tea card.",
+       "feedback": "Wrong. Choosing another card when the code is right spoils the record."
       }
      ]
     }
@@ -1633,8 +1945,8 @@
     }
    },
    {
-    "item": "Aynı raf",
-    "info": "Arkada aynı sütten farklı lotlu 4 adet daha buldun. STT’sine 3 gün var.",
+    "item": "Süt rafı",
+    "info": "Öndeki lotu kaydettin. Arkada aynı sütten farklı lotlu 4 adet daha var, STT’sine 3 gün kalmış.",
     "question": "Şimdi ne yaparsın?",
     "options": [
      {
@@ -1652,8 +1964,8 @@
     ],
     "answer": 1,
     "en": {
-     "item": "The same shelf",
-     "info": "Behind it you find 4 more of the same milk from another batch, with 3 days left.",
+     "item": "Milk shelf",
+     "info": "You recorded the batch in front. Behind it are 4 more of the same milk from another batch, with 3 days left.",
      "question": "What do you do now?",
      "options": [
       {
@@ -1667,6 +1979,123 @@
       {
        "text": "There are days left, so I do not record them.",
        "feedback": "Wrong. An approaching date is a risk too; an early record gives time."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Makarna 500 g",
+    "info": "Lot M-9 · 8 adet · TETT dün geçti, ambalaj sağlam.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "STT geçmiş gibi hemen çöpe atarım.",
+      "feedback": "Yanlış. TETT ve STT aynı şey değildir; imha kararı sana ait değil."
+     },
+     {
+      "text": "Yeni tarihli etiket yapıştırırım.",
+      "feedback": "Yanlış. Tarihi değiştirmek ciddi bir ihlaldir."
+     },
+     {
+      "text": "Üründen adedi ve lotu kaydeder, kararı yöneticiye bırakırım.",
+      "feedback": "Doğru. TETT kaliteyi gösterir; ne yapılacağına mağaza kuralına göre yetkili karar verir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Pasta 500 g",
+     "info": "Batch M-9 · 8 items · best-before date passed yesterday, packaging intact.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I throw it away at once, as if the use-by date had passed.",
+       "feedback": "Wrong. Best before and use by are different; disposal is not your decision."
+      },
+      {
+       "text": "I put on a label with a new date.",
+       "feedback": "Wrong. Changing the date is a serious violation."
+      },
+      {
+       "text": "I record the quantity and batch and leave the decision to the manager.",
+       "feedback": "Right. Best before is about quality; the authorised person decides by the store’s rule."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Peynir dolabı",
+    "info": "Önde 10 gün, arkada 3 gün ömrü kalan peynirler var.",
+    "question": "Rafı nasıl düzenlersin?",
+    "options": [
+     {
+      "text": "3 günlükleri öne alır, adedini ve lotunu kaydederim.",
+      "feedback": "Doğru. İlk biten ilk çıkar; kısa ömürlü ürün görünür olmalı."
+     },
+     {
+      "text": "Yeni gelenleri önde bırakırım.",
+      "feedback": "Yanlış. Arkadaki ürün görülmeden tarihi dolar."
+     },
+     {
+      "text": "İki lotu karıştırıp dizerim.",
+      "feedback": "Yanlış. Lotlar karışınca takip zorlaşır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Cheese chiller",
+     "info": "The cheeses in front have 10 days left, those at the back 3 days.",
+     "question": "How do you arrange the shelf?",
+     "options": [
+      {
+       "text": "I move the 3-day ones to the front and record their quantity and batch.",
+       "feedback": "Right. First to expire, first out; short-dated products must be visible."
+      },
+      {
+       "text": "I leave the newer ones in front.",
+       "feedback": "Wrong. The ones at the back expire unseen."
+      },
+      {
+       "text": "I mix the two batches.",
+       "feedback": "Wrong. Mixed batches are hard to follow."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Silik tarih",
+    "info": "Salam paketinde tarih silinmiş, lot okunuyor: S-14. 2 adet.",
+    "question": "Doğru davranış hangisi?",
+    "options": [
+     {
+      "text": "Yanındaki paketin tarihini yazarım.",
+      "feedback": "Yanlış. Tahmini tarih yanlış karara yol açar."
+     },
+     {
+      "text": "Satıştan ayırır, “tarih okunmuyor” diye lotla kaydederim.",
+      "feedback": "Doğru. Tarihi doğrulanamayan ürün satışta kalmaz."
+     },
+     {
+      "text": "Müşteri fark etmez der, bırakırım.",
+      "feedback": "Yanlış. Güvenliği bilinmeyen ürün satılmış olur."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Faded date",
+     "info": "The date on a pack of salami is worn off; the batch can be read: S-14. 2 items.",
+     "question": "What is the right thing to do?",
+     "options": [
+      {
+       "text": "I write the date of the pack next to it.",
+       "feedback": "Wrong. A guessed date leads to a wrong decision."
+      },
+      {
+       "text": "I take it off sale and record “date unreadable” with the batch.",
+       "feedback": "Right. A product whose date cannot be checked does not stay on sale."
+      },
+      {
+       "text": "Customers will not notice, so I leave it.",
+       "feedback": "Wrong. A product of unknown safety would be sold."
       }
      ]
     }
@@ -2317,6 +2746,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Delist uyarısı",
+    "info": "Bisküvide “Delist” yazıyor. Ürün sağlam, tarihi uzak, 14 adet var.",
+    "question": "Nasıl davranırsın?",
+    "options": [
+     {
+      "text": "Zehirli olduğunu müşterilere duyururum.",
+      "feedback": "Yanlış. Delist bir güvenlik uyarısı demek değildir."
+     },
+     {
+      "text": "Yeni sipariş isterim.",
+      "feedback": "Yanlış. Listeden çıkan ürün için sipariş beklenmez."
+     },
+     {
+      "text": "Uyarıyı okur, adedi kaydeder, satış veya iade için kurum kararını sorarım.",
+      "feedback": "Doğru. Delist ürünün listeden çıktığını gösterir; ne yapılacağı kurum kararıdır."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Delisted notice",
+     "info": "A biscuit shows “Delisted”. The product is sound, its date is far off and there are 14 items.",
+     "question": "How do you act?",
+     "options": [
+      {
+       "text": "I tell customers that it is poisonous.",
+       "feedback": "Wrong. Delisted is not a safety warning."
+      },
+      {
+       "text": "I ask for a new order.",
+       "feedback": "Wrong. A product that left the range is not reordered."
+      },
+      {
+       "text": "I read the notice, record the quantity and ask for the company’s decision on selling or returning.",
+       "feedback": "Right. Delisted means it left the range; what happens next is the company’s decision."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Geri çağırma",
+    "info": "Lot P-31 geri çağrıldı. Rafta P-31’den 3, P-32’den 9 adet var.",
+    "question": "Hangisini ayırırsın?",
+    "options": [
+     {
+      "text": "P-31’leri ayırır, depo ve kasa önünde de aynı lotu ararım.",
+      "feedback": "Doğru. Karar lota göredir; aynı lot başka yerlerde de olabilir."
+     },
+     {
+      "text": "Yalnızca raftakileri ayırır, başka yere bakmam.",
+      "feedback": "Yanlış. Depoda kalan ürün yeniden rafa çıkabilir."
+     },
+     {
+      "text": "Lotlara bakmadan birini ayırırım.",
+      "feedback": "Yanlış. Geri çağrılan ürün satışta kalabilir."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Recall",
+     "info": "Batch P-31 has been recalled. The shelf holds 3 of P-31 and 9 of P-32.",
+     "question": "Which do you separate?",
+     "options": [
+      {
+       "text": "I separate P-31 and look for the same batch in the stockroom and at the tills.",
+       "feedback": "Right. The decision follows the batch, and it may be in other places too."
+      },
+      {
+       "text": "I separate those on the shelf and look nowhere else.",
+       "feedback": "Wrong. What is left in the stockroom may return to the shelf."
+      },
+      {
+       "text": "I separate some without checking the batch.",
+       "feedback": "Wrong. The recalled product may stay on sale."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Geçici blokaj",
+    "info": "Dondurmadaki geçici blokajın bitişi yarın 12.00. Bugün raf boş.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Bir gün fark etmez, bugün dizerim.",
+      "feedback": "Yanlış. Blokajlı ürün satılmış olur."
+     },
+     {
+      "text": "Bitişi bekler, yarın sistemde kalktığını görmeden rafa koymam.",
+      "feedback": "Doğru. Blokaj ancak sistemde kalktığında bitmiş sayılır."
+     },
+     {
+      "text": "Blokajı silmesi için arkadaşımdan rica ederim.",
+      "feedback": "Yanlış. Kararı yalnızca yetkili birim verir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Temporary block",
+     "info": "The temporary block on an ice cream ends tomorrow at 12:00. The shelf is empty today.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "One day makes no difference; I stock it today.",
+       "feedback": "Wrong. A blocked product would be sold."
+      },
+      {
+       "text": "I wait, and stock it only after I see tomorrow that the block is gone.",
+       "feedback": "Right. A block is over only when the system shows it."
+      },
+      {
+       "text": "I ask a colleague to delete the block.",
+       "feedback": "Wrong. Only the authorised unit decides."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Ayrı alan",
+    "info": "Blokajlı 8 kutuyu ayırdın. Öğleden sonra ayrı alanda 6 kutu görüyorsun.",
+    "question": "İlk adımın ne?",
+    "options": [
+     {
+      "text": "Kaydı 6 olarak değiştiririm.",
+      "feedback": "Yanlış. Riskli iki ürün iz bırakmadan kaybolur."
+     },
+     {
+      "text": "Akşama kadar beklerim.",
+      "feedback": "Yanlış. Ürün bu arada satılabilir."
+     },
+     {
+      "text": "Yeniden sayar, 2 eksiği hemen yöneticime bildiririm.",
+      "feedback": "Doğru. Eksik kutular satışa dönmüş olabilir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Separate area",
+     "info": "You separated 8 blocked boxes. In the afternoon you see 6 in the separate area.",
+     "question": "What is your first step?",
+     "options": [
+      {
+       "text": "I change the record to 6.",
+       "feedback": "Wrong. Two risky products would vanish without a trace."
+      },
+      {
+       "text": "I wait until the evening.",
+       "feedback": "Wrong. They may be sold in the meantime."
+      },
+      {
+       "text": "I count again and report the 2 missing boxes to my manager at once.",
+       "feedback": "Right. The missing boxes may be back on sale."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -2964,6 +3549,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Yanlış gelen ürün",
+    "info": "Sipariş listende olmayan 2 koli bebek bezi geldi. Koliler sağlam.",
+    "question": "İade nedenine ne yazarsın?",
+    "options": [
+     {
+      "text": "“Yanlış gelen ürün”, adet ve irsaliye numarası.",
+      "feedback": "Doğru. Depo nedeni bilirse doğru mağazaya yönlendirir."
+     },
+     {
+      "text": "“Hasarlı”.",
+      "feedback": "Yanlış. Koliler sağlam; depo yanlış hazırlık yapar."
+     },
+     {
+      "text": "Yalnızca “iade”.",
+      "feedback": "Yanlış. Depo arayıp sormak zorunda kalır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Wrong delivery",
+     "info": "2 cases of nappies arrived that are not on your order list. The cases are intact.",
+     "question": "What do you write as the return reason?",
+     "options": [
+      {
+       "text": "“Wrong product delivered”, the quantity and the delivery note number.",
+       "feedback": "Right. Knowing the reason, the warehouse can send them to the right store."
+      },
+      {
+       "text": "“Damaged”.",
+       "feedback": "Wrong. The cases are intact; the warehouse would prepare for the wrong thing."
+      },
+      {
+       "text": "Only “return”.",
+       "feedback": "Wrong. The warehouse would have to call and ask."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Açık koli",
+    "info": "12’lik 1 dolu koli ve içinde 7 ürün kalan açık bir koli iade edeceksin.",
+    "question": "Kayda kaç yazarsın?",
+    "options": [
+     {
+      "text": "24 adet.",
+      "feedback": "Yanlış. Açık koli dolu sayılmış olur, teslimde 5 eksik çıkar."
+     },
+     {
+      "text": "19 adet.",
+      "feedback": "Doğru. 12 + 7 = 19; açık koli sayılarak yazılır."
+     },
+     {
+      "text": "2 adet.",
+      "feedback": "Yanlış. Depo iki tek ürün bekler."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Open case",
+     "info": "You are returning 1 full case of 12 and an open case with 7 items left.",
+     "question": "What quantity do you record?",
+     "options": [
+      {
+       "text": "24 items.",
+       "feedback": "Wrong. That counts the open case as full, so 5 would be missing on delivery."
+      },
+      {
+       "text": "19 items.",
+       "feedback": "Right. 12 + 7 = 19; an open case is counted."
+      },
+      {
+       "text": "2 items.",
+       "feedback": "Wrong. The warehouse would expect two single products."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Soğuk iade",
+    "info": "Yanlış gelen 10 yoğurt iade edilecek. Araç iki saat sonra geliyor.",
+    "question": "Yoğurtları nerede bekletirsin?",
+    "options": [
+     {
+      "text": "Mal kabul kapısının önünde.",
+      "feedback": "Yanlış. İki saatte ürün ısınır ve bozulabilir."
+     },
+     {
+      "text": "Satış rafında, yerinde.",
+      "feedback": "Yanlış. İade ürünü yanlışlıkla satılabilir."
+     },
+     {
+      "text": "İade etiketiyle soğuk dolabın ayrı bölümünde.",
+      "feedback": "Doğru. Soğuk zincir araç gelene kadar korunur."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Chilled return",
+     "info": "10 yoghurts delivered by mistake are to be returned. The vehicle comes in two hours.",
+     "question": "Where do you keep them?",
+     "options": [
+      {
+       "text": "In front of the goods entrance.",
+       "feedback": "Wrong. In two hours they warm up and may spoil."
+      },
+      {
+       "text": "In their usual place on the shelf.",
+       "feedback": "Wrong. A product to be returned may be sold by mistake."
+      },
+      {
+       "text": "In a separate part of the chiller, with a return label.",
+       "feedback": "Right. The cold chain is kept until the vehicle arrives."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bekleyen iade",
+    "info": "İaden altı gündür “Teslimat bekliyor” görünüyor.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Kayıt numarasıyla yöneticime bildirir, kolinin yerini sordururum.",
+      "feedback": "Doğru. Uzun bekleyen iade kaybolmuş olabilir; erken sorulursa bulunur."
+     },
+     {
+      "text": "Kaydı silip yenisini açarım.",
+      "feedback": "Yanlış. Geçmiş kopar, koli yine bulunmaz."
+     },
+     {
+      "text": "Araç yola çıktı, tamamdır derim.",
+      "feedback": "Yanlış. İade ancak teslim edilince biter."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Waiting return",
+     "info": "Your return has shown “Awaiting delivery” for six days.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I report it to my manager with the record number and have the case located.",
+       "feedback": "Right. A return that waits too long may be lost; asking early helps to find it."
+      },
+      {
+       "text": "I delete the record and open a new one.",
+       "feedback": "Wrong. The history breaks and the case is still missing."
+      },
+      {
+       "text": "The vehicle left, so it is done.",
+       "feedback": "Wrong. A return ends only when it is delivered."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -3608,6 +4349,162 @@
       {
        "text": "I ignore the difference.",
        "feedback": "Wrong. Small differences add up and their cause is lost."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bekleyen sevkiyat",
+    "info": "Sistem 40, sayım 28. Bugün gelen 12 adetlik koli henüz raftaki sayıma girmedi, mal kabulde duruyor.",
+    "question": "Nasıl değerlendirirsin?",
+    "options": [
+     {
+      "text": "12 eksik yazarım.",
+      "feedback": "Yanlış. Var olan ürün için yanlış düzeltme açılır."
+     },
+     {
+      "text": "Mal kabuldeki 12’yi de sayarım; fark kalmaz.",
+      "feedback": "Doğru. 28 + 12 = 40; ürün kayıp değil, başka yerde."
+     },
+     {
+      "text": "Sistemi 28 yaptırırım.",
+      "feedback": "Yanlış. Koli rafa çıkınca bu kez fazla görünür."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Pending delivery",
+     "info": "System 40, count 28. A case of 12 that arrived today is still in goods receipt and not in your count.",
+     "question": "How do you see it?",
+     "options": [
+      {
+       "text": "I record 12 missing.",
+       "feedback": "Wrong. A wrong adjustment would be opened for products that exist."
+      },
+      {
+       "text": "I count the 12 in goods receipt too; there is no difference.",
+       "feedback": "Right. 28 + 12 = 40; the products are not lost, only elsewhere."
+      },
+      {
+       "text": "I have the system changed to 28.",
+       "feedback": "Wrong. Once the case is stocked there would be a surplus."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Fazla çıkan ürün",
+    "info": "Sistem 10, iki ayrı sayım 14.",
+    "question": "Bildirime ne yazarsın?",
+    "options": [
+     {
+      "text": "Fazla iyidir, bildirmem.",
+      "feedback": "Yanlış. Fazla da bir hatadır; gelen mal işlenmemiş olabilir."
+     },
+     {
+      "text": "4 eksik.",
+      "feedback": "Yanlış. Sayım sistemden büyükse fark fazladır."
+     },
+     {
+      "text": "4 fazla, iki sayım ve olası neden olarak işlenmemiş teslimat.",
+      "feedback": "Doğru. Yön, kanıt ve olası neden kararı hızlandırır."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Surplus",
+     "info": "System 10, two separate counts 14.",
+     "question": "What do you write in the report?",
+     "options": [
+      {
+       "text": "A surplus is good, so I do not report it.",
+       "feedback": "Wrong. A surplus is an error too; a delivery may not have been entered."
+      },
+      {
+       "text": "4 missing.",
+       "feedback": "Wrong. When the count is higher than the system, it is a surplus."
+      },
+      {
+       "text": "4 surplus, both counts, and an unrecorded delivery as a possible cause.",
+       "feedback": "Right. Direction, evidence and a possible cause speed up the decision."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Birim karışıklığı",
+    "info": "Sistem stoku “5 koli”, sen rafta 60 tek ürün saydın. Koli içi 12.",
+    "question": "Fark var mı?",
+    "options": [
+     {
+      "text": "Yok; 5 koli × 12 = 60 adet.",
+      "feedback": "Doğru. Önce aynı birime çevirmek gerekir."
+     },
+     {
+      "text": "55 fazla var.",
+      "feedback": "Yanlış. Koli ile adet karşılaştırılmış olur."
+     },
+     {
+      "text": "60 koli yazarım.",
+      "feedback": "Yanlış. Stok on iki kat büyür."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Mixed units",
+     "info": "The system stock is “5 cases”; you counted 60 single items. A case holds 12.",
+     "question": "Is there a difference?",
+     "options": [
+      {
+       "text": "No; 5 cases × 12 = 60 items.",
+       "feedback": "Right. Convert to the same unit first."
+      },
+      {
+       "text": "There is a surplus of 55.",
+       "feedback": "Wrong. That compares cases with items."
+      },
+      {
+       "text": "I write 60 cases.",
+       "feedback": "Wrong. The stock would grow twelvefold."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Onaylanan düzeltme",
+    "info": "3 adetlik düzeltme talebin dün onaylandı. Bugün sistem stoku hâlâ eski sayıda.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Aynı talebi bir daha açarım.",
+      "feedback": "Yanlış. Düzeltme iki kez yapılabilir."
+     },
+     {
+      "text": "Yöneticime, düzeltmenin yetkili sistemde işlenmediğini bildiririm.",
+      "feedback": "Doğru. Onay karardır; stok ancak yetkili sistemde işlenince değişir."
+     },
+     {
+      "text": "Onaylandı, gerisi önemsiz derim.",
+      "feedback": "Yanlış. Yanlış stokla sipariş verilir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Approved adjustment",
+     "info": "Your request to adjust 3 items was approved yesterday. Today the system stock still shows the old number.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I open the same request again.",
+       "feedback": "Wrong. The adjustment might be made twice."
+      },
+      {
+       "text": "I tell my manager that the adjustment has not been entered in the authorised system.",
+       "feedback": "Right. An approval is a decision; the stock changes only once it is entered."
+      },
+      {
+       "text": "It was approved; the rest does not matter.",
+       "feedback": "Wrong. Orders would be based on wrong stock."
       }
      ]
     }
@@ -4260,6 +5157,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Eksik koli",
+    "info": "Belgede 8 koli yazıyor, araçtan 7 koli indi. Sürücü imza bekliyor.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "İmzalar, sonra ararım.",
+      "feedback": "Yanlış. İmza 8 koliyi teslim aldığını gösterir."
+     },
+     {
+      "text": "Sürücüyü kayıtsız gönderirim.",
+      "feedback": "Yanlış. Eksiğin nerede oluştuğu bulunamaz."
+     },
+     {
+      "text": "Yeniden sayar, belgeye “1 eksik” yazıp bildiririm.",
+      "feedback": "Doğru. Teslim notu farkı anında kayda geçirir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Missing case",
+     "info": "The document lists 8 cases but 7 came off the vehicle. The driver is waiting for a signature.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I sign and look for it later.",
+       "feedback": "Wrong. The signature says you received 8 cases."
+      },
+      {
+       "text": "I send the driver off without a record.",
+       "feedback": "Wrong. No one could find out where it went missing."
+      },
+      {
+       "text": "I count again, write “1 missing” on the document and report it.",
+       "feedback": "Right. A note on delivery records the difference at once."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bekleme alanı",
+    "info": "Mağaza C’ye gidecek soğuk koli bir saattir bekleme alanında, dışarıda.",
+    "question": "İlk adımın ne?",
+    "options": [
+     {
+      "text": "Koliyi soğuğa aldırır, süreyi not edip yöneticime bildiririm.",
+      "feedback": "Doğru. Geçen süre ürünün durumu için karar bilgisidir."
+     },
+     {
+      "text": "Araç gelir diye beklerim.",
+      "feedback": "Yanlış. Her dakika ürün ısınır."
+     },
+     {
+      "text": "Kendi rafıma dizerim.",
+      "feedback": "Yanlış. Ürün başka mağazanındır ve durumu belirsizdir."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Waiting area",
+     "info": "A chilled case for Store C has been standing in the waiting area, uncooled, for an hour.",
+     "question": "What is your first step?",
+     "options": [
+      {
+       "text": "I have it moved to the cold, note the time and tell my manager.",
+       "feedback": "Right. The time that passed matters for the decision on the product."
+      },
+      {
+       "text": "I wait for the vehicle.",
+       "feedback": "Wrong. The product gets warmer every minute."
+      },
+      {
+       "text": "I put it on my own shelf.",
+       "feedback": "Wrong. It belongs to another store and its condition is unclear."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Islak koli",
+    "info": "Çıkışa hazır kolinin altı ıslak, içinden ses geliyor. Etiket ve belge doğru.",
+    "question": "Yükler misin?",
+    "options": [
+     {
+      "text": "Evet, etiketi doğru.",
+      "feedback": "Yanlış. Doğru adres, ürünün sağlam olduğunu göstermez."
+     },
+     {
+      "text": "Hayır; ayırır, fotoğrafla ve adetle bildiririm.",
+      "feedback": "Doğru. Hasarlı koli diğer ürünleri de etkiler."
+     },
+     {
+      "text": "Bantla sarıp yüklerim.",
+      "feedback": "Yanlış. Hasar gizlenir ve yolda büyür."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Wet case",
+     "info": "The bottom of a case ready to leave is wet and something rattles inside. Label and document are right.",
+     "question": "Do you load it?",
+     "options": [
+      {
+       "text": "Yes, the label is right.",
+       "feedback": "Wrong. The right address does not mean the product is sound."
+      },
+      {
+       "text": "No; I set it apart and report it with a photo and quantity.",
+       "feedback": "Right. A damaged case affects other products too."
+      },
+      {
+       "text": "I tape it up and load it.",
+       "feedback": "Wrong. The damage is hidden and gets worse on the way."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Benzer kod",
+    "info": "Koli etiketinde mağaza kodu 1012, rampadaki tabelada 1021 yazıyor.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Yakın kod, aynı yerdir derim.",
+      "feedback": "Yanlış. Koli başka mağazaya gider."
+     },
+     {
+      "text": "Koliyi en boş rampaya koyarım.",
+      "feedback": "Yanlış. Varış noktası belgeden belirlenir."
+     },
+     {
+      "text": "Kodu belgeyle karşılaştırır, 1012 rampasını bulurum.",
+      "feedback": "Doğru. Benzer kodlar rakam rakam okunur."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Similar code",
+     "info": "The case label shows store code 1012; the sign at the dock shows 1021.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "The codes are close, so it is the same place.",
+       "feedback": "Wrong. The case would go to another store."
+      },
+      {
+       "text": "I put the case at the emptiest dock.",
+       "feedback": "Wrong. The document decides the destination."
+      },
+      {
+       "text": "I compare the code with the document and find the dock for 1012.",
+       "feedback": "Right. Similar codes are read digit by digit."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -4907,6 +5960,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Zayıf gerekçe",
+    "info": "Ezik 4 konserve için gerekçeye “sorunlu” yazdın, henüz göndermedin.",
+    "question": "Nasıl düzeltirsin?",
+    "options": [
+     {
+      "text": "“4 konserve ezik, sızıntı yok, lot K-2, iade öneriyorum.”",
+      "feedback": "Doğru. Ne gördüğün, ne kadar olduğu ve önerin açık."
+     },
+     {
+      "text": "“Çok sorunlu, acil!!!”",
+      "feedback": "Yanlış. Aciliyet var ama bilgi yok."
+     },
+     {
+      "text": "Olduğu gibi gönderirim.",
+      "feedback": "Yanlış. Yönetici ne olduğunu bilemez, talep geri döner."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Weak reason",
+     "info": "For 4 dented tins you wrote “problem” as the reason and have not sent it yet.",
+     "question": "How do you improve it?",
+     "options": [
+      {
+       "text": "“4 tins dented, no leak, batch K-2, I suggest a return.”",
+       "feedback": "Right. What you saw, how many and your suggestion are clear."
+      },
+      {
+       "text": "“Big problem, urgent!!!”",
+       "feedback": "Wrong. It is urgent but says nothing."
+      },
+      {
+       "text": "I send it as it is.",
+       "feedback": "Wrong. The manager cannot tell what happened and it comes back."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İşlem türü",
+    "info": "Rafta 6 süt var, STT yarın doluyor. Ambalajlar sağlam.",
+    "question": "Hangi işlem türünü seçersin?",
+    "options": [
+     {
+      "text": "Stok farkı.",
+      "feedback": "Yanlış. Sayımda fark yok."
+     },
+     {
+      "text": "SKT kontrolü.",
+      "feedback": "Doğru. Asıl neden yaklaşan tarihtir."
+     },
+     {
+      "text": "RKS blokajı.",
+      "feedback": "Yanlış. Üründe blokaj uyarısı yok."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Type of request",
+     "info": "There are 6 milks on the shelf and the use-by date is tomorrow. The packs are intact.",
+     "question": "Which type of request do you choose?",
+     "options": [
+      {
+       "text": "Stock difference.",
+       "feedback": "Wrong. The count shows no difference."
+      },
+      {
+       "text": "Expiry check.",
+       "feedback": "Right. The real reason is the approaching date."
+      },
+      {
+       "text": "RKS block.",
+       "feedback": "Wrong. There is no block on the product."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kanıt seçimi",
+    "info": "Reçel kavanozunun kapağı gevşek. Tek fotoğraf ekleyebiliyorsun.",
+    "question": "Hangi fotoğrafı eklersin?",
+    "options": [
+     {
+      "text": "Bütün reyonun uzaktan fotoğrafını.",
+      "feedback": "Yanlış. Sorun görünmez."
+     },
+     {
+      "text": "Sağlam bir kavanozu.",
+      "feedback": "Yanlış. Fotoğraf talebi desteklemez."
+     },
+     {
+      "text": "Kapağı ve lotu aynı karede gösteren yakın çekimi.",
+      "feedback": "Doğru. Sorunu ve hangi ürün olduğunu birlikte kanıtlar."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Choosing evidence",
+     "info": "The lid of a jam jar is loose. You can add one photo.",
+     "question": "Which photo do you add?",
+     "options": [
+      {
+       "text": "The whole department from a distance.",
+       "feedback": "Wrong. The problem cannot be seen."
+      },
+      {
+       "text": "A jar without a problem.",
+       "feedback": "Wrong. The photo does not support the request."
+      },
+      {
+       "text": "A close-up with the lid and the batch in one picture.",
+       "feedback": "Right. It proves both the problem and which product it is."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Gönderilmiş hata",
+    "info": "Talebi gönderdikten sonra 5 yerine 15 yazdığını fark ettin.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Yöneticime hemen bildirir, doğru adedi nedeniyle kayda eklerim.",
+      "feedback": "Doğru. Düzeltme iz bırakır ve karar doğru adetle verilir."
+     },
+     {
+      "text": "Kimse fark etmez derim.",
+      "feedback": "Yanlış. 15 adetlik yanlış bir karar çıkar."
+     },
+     {
+      "text": "10 adetlik ters bir talep açarım.",
+      "feedback": "Yanlış. İki yanlış kayıt oluşur."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Mistake after sending",
+     "info": "After sending a request you notice that you wrote 15 instead of 5.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I tell my manager at once and add the right quantity and the reason to the record.",
+       "feedback": "Right. The correction leaves a trace and the decision uses the right quantity."
+      },
+      {
+       "text": "Nobody will notice.",
+       "feedback": "Wrong. A wrong decision for 15 items would follow."
+      },
+      {
+       "text": "I open an opposite request for 10 items.",
+       "feedback": "Wrong. That makes two wrong records."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -5513,6 +6722,162 @@
       {
        "text": "I open a new return for 2 items.",
        "feedback": "Wrong. No record is opened for a product that does not exist."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bağlantı koptu",
+    "info": "“Kaydet”e bastın, bağlantı gitti ve başarı mesajı gelmedi.",
+    "question": "Sonra ne yaparsın?",
+    "options": [
+     {
+      "text": "Hemen üç kez daha basarım.",
+      "feedback": "Yanlış. Aynı ürün için birden çok kayıt oluşabilir."
+     },
+     {
+      "text": "Bağlantı gelince geçmişe bakar, kayıt yoksa yeniden girerim.",
+      "feedback": "Doğru. Mesaj yoksa kayıttan emin olunmaz; önce kontrol edilir."
+     },
+     {
+      "text": "Gitmiştir der, ayrılırım.",
+      "feedback": "Yanlış. Ürün kayıtsız kalabilir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Connection lost",
+     "info": "You pressed “Save”, the connection dropped and no success message appeared.",
+     "question": "What do you do next?",
+     "options": [
+      {
+       "text": "I press it three more times at once.",
+       "feedback": "Wrong. That may create several records for one product."
+      },
+      {
+       "text": "When the connection is back I check the history and enter it again only if it is missing.",
+       "feedback": "Right. Without the message you cannot be sure; check first."
+      },
+      {
+       "text": "It must have been sent; I leave.",
+       "feedback": "Wrong. The product may be left without a record."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Müşteri sorusu",
+    "info": "Müşteri geçen hafta kaldırılan peynirin neden rafta olmadığını soruyor.",
+    "question": "Bilgiyi nereden bulursun?",
+    "options": [
+     {
+      "text": "Tahminimi söylerim.",
+      "feedback": "Yanlış. Yanlış bilgi güveni sarsar."
+     },
+     {
+      "text": "Yeni bir kayıt açarım.",
+      "feedback": "Yanlış. Soru eski kararla ilgili."
+     },
+     {
+      "text": "Geçmişte ürün adı ve tarihle arar, kararı okurum.",
+      "feedback": "Doğru. Geçmiş neyin, ne zaman, neden yapıldığını gösterir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Customer’s question",
+     "info": "A customer asks why a cheese removed last week is not on the shelf.",
+     "question": "Where do you find out?",
+     "options": [
+      {
+       "text": "I tell them my guess.",
+       "feedback": "Wrong. Wrong information damages trust."
+      },
+      {
+       "text": "I open a new record.",
+       "feedback": "Wrong. The question is about an earlier decision."
+      },
+      {
+       "text": "I search the history by product and date and read the decision.",
+       "feedback": "Right. The history shows what was done, when and why."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İki kayıt",
+    "info": "Geçmişte aynı ürün, aynı lot ve aynı saat için 6 adetlik iki kayıt görüyorsun. Rafta 6 ürün vardı.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Yinelenen kaydı numarasıyla yöneticime bildiririm.",
+      "feedback": "Doğru. Düzeltilmezse adet 12 görünür."
+     },
+     {
+      "text": "İkisini de bırakırım.",
+      "feedback": "Yanlış. İşlem iki kez uygulanabilir."
+     },
+     {
+      "text": "Üçüncü bir kayıtla açıklarım.",
+      "feedback": "Yanlış. Karışıklık büyür."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Two records",
+     "info": "The history shows two records of 6 items for the same product, batch and time. There were 6 on the shelf.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I report the duplicate to my manager with its number.",
+       "feedback": "Right. Left alone, the quantity looks like 12."
+      },
+      {
+       "text": "I leave both.",
+       "feedback": "Wrong. The action may be carried out twice."
+      },
+      {
+       "text": "I explain it in a third record.",
+       "feedback": "Wrong. That adds to the confusion."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Lot arama",
+    "info": "Üretici lot P-31 hakkında bilgi istiyor. Aynı üründen üç farklı lot sattınız.",
+    "question": "Nasıl ararsın?",
+    "options": [
+     {
+      "text": "Yalnızca ürün adıyla.",
+      "feedback": "Yanlış. Üç lotun sonucu karışır."
+     },
+     {
+      "text": "Lot numarasıyla: kaç geldi, kaç satıldı, kaç kaldı.",
+      "feedback": "Doğru. Lot, ürünün izini tek başına ayırır."
+     },
+     {
+      "text": "Reyonu sayar, toplamı veririm.",
+      "feedback": "Yanlış. Sayım hangi lotun satıldığını göstermez."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Searching a batch",
+     "info": "The producer asks about batch P-31. You have sold three batches of that product.",
+     "question": "How do you search?",
+     "options": [
+      {
+       "text": "By product name only.",
+       "feedback": "Wrong. The results of three batches get mixed."
+      },
+      {
+       "text": "By batch number: how many arrived, were sold and are left.",
+       "feedback": "Right. The batch separates this product’s trail from the others."
+      },
+      {
+       "text": "I count the shelf and give the total.",
+       "feedback": "Wrong. A count does not show which batch was sold."
       }
      ]
     }
@@ -6160,6 +7525,162 @@
       {
        "text": "I hide the device.",
        "feedback": "Wrong. A shared device must not stop the team’s work."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Şifre isteği",
+    "info": "Kendini teknik destek diye tanıtan biri telefonda şifreni istiyor.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Verir, sonra değiştiririm.",
+      "feedback": "Yanlış. O arada hesabınla işlem yapılabilir."
+     },
+     {
+      "text": "Arkadaşımın şifresini veririm.",
+      "feedback": "Yanlış. Başka bir hesabı tehlikeye atarsın."
+     },
+     {
+      "text": "Şifremi vermem, görüşmeyi yöneticime bildiririm.",
+      "feedback": "Doğru. Gerçek destek ekibi şifreni istemez."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Password request",
+     "info": "Someone on the phone says they are technical support and asks for your password.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I give it and change it later.",
+       "feedback": "Wrong. Your account could be used in the meantime."
+      },
+      {
+       "text": "I give a colleague’s password.",
+       "feedback": "Wrong. You put another account at risk."
+      },
+      {
+       "text": "I refuse and report the call to my manager.",
+       "feedback": "Right. Real support never needs your password."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Gerekçede kişisel bilgi",
+    "info": "Müşterinin iade ettiği ürün için gerekçe yazıyorsun. Müşteri telefon numarasını söyledi.",
+    "question": "Gerekçeye ne yazarsın?",
+    "options": [
+     {
+      "text": "Yalnızca ürünü, lotu ve sorunu.",
+      "feedback": "Doğru. Karar için telefon gerekmez; gereksiz kişisel veri yazılmaz."
+     },
+     {
+      "text": "Adını ve telefonunu da.",
+      "feedback": "Yanlış. Herkesin gördüğü kayda kişisel veri girmiş olur."
+     },
+     {
+      "text": "Telefonunu ekip grubuna atarım.",
+      "feedback": "Yanlış. Veri izinsiz paylaşılmış olur."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Personal data in a reason",
+     "info": "You are writing the reason for a product a customer brought back. The customer told you their phone number.",
+     "question": "What do you write?",
+     "options": [
+      {
+       "text": "Only the product, the batch and the problem.",
+       "feedback": "Right. The decision does not need the phone number; leave out needless personal data."
+      },
+      {
+       "text": "Their name and number too.",
+       "feedback": "Wrong. Personal data would end up in a record that others can see."
+      },
+      {
+       "text": "I post the number in the team group.",
+       "feedback": "Wrong. That shares the data without permission."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Tanımadığın kayıt",
+    "info": "Geçmişinde, izinli olduğun gün senin adınla açılmış bir talep var.",
+    "question": "İlk adımın ne?",
+    "options": [
+     {
+      "text": "Önemsemem, talep doğru görünüyor.",
+      "feedback": "Yanlış. Hesap başkasının elinde kalabilir."
+     },
+     {
+      "text": "Şifremi değiştirir, kaydı ve saati yöneticime bildiririm.",
+      "feedback": "Doğru. Hesabını başkası kullanmış olabilir."
+     },
+     {
+      "text": "Talebi silmeye çalışırım.",
+      "feedback": "Yanlış. Olayın izi kaybolur."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Unknown record",
+     "info": "Your history shows a request opened in your name on a day you were off.",
+     "question": "What is your first step?",
+     "options": [
+      {
+       "text": "I ignore it; the request looks right.",
+       "feedback": "Wrong. Someone may still have your account."
+      },
+      {
+       "text": "I change my password and report the record and time to my manager.",
+       "feedback": "Right. Someone else may have used your account."
+      },
+      {
+       "text": "I try to delete the request.",
+       "feedback": "Wrong. The trace of the incident would be lost."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kısa mola",
+    "info": "Ortak bilgisayarda işin yarım kaldı, iki dakikalığına reyona çağrıldın.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Ekranı açık bırakırım, kısa sürer.",
+      "feedback": "Yanlış. Senin adınla kayıt açılabilir."
+     },
+     {
+      "text": "Yan masaya bakmasını söylerim.",
+      "feedback": "Yanlış. Hesap yine senin adınla açıktır."
+     },
+     {
+      "text": "Ekranı kilitler, sonra giderim.",
+      "feedback": "Doğru. İki dakika başkasının işlem yapmasına yeter."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Short break",
+     "info": "Your work on the shared computer is half done and you are called to the shop floor for two minutes.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I leave it open; it will not take long.",
+       "feedback": "Wrong. A record could be opened in your name."
+      },
+      {
+       "text": "I ask the next desk to watch it.",
+       "feedback": "Wrong. The account is still open in your name."
+      },
+      {
+       "text": "I lock the screen and then go.",
+       "feedback": "Right. Two minutes are enough for someone else to act."
       }
      ]
     }
@@ -6812,6 +8333,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Vakumu bozuk sucuk",
+    "info": "Paketin vakumu açılmış, tarihi iyi · Lot S-5 · 3 adet.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Satıştan ayırır, lot ve fotoğrafla bildiririm.",
+      "feedback": "Doğru. Vakum bozulunca tarih tek başına güvence olmaz."
+     },
+     {
+      "text": "Tarihi iyi, rafta bırakırım.",
+      "feedback": "Yanlış. Açılan paket havayla temas etmiştir."
+     },
+     {
+      "text": "Paketi bantlarım.",
+      "feedback": "Yanlış. Sorun gizlenir, ürün düzelmez."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Broken vacuum",
+     "info": "The vacuum of a sausage pack is gone; the date is fine · batch S-5 · 3 items.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I take them off sale and report them with batch and photo.",
+       "feedback": "Right. Once the vacuum is broken the date alone is no guarantee."
+      },
+      {
+       "text": "The date is fine, so they stay.",
+       "feedback": "Wrong. The opened pack has been in contact with air."
+      },
+      {
+       "text": "I tape the pack.",
+       "feedback": "Wrong. That hides the problem and repairs nothing."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kırık kavanoz",
+    "info": "Rafta bir turşu kavanozu kırılmış, yanındaki 5 paketin üstüne akmış.",
+    "question": "Nereden başlarsın?",
+    "options": [
+     {
+      "text": "Yalnızca kavanozu atarım.",
+      "feedback": "Yanlış. Islanan paketlerde cam veya sıvı kalabilir."
+     },
+     {
+      "text": "Alanı güvene alır, kırığı ve ıslanan ürünleri ayırıp sayarım.",
+      "feedback": "Doğru. Önce kişi güvenliği, sonra bulaşan ürünler gelir."
+     },
+     {
+      "text": "Üstünü kapatıp sonra dönerim.",
+      "feedback": "Yanlış. Müşteri yaralanabilir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Broken jar",
+     "info": "A pickle jar broke on the shelf and leaked onto 5 packs beside it.",
+     "question": "Where do you start?",
+     "options": [
+      {
+       "text": "I throw away only the jar.",
+       "feedback": "Wrong. Glass or liquid may be left on the wet packs."
+      },
+      {
+       "text": "I make the area safe, then separate and count the broken jar and the wet packs.",
+       "feedback": "Right. People’s safety comes first, then the affected products."
+      },
+      {
+       "text": "I cover it and come back later.",
+       "feedback": "Wrong. A customer could be hurt."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Buzlanmış ürün",
+    "info": "Dondurulmuş bezelye paketlerinde kalın buz var, paketler blok hâlinde yapışmış.",
+    "question": "Bu ne düşündürür?",
+    "options": [
+     {
+      "text": "Donmuş ürün için normaldir.",
+      "feedback": "Yanlış. Serbest taneler tek blok olduysa sorun vardır."
+     },
+     {
+      "text": "Vurarak taneleri ayırırım.",
+      "feedback": "Yanlış. Belirti kaybolur, risk kalır."
+     },
+     {
+      "text": "Ürün çözülüp yeniden donmuş olabilir; ayırır, dolabı kontrol ettiririm.",
+      "feedback": "Doğru. Blok hâlinde buz, sıcaklık dalgalanmasının belirtisidir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Iced-up product",
+     "info": "Packs of frozen peas are covered in thick ice and frozen into one block.",
+     "question": "What does this suggest?",
+     "options": [
+      {
+       "text": "That is normal for frozen food.",
+       "feedback": "Wrong. When loose peas become one block there is a problem."
+      },
+      {
+       "text": "I knock the peas loose.",
+       "feedback": "Wrong. The sign disappears but the risk stays."
+      },
+      {
+       "text": "They may have thawed and refrozen; I separate them and have the freezer checked.",
+       "feedback": "Right. A solid block points to changes in temperature."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Tekrar eden bulgu",
+    "info": "Aynı markanın kapağı bu ay üçüncü kez gevşek çıktı, lotlar farklı.",
+    "question": "Bildirimine ne eklersin?",
+    "options": [
+     {
+      "text": "Bunun üçüncü olduğunu, tarihleri ve lotları.",
+      "feedback": "Doğru. Tekrar, sorunun üreticiden gelebileceğini gösterir."
+     },
+     {
+      "text": "Yalnızca bugünkü ürünü.",
+      "feedback": "Yanlış. Sorunun sürdüğü görünmez."
+     },
+     {
+      "text": "Hiçbir şey, artık alıştık.",
+      "feedback": "Yanlış. Tekrar eden sorun çözülmez."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Repeated finding",
+     "info": "The lid of the same brand is loose for the third time this month, in different batches.",
+     "question": "What do you add to the report?",
+     "options": [
+      {
+       "text": "That it is the third time, with dates and batches.",
+       "feedback": "Right. Repetition suggests that the problem comes from the producer."
+      },
+      {
+       "text": "Only today’s product.",
+       "feedback": "Wrong. Nobody sees that the problem continues."
+      },
+      {
+       "text": "Nothing, we are used to it.",
+       "feedback": "Wrong. A repeated problem never gets solved."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -7378,7 +9055,7 @@
   ],
   "simulation": [
    {
-    "item": "1. ürün: Süt 1 L",
+    "item": "Süt 1 L",
     "info": "Lot MU-001 · 6 adet · SKT’ye 2 gün.",
     "question": "Barkodu okuttun, ürün doğru. Sıradaki adım?",
     "options": [
@@ -7397,7 +9074,7 @@
     ],
     "answer": 1,
     "en": {
-     "item": "Product 1: Milk 1 L",
+     "item": "Milk 1 L",
      "info": "Batch MU-001 · 6 items · 2 days until expiry.",
      "question": "You scanned it and the product is right. What is next?",
      "options": [
@@ -7417,7 +9094,7 @@
     }
    },
    {
-    "item": "2. ürün: Konserve",
+    "item": "Konserve",
     "info": "Kenarı ezik, sızıntı yok · 3 adet.",
     "question": "Hangi işlem türü uygun?",
     "options": [
@@ -7436,7 +9113,7 @@
     ],
     "answer": 1,
     "en": {
-     "item": "Product 2: Tin",
+     "item": "Tin",
      "info": "Dented edge, no leak · 3 items.",
      "question": "Which task fits?",
      "options": [
@@ -7456,7 +9133,7 @@
     }
    },
    {
-    "item": "3. ürün: Deterjan 4 L",
+    "item": "Deterjan 4 L",
     "info": "RKS blokaj uyarısı · 2 adet.",
     "question": "Ne yaparsın?",
     "options": [
@@ -7475,7 +9152,7 @@
     ],
     "answer": 0,
     "en": {
-     "item": "Product 3: Detergent 4 L",
+     "item": "Detergent 4 L",
      "info": "RKS block warning · 2 items.",
      "question": "What do you do?",
      "options": [
@@ -7495,7 +9172,7 @@
     }
    },
    {
-    "item": "4. ürün: Kahve 250 g",
+    "item": "Kahve 250 g",
     "info": "Sistem 10 · ilk sayım 8.",
     "question": "Sıradaki adım?",
     "options": [
@@ -7514,7 +9191,7 @@
     ],
     "answer": 1,
     "en": {
-     "item": "Product 4: Coffee 250 g",
+     "item": "Coffee 250 g",
      "info": "System 10 · first count 8.",
      "question": "What is the next step?",
      "options": [
@@ -7529,6 +9206,123 @@
       {
        "text": "I have the system changed to 8.",
        "feedback": "Wrong. A stock correction needs approval and the authorised system."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yoğurt 1 kg",
+    "info": "Ekranda “Yoğurt 500 g” açıldı, elindeki ürün 1 kg · 4 adet.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "500 g kaydına 8 yazarım.",
+      "feedback": "Yanlış. Var olmayan ürünler kaydedilir."
+     },
+     {
+      "text": "Başka paketi dener, sürerse uyuşmazlığı bildiririm.",
+      "feedback": "Doğru. Gramaj farkı başka ürün demektir."
+     },
+     {
+      "text": "Kaydı 1 kg gibi kullanırım.",
+      "feedback": "Yanlış. Stok yanlış üründe değişir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Yoghurt 1 kg",
+     "info": "The screen shows “Yoghurt 500 g”, the product in your hand is 1 kg · 4 items.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I write 8 in the 500 g record.",
+       "feedback": "Wrong. Products that do not exist would be recorded."
+      },
+      {
+       "text": "I try another pack and report the mismatch if it continues.",
+       "feedback": "Right. A different size is a different product."
+      },
+      {
+       "text": "I use the record as if it were 1 kg.",
+       "feedback": "Wrong. The stock of the wrong product changes."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Gelen koli",
+    "info": "Belge: 6 koli, Mağaza A · Etiketler doğru · 1 koli ezik.",
+    "question": "Teslimi nasıl kaydedersin?",
+    "options": [
+     {
+      "text": "6 koli tamam yazarım.",
+      "feedback": "Yanlış. Hasar senin mağazanda olmuş görünür."
+     },
+     {
+      "text": "Sevkiyatın tamamını geri çeviririm.",
+      "feedback": "Yanlış. Sağlam 5 koli boşuna bekler."
+     },
+     {
+      "text": "5 sağlam, 1 hasarlı; hasarlıyı ayırır, fotoğraf eklerim.",
+      "feedback": "Doğru. Adet ve hasar teslim anında ayrı yazılır."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Arriving cases",
+     "info": "Document: 6 cases, Store A · labels are right · 1 case is crushed.",
+     "question": "How do you record the delivery?",
+     "options": [
+      {
+       "text": "I write 6 cases, all fine.",
+       "feedback": "Wrong. The damage would seem to have happened in your store."
+      },
+      {
+       "text": "I refuse the whole delivery.",
+       "feedback": "Wrong. 5 sound cases would wait for nothing."
+      },
+      {
+       "text": "5 intact, 1 damaged; I set it apart and add a photo.",
+       "feedback": "Right. Quantity and damage are recorded separately on delivery."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Eksik talep",
+    "info": "Formda ürün, tarih ve miktar var; lot ve gerekçe boş.",
+    "question": "Göndermeden önce ne yaparsın?",
+    "options": [
+     {
+      "text": "Lotu üründen okur, kısa gerekçe yazarım.",
+      "feedback": "Doğru. Karar için ikisi de gerekir."
+     },
+     {
+      "text": "Yönetici tamamlar der, gönderirim.",
+      "feedback": "Yanlış. Talep geri döner, ürün bekler."
+     },
+     {
+      "text": "Lota “yok” yazarım.",
+      "feedback": "Yanlış. Lot pakette yazıyor; okunması gerekir."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Incomplete request",
+     "info": "The form has product, date and quantity; batch and reason are empty.",
+     "question": "What do you do before sending?",
+     "options": [
+      {
+       "text": "I read the batch on the product and write a short reason.",
+       "feedback": "Right. Both are needed for a decision."
+      },
+      {
+       "text": "I send it; the manager will complete it.",
+       "feedback": "Wrong. It comes back and the product waits."
+      },
+      {
+       "text": "I write “none” as the batch.",
+       "feedback": "Wrong. It is printed on the pack and has to be read."
       }
      ]
     }
@@ -7568,6 +9362,45 @@
       {
        "text": "I open the same request again.",
        "feedback": "Wrong. A duplicate request causes confusion."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Vardiya sonu",
+    "info": "Bütün kayıtlar tamam. Ortak terminal hâlâ senin hesabınla açık.",
+    "question": "Son adım ne?",
+    "options": [
+     {
+      "text": "Arkadaşım devam etsin diye açık bırakırım.",
+      "feedback": "Yanlış. Onun işlemleri senin adına görünür."
+     },
+     {
+      "text": "Oturumu kapatır, sonra terminali bırakırım.",
+      "feedback": "Doğru. Sonraki kayıtlar senin adınla açılmaz."
+     },
+     {
+      "text": "Yalnızca ekranı karartırım.",
+      "feedback": "Yanlış. Oturum açık kalır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "End of the shift",
+     "info": "All records are complete. The shared terminal is still signed in with your account.",
+     "question": "What is the last step?",
+     "options": [
+      {
+       "text": "I leave it open so that my colleague can go on.",
+       "feedback": "Wrong. Their work would appear in your name."
+      },
+      {
+       "text": "I sign out and then hand over the terminal.",
+       "feedback": "Right. Later records will not carry your name."
+      },
+      {
+       "text": "I only dim the screen.",
+       "feedback": "Wrong. The session stays open."
       }
      ]
     }
@@ -8215,6 +10048,162 @@
       {
        "text": "I leave it until after the meeting.",
        "feedback": "Wrong. 20 minutes are enough for the four riskiest tasks."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İzin öncesi",
+    "info": "Yarın üç gün izne çıkıyorsun. Günde ortalama 8 talep geliyor.",
+    "question": "Nasıl hazırlanırsın?",
+    "options": [
+     {
+      "text": "Vekile şifremi bırakırım.",
+      "feedback": "Yanlış. Kararlar senin adına görünür."
+     },
+     {
+      "text": "Talepler dönüşümü bekler.",
+      "feedback": "Yanlış. Üç günde riskli ürünün tarihi dolabilir."
+     },
+     {
+      "text": "Vekili kendi hesabıyla yetkilendirtir, hangi kararları vereceğini yazarım.",
+      "feedback": "Doğru. Kararlar sürer ve kimin verdiği görünür."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Before your leave",
+     "info": "You are off for three days from tomorrow. About 8 requests arrive each day.",
+     "question": "How do you prepare?",
+     "options": [
+      {
+       "text": "I leave my password with the deputy.",
+       "feedback": "Wrong. The decisions would appear in your name."
+      },
+      {
+       "text": "The requests wait until I return.",
+       "feedback": "Wrong. In three days a risky product may expire."
+      },
+      {
+       "text": "I have a deputy authorised with their own account and write down which decisions they take.",
+       "feedback": "Right. Decisions go on and it is clear who made them."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İki şube",
+    "info": "A şubesi 4, B şubesi 19 SKT riski gösteriyor. A haftada bir, B her gün kontrol ediyor.",
+    "question": "Ne sonuç çıkarırsın?",
+    "options": [
+     {
+      "text": "Önce ikisine aynı kontrol sıklığını koyar, sonra karşılaştırırım.",
+      "feedback": "Doğru. Standart farklıysa sayılar karşılaştırılamaz."
+     },
+     {
+      "text": "A şubesi daha iyi çalışıyor.",
+      "feedback": "Yanlış. Az bakıldığı için az risk bulunmuş olabilir."
+     },
+     {
+      "text": "B şubesinden az kayıt açmasını isterim.",
+      "feedback": "Yanlış. Risk azalmaz, yalnızca görünmez olur."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Two branches",
+     "info": "Branch A shows 4 expiry risks, branch B 19. A checks once a week, B every day.",
+     "question": "What do you conclude?",
+     "options": [
+      {
+       "text": "I first give both the same checking frequency and then compare.",
+       "feedback": "Right. With different standards the numbers cannot be compared."
+      },
+      {
+       "text": "Branch A works better.",
+       "feedback": "Wrong. It may have found fewer risks because it looks less often."
+      },
+      {
+       "text": "I ask branch B to open fewer records.",
+       "feedback": "Wrong. The risk stays; it only becomes invisible."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Uygulanmayan karar",
+    "info": "Dün “satıştan ayır” kararı verdiğin 6 salam bugün hâlâ rafta.",
+    "question": "İlk adımın ne?",
+    "options": [
+     {
+      "text": "Aynı kararı yeniden yazarım.",
+      "feedback": "Yanlış. İlki görülmediyse ikincisi de görülmeyebilir."
+     },
+     {
+      "text": "Ürünü hemen ayırtır, kararın neden görülmediğini sorarım.",
+      "feedback": "Doğru. Önce risk kalkar, sonra aksayan adım bulunur."
+     },
+     {
+      "text": "Haftalık toplantıda konuşurum.",
+      "feedback": "Yanlış. Ürün bu arada satılır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Decision not carried out",
+     "info": "Yesterday you decided to take 6 salamis off sale. Today they are still on the shelf.",
+     "question": "What is your first step?",
+     "options": [
+      {
+       "text": "I write the same decision again.",
+       "feedback": "Wrong. If the first was not seen, the second may not be either."
+      },
+      {
+       "text": "I have them removed at once and ask why the decision was not seen.",
+       "feedback": "Right. First the risk goes, then the weak step is found."
+      },
+      {
+       "text": "I raise it at the weekly meeting.",
+       "feedback": "Wrong. They would be sold in the meantime."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yetki isteği",
+    "info": "Deneyimli bir personel, “işim hızlansın” diye onay yetkisi istiyor.",
+    "question": "Kararın ne?",
+    "options": [
+     {
+      "text": "Deneyimli, hemen veririm.",
+      "feedback": "Yanlış. Kendi talebini kendi onaylayabilir."
+     },
+     {
+      "text": "Kendi hesabımı kullanmasını söylerim.",
+      "feedback": "Yanlış. Kimin karar verdiği bilinemez."
+     },
+     {
+      "text": "Görevi onay gerektirmiyorsa yetki vermem, beklemenin nedenini çözerim.",
+      "feedback": "Doğru. Yetki kıdeme değil göreve göre verilir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Request for access",
+     "info": "An experienced staff member asks for approval rights “to work faster”.",
+     "question": "What do you decide?",
+     "options": [
+      {
+       "text": "They are experienced, so I grant it.",
+       "feedback": "Wrong. They could approve their own requests."
+      },
+      {
+       "text": "I tell them to use my account.",
+       "feedback": "Wrong. Nobody could tell who decided."
+      },
+      {
+       "text": "If the job does not need approval I refuse and solve the cause of the waiting.",
+       "feedback": "Right. Access follows the job, not seniority."
       }
      ]
     }
@@ -8867,6 +10856,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Bulunamayan ürün",
+    "info": "Kayıtta 5 adet bal var, ayrı alanda ve rafta hiç bulamadın.",
+    "question": "Denetime ne yazarsın?",
+    "options": [
+     {
+      "text": "“5 adet bulunamadı” diye bulgu yazar, nereye gittiğini araştırırım.",
+      "feedback": "Doğru. Bulunamayan ürün de bulgudur."
+     },
+     {
+      "text": "Kaydı denetimden çıkarırım.",
+      "feedback": "Yanlış. En önemli bulgu gizlenmiş olur."
+     },
+     {
+      "text": "Satılmıştır diye tamam yazarım.",
+      "feedback": "Yanlış. Kanıtsız varsayım denetim sonucu olamaz."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Product not found",
+     "info": "A record shows 5 jars of honey, but you find none in the separate area or on the shelf.",
+     "question": "What do you write in the audit?",
+     "options": [
+      {
+       "text": "I write “5 items not found” as a finding and trace where they went.",
+       "feedback": "Right. A product that cannot be found is a finding too."
+      },
+      {
+       "text": "I leave the record out of the audit.",
+       "feedback": "Wrong. That hides the most important finding."
+      },
+      {
+       "text": "They were probably sold, so I write “fine”.",
+       "feedback": "Wrong. An unproven assumption is not an audit result."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Aynı dakika",
+    "info": "Bir personelin 14 kaydı aynı dakikada açılmış. Reyonlar birbirinden uzak.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Hızlı çalıştığı için överim.",
+      "feedback": "Yanlış. Ürünlere bakılmamış olabilir."
+     },
+     {
+      "text": "Uyarı işareti sayar, kayıtlardan birkaçını rafta doğrularım.",
+      "feedback": "Doğru. Zaman uyuşmazlığı, kontrolün masadan yapıldığını düşündürür."
+     },
+     {
+      "text": "Doğrulamadan ceza yazarım.",
+      "feedback": "Yanlış. İşaret kanıt değildir; önce doğrulanır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Same minute",
+     "info": "14 records of one staff member were opened within the same minute. The departments are far apart.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I praise the fast work.",
+       "feedback": "Wrong. The products may never have been looked at."
+      },
+      {
+       "text": "I treat it as a warning sign and check some of the records on the shelf.",
+       "feedback": "Right. The timing suggests that the checks were not done at the shelf."
+      },
+      {
+       "text": "I issue a penalty without checking.",
+       "feedback": "Wrong. A sign is not proof; verify first."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bulanık fotoğraf",
+    "info": "Hasar talebinde fotoğraf bulanık; ürün ve lot seçilmiyor.",
+    "question": "Nasıl yanıtlarsın?",
+    "options": [
+     {
+      "text": "“Tekrar çekin” derim.",
+      "feedback": "Yanlış. Ne isteneceği belli değil, yine eksik gelebilir."
+     },
+     {
+      "text": "Fotoğraf var, onaylarım.",
+      "feedback": "Yanlış. Kanıt hangi ürün olduğunu göstermiyor."
+     },
+     {
+      "text": "“Hasarlı yeri ve lotu aynı karede, yakından çekin” derim.",
+      "feedback": "Doğru. Neyin eksik olduğu açık; tek seferde tamamlanır."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Blurred photo",
+     "info": "The photo in a damage request is blurred; product and batch cannot be seen.",
+     "question": "How do you answer?",
+     "options": [
+      {
+       "text": "I write “take it again”.",
+       "feedback": "Wrong. It is not clear what you need, so it may be incomplete again."
+      },
+      {
+       "text": "There is a photo, so I approve.",
+       "feedback": "Wrong. The evidence does not show which product it is."
+      },
+      {
+       "text": "I ask for a close-up with the damage and the batch in one picture.",
+       "feedback": "Right. It is clear what is missing, so once is enough."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Hata grupları",
+    "info": "20 hatalı kaydın 13’ünde birim yanlış, 4’ünde lot yok, 3’ünde tarih ters.",
+    "question": "Önce neyi ele alırsın?",
+    "options": [
+     {
+      "text": "Birim hatasını; nedenini bulur, önlemden sonra yeniden ölçerim.",
+      "feedback": "Doğru. Hataların yüzde 65’i tek nedenden geliyor."
+     },
+     {
+      "text": "Tarih hatasını, çünkü en az o var.",
+      "feedback": "Yanlış. Sonuç üzerinde en küçük etkiyi yaratır."
+     },
+     {
+      "text": "Herkese genel uyarı gönderirim.",
+      "feedback": "Yanlış. Neden bulunmadığı için hata sürer."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Groups of errors",
+     "info": "Of 20 faulty records, 13 have the wrong unit, 4 no batch and 3 a wrong date format.",
+     "question": "What do you deal with first?",
+     "options": [
+      {
+       "text": "The unit errors; I find the cause and measure again after the measure.",
+       "feedback": "Right. One type makes up 65 percent of the errors."
+      },
+      {
+       "text": "The date errors, because there are fewest.",
+       "feedback": "Wrong. That would change the result least."
+      },
+      {
+       "text": "I send everyone a general warning.",
+       "feedback": "Wrong. The cause is not found, so the errors continue."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -9475,6 +11620,162 @@
       {
        "text": "All at the same time",
        "feedback": "Not practical. Without an order the team starts anywhere."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Risk hesabı",
+    "info": "Yoğurt: 50 adet · 4 gün kaldı · günde 9 satılıyor.",
+    "question": "Kaç adet risk altında?",
+    "options": [
+     {
+      "text": "36 adet.",
+      "feedback": "Yanlış. Bu, satılması beklenen miktar."
+     },
+     {
+      "text": "14 adet.",
+      "feedback": "Doğru. 50 − (4 × 9) = 14; önlem bu miktar için planlanır."
+     },
+     {
+      "text": "50 adet.",
+      "feedback": "Yanlış. Satılacak 36 adet hesaba katılmamış."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Risk calculation",
+     "info": "Yoghurt: 50 items · 4 days left · 9 sold per day.",
+     "question": "How many are at risk?",
+     "options": [
+      {
+       "text": "36 items.",
+       "feedback": "Wrong. That is what you expect to sell."
+      },
+      {
+       "text": "14 items.",
+       "feedback": "Right. 50 − (4 × 9) = 14; the measure is planned for this number."
+      },
+      {
+       "text": "50 items.",
+       "feedback": "Wrong. The 36 expected sales are left out."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Dünkü STT",
+    "info": "Tavuk: STT dün dolmuş · 4 adet. Kıyma: 2 gün kaldı · 30 adet.",
+    "question": "Nereden başlarsın?",
+    "options": [
+     {
+      "text": "Kıymadan, adet daha çok.",
+      "feedback": "Yanlış. Satışta güvensiz ürün kalır."
+     },
+     {
+      "text": "İkisini de yarın ele alırım.",
+      "feedback": "Yanlış. Geçmiş ürün bugün satılabilir."
+     },
+     {
+      "text": "Tavuğu hemen ayırtırım, sonra kıymayı planlarım.",
+      "feedback": "Doğru. Geçmiş STT’de hesap yapılmaz; önce sağlık gelir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Expired yesterday",
+     "info": "Chicken: use-by date passed yesterday · 4 items. Minced meat: 2 days left · 30 items.",
+     "question": "Where do you start?",
+     "options": [
+      {
+       "text": "With the minced meat, there is more of it.",
+       "feedback": "Wrong. An unsafe product stays on sale."
+      },
+      {
+       "text": "I deal with both tomorrow.",
+       "feedback": "Wrong. The expired product may be sold today."
+      },
+      {
+       "text": "I have the chicken removed at once and then plan for the minced meat.",
+       "feedback": "Right. With a passed use-by date there is nothing to calculate; health comes first."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kaybın dağılımı",
+    "info": "Aylık kayıp 10.000 TL. 7.400 TL’si üç üründen, kalanı 45 üründen geliyor.",
+    "question": "Önce neye bakarsın?",
+    "options": [
+     {
+      "text": "Üç ürüne: sipariş, teslimat tarihi ve dizim.",
+      "feedback": "Doğru. Kaybın yüzde 74’ü burada toplanıyor."
+     },
+     {
+      "text": "45 ürünün hepsine aynı anda.",
+      "feedback": "Yanlış. Zaman dağılır, etki küçük kalır."
+     },
+     {
+      "text": "Hiçbirine, kayıp normaldir.",
+      "feedback": "Yanlış. Tekrarlayan kaybın nedeni sürer."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Where the loss comes from",
+     "info": "The monthly loss is 10,000 TL. Three products cause 7,400 TL, another 45 cause the rest.",
+     "question": "What do you look at first?",
+     "options": [
+      {
+       "text": "The three products: ordering, delivery dates and shelf order.",
+       "feedback": "Right. 74 percent of the loss is concentrated here."
+      },
+      {
+       "text": "All 45 products at once.",
+       "feedback": "Wrong. Time is spread thin and the effect stays small."
+      },
+      {
+       "text": "Nothing; loss is normal.",
+       "feedback": "Wrong. The cause of the repeated loss remains."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Tekrar eden dolum",
+    "info": "Aynı salata her pazartesi 10 adet kalıyor. Sipariş cuma veriliyor, hafta sonu satış düşük.",
+    "question": "Önleyici kararın ne?",
+    "options": [
+     {
+      "text": "Her pazartesi ürünleri ayırtırım.",
+      "feedback": "Yanlış. Bu sonuçla ilgilenir, neden sürer."
+     },
+     {
+      "text": "Cuma siparişini hafta sonu satışına göre azaltırım.",
+      "feedback": "Doğru. Neden siparişte; düzelince kalan ürün de azalır."
+     },
+     {
+      "text": "Salatayı depoda saklatırım.",
+      "feedback": "Yanlış. Tarih depoda da ilerler."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Repeated leftovers",
+     "info": "Every Monday 10 packs of the same salad are left. The order is placed on Friday and weekend sales are low.",
+     "question": "What preventive decision do you take?",
+     "options": [
+      {
+       "text": "I have them removed every Monday.",
+       "feedback": "Wrong. That treats the result; the cause remains."
+      },
+      {
+       "text": "I cut the Friday order to match weekend sales.",
+       "feedback": "Right. The cause is the order; once it is right, less is left."
+      },
+      {
+       "text": "I have the salad kept in the stockroom.",
+       "feedback": "Wrong. The date runs on there too."
       }
      ]
     }
@@ -10089,6 +12390,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Sıfır sonucu",
+    "info": "Blokajlı lot arandı. Raf, depo ve kasa önünde hiç ürün çıkmadı.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Ürün yok, kayda gerek yok.",
+      "feedback": "Yanlış. Aranmadığı mı, bulunmadığı mı bilinmez."
+     },
+     {
+      "text": "Sistemdeki adedi yazdırırım.",
+      "feedback": "Yanlış. Kayıt gerçekte olmayan ürünü gösterir."
+     },
+     {
+      "text": "“0 adet bulundu” diye bölgeleriyle kaydettiririm.",
+      "feedback": "Doğru. Sıfır bildirimi aramanın yapıldığını kanıtlar."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Zero result",
+     "info": "A blocked batch was searched for. None was found on the shelf, in the stockroom or at the tills.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "No product, so no record is needed.",
+       "feedback": "Wrong. Nobody could tell whether it was searched for."
+      },
+      {
+       "text": "I have the system quantity written down.",
+       "feedback": "Wrong. The record would show products that are not there."
+      },
+      {
+       "text": "I have “0 items found” recorded with the areas searched.",
+       "feedback": "Right. A zero report proves that the search took place."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Blokaj yaşı",
+    "info": "Açık blokajlar: A 1 gün, B 9 gün, C 2 gün. B için birimden yanıt gelmemiş.",
+    "question": "Önce hangisini izlersin?",
+    "options": [
+     {
+      "text": "B’yi; bekleyen adımı yazar, ilgili birime hatırlatırım.",
+      "feedback": "Doğru. En eski blokaj takipte unutulmuş olabilir."
+     },
+     {
+      "text": "A’yı, en yenisi o.",
+      "feedback": "Yanlış. B’nin yanıtı beklemeye devam eder."
+     },
+     {
+      "text": "Hepsini kapatırım.",
+      "feedback": "Yanlış. Karar gelmeden blokaj kapatılamaz."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Age of blocks",
+     "info": "Open blocks: A 1 day, B 9 days, C 2 days. The unit has not answered about B.",
+     "question": "Which do you follow up first?",
+     "options": [
+      {
+       "text": "B; I write down the waiting step and remind the unit.",
+       "feedback": "Right. The oldest block may have been forgotten."
+      },
+      {
+       "text": "A, because it is the newest.",
+       "feedback": "Wrong. The answer on B would still be missing."
+      },
+      {
+       "text": "I close them all.",
+       "feedback": "Wrong. A block cannot be closed without a decision."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Adet dengesi",
+    "info": "Blokajlı lot: 30 geldi, 18 satılmıştı, 9 ayrı alanda.",
+    "question": "Sonuç ne gösterir?",
+    "options": [
+     {
+      "text": "Denge tamam, kapatırım.",
+      "feedback": "Yanlış. 3 ürün hâlâ rafta olabilir."
+     },
+     {
+      "text": "3 adet açıkta; kapatmadan önce bunları arattırırım.",
+      "feedback": "Doğru. 30 − 18 − 9 = 3 ürünün yeri bilinmiyor."
+     },
+     {
+      "text": "9 adet eksik.",
+      "feedback": "Yanlış. 9 adet bulunan miktardır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Quantity balance",
+     "info": "Blocked batch: 30 arrived, 18 had been sold, 9 are in the separate area.",
+     "question": "What does this show?",
+     "options": [
+      {
+       "text": "The balance is right, so I close it.",
+       "feedback": "Wrong. 3 items may still be on the shelf."
+      },
+      {
+       "text": "3 items are unaccounted for; I have them searched for before closing.",
+       "feedback": "Right. 30 − 18 − 9 = 3 items whose place is unknown."
+      },
+      {
+       "text": "9 items are missing.",
+       "feedback": "Wrong. 9 is the number that was found."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yazılı karar geldi",
+    "info": "Yetkili birim lot P-12 için blokajı kaldırdı. Ayrı alanda P-12 ve P-21 var.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "İkisini de rafa aldırırım.",
+      "feedback": "Yanlış. P-21 hâlâ blokajlı."
+     },
+     {
+      "text": "Sisteme bakmadan P-12’yi dizdiririm.",
+      "feedback": "Yanlış. Karar sisteme işlenmemiş olabilir."
+     },
+     {
+      "text": "Yalnızca P-12’yi, sistemde de kalktığını görünce rafa aldırırım.",
+      "feedback": "Doğru. Yazılı karar, lot ve sistem birlikte tutmalı."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Written decision",
+     "info": "The authorised unit lifted the block on batch P-12. The separate area holds P-12 and P-21.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I return both.",
+       "feedback": "Wrong. P-21 is still blocked."
+      },
+      {
+       "text": "I return P-12 without checking the system.",
+       "feedback": "Wrong. The decision may not have been entered yet."
+      },
+      {
+       "text": "I return only P-12 to the shelf, once the system shows it too.",
+       "feedback": "Right. The written decision, the batch and the system must agree."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -10700,6 +13157,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Yavaş satan ürün",
+    "info": "40 sağlam bisküvi “yavaş satıyor” diye iadeye yazılmış. İade kuralında bu neden yok.",
+    "question": "Kararın ne?",
+    "options": [
+     {
+      "text": "İadeyi reddeder, ürünü daha görünür bir rafa aldırırım.",
+      "feedback": "Doğru. Kurala uymayan iade depodan geri gelir; ürün hâlâ satılabilir."
+     },
+     {
+      "text": "Raf boşalsın diye onaylarım.",
+      "feedback": "Yanlış. Boşuna nakliye maliyeti doğar."
+     },
+     {
+      "text": "Nedeni “hasarlı” diye değiştiririm.",
+      "feedback": "Yanlış. Gerçeğe aykırı kayıt oluşur."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Slow seller",
+     "info": "40 sound biscuits were entered for return because they “sell slowly”. The return rule has no such reason.",
+     "question": "What do you decide?",
+     "options": [
+      {
+       "text": "I reject the return and move them to a more visible shelf.",
+       "feedback": "Right. A return outside the rule comes back; the product can still be sold."
+      },
+      {
+       "text": "I approve to free the shelf.",
+       "feedback": "Wrong. It costs transport for nothing."
+      },
+      {
+       "text": "I change the reason to “damaged”.",
+       "feedback": "Wrong. That makes a false record."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Nakliye hesabı",
+    "info": "Dayanıklı 5 ürün, toplam 150 TL. Ayrı araç 400 TL. İki gün sonra depoya zaten araç gidecek.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Hemen ayrı araç çağırırım.",
+      "feedback": "Yanlış. Nakliye ürün bedelinin iki katını aşar."
+     },
+     {
+      "text": "İki gün sonraki araca eklerim.",
+      "feedback": "Doğru. Ürün beklemeye uygun, ek nakliye ödenmez."
+     },
+     {
+      "text": "Ürünleri atarım.",
+      "feedback": "Yanlış. 150 TL’lik değer boşuna kaybedilir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Transport cost",
+     "info": "5 durable products worth 150 TL in total. A separate vehicle costs 400 TL. A vehicle goes to the warehouse in two days anyway.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I call a separate vehicle now.",
+       "feedback": "Wrong. Transport would cost more than twice the goods."
+      },
+      {
+       "text": "I add them to the vehicle in two days.",
+       "feedback": "Right. The product can wait and no extra transport is paid."
+      },
+      {
+       "text": "I throw them away.",
+       "feedback": "Wrong. A value of 150 TL would be lost for nothing."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kendi talebin",
+    "info": "Dün sen bir iade talebi açtın. Onay listesinde karşına çıktı.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Bilgiyi bildiğim için onaylarım.",
+      "feedback": "Yanlış. Denetimde bağımsız kontrol gösterilemez."
+     },
+     {
+      "text": "Talebi personelin adına yeniden açarım.",
+      "feedback": "Yanlış. Kaydın gerçek sahibi gizlenir."
+     },
+     {
+      "text": "Başka bir yetkilinin karar vermesini isterim.",
+      "feedback": "Doğru. Açan ve onaylayan ayrı kişiler olmalı."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Your own request",
+     "info": "You opened a return request yesterday. It now appears in your approval list.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I know the facts, so I approve.",
+       "feedback": "Wrong. No independent check could be shown in an audit."
+      },
+      {
+       "text": "I reopen it in a staff member’s name.",
+       "feedback": "Wrong. That hides who really opened it."
+      },
+      {
+       "text": "I ask another authorised person to decide.",
+       "feedback": "Right. The person who opens and the one who approves must differ."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Geciken iadeler",
+    "info": "Ayın 20 iadesinden 15’i zamanında teslim. Geciken 5’inin hepsi cuma çıkışlı.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Cuma çıkışını başka güne aldırır, oranı yeniden ölçerim.",
+      "feedback": "Doğru. Oran yüzde 75 ve gecikmelerin ortak nedeni belli."
+     },
+     {
+      "text": "Oran iyi der, geçerim.",
+      "feedback": "Yanlış. Aynı gecikme gelecek ay da sürer."
+     },
+     {
+      "text": "Geciken iadeleri silerim.",
+      "feedback": "Yanlış. Oran yükselir ama sorun kalır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Late returns",
+     "info": "15 of this month’s 20 returns arrived on time. All 5 late ones left on a Friday.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I move the Friday departure to another day and measure the rate again.",
+       "feedback": "Right. The rate is 75 percent and the delays share one cause."
+      },
+      {
+       "text": "The rate is good, so I move on.",
+       "feedback": "Wrong. The same delay continues next month."
+      },
+      {
+       "text": "I delete the late returns.",
+       "feedback": "Wrong. The rate rises but the problem stays."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -11308,6 +13921,162 @@
       {
        "text": "I add the two differences and write zero.",
        "feedback": "Wrong. Adding them hides both problems."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kök neden",
+    "info": "Üç aydır aynı deterjanda 6 eksik. Ekip “hırsızlık” diyor, kanıt yok.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Hırsızlık yazar, kapatırım.",
+      "feedback": "Yanlış. Kanıtsız neden gerçek sorunu gizler."
+     },
+     {
+      "text": "Mal kabul, satış ve iade hareketlerini tek tek doğrularım.",
+      "feedback": "Doğru. Her neden kayıtla veya gözlemle sınanır."
+     },
+     {
+      "text": "Her ay 6 adet düzeltirim.",
+      "feedback": "Yanlış. Sayı düzelir, neden kalır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Root cause",
+     "info": "For three months the same detergent has been short by 6. The team says “theft”, without evidence.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I write “theft” and close it.",
+       "feedback": "Wrong. An unproven cause hides the real problem."
+      },
+      {
+       "text": "I verify goods receipt, sales and returns one by one.",
+       "feedback": "Right. Every cause is tested with a record or an observation."
+      },
+      {
+       "text": "I adjust 6 items every month.",
+       "feedback": "Wrong. The number is fixed, the cause stays."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Hareket hesabı",
+    "info": "Başlangıç 50, gelen 24, satılan 40, iade 4. Sayım 27.",
+    "question": "Fark kaç?",
+    "options": [
+     {
+      "text": "3 fazla.",
+      "feedback": "Yanlış. Sayım beklenenden küçük, yön ters."
+     },
+     {
+      "text": "Fark yok.",
+      "feedback": "Yanlış. Beklenen stok 30."
+     },
+     {
+      "text": "3 eksik.",
+      "feedback": "Doğru. 50 + 24 − 40 − 4 = 30; sayım 27."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Movement calculation",
+     "info": "Start 50, received 24, sold 40, returned 4. Count 27.",
+     "question": "What is the difference?",
+     "options": [
+      {
+       "text": "3 surplus.",
+       "feedback": "Wrong. The count is below the expected number, so it is the other way round."
+      },
+      {
+       "text": "No difference.",
+       "feedback": "Wrong. The expected stock is 30."
+      },
+      {
+       "text": "3 missing.",
+       "feedback": "Right. 50 + 24 − 40 − 4 = 30; the count is 27."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bağımsız sayım",
+    "info": "120 adetlik bir fark bildirildi. İlk sayımı reyon sorumlusu yaptı.",
+    "question": "İkinci sayımı kim yapsın?",
+    "options": [
+     {
+      "text": "İlk sonucu bilmeyen başka biri.",
+      "feedback": "Doğru. Bağımsız göz, aynı hatanın tekrarını önler."
+     },
+     {
+      "text": "Yine aynı kişi, hızlı olur.",
+      "feedback": "Yanlış. Aynı yeri yine atlayabilir."
+     },
+     {
+      "text": "Kimse; hemen düzeltirim.",
+      "feedback": "Yanlış. Büyük fark doğrulanmadan işlenir."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Independent count",
+     "info": "A difference of 120 items was reported. The department lead did the first count.",
+     "question": "Who should do the second?",
+     "options": [
+      {
+       "text": "Someone else who does not know the first result.",
+       "feedback": "Right. A fresh pair of eyes avoids repeating the same mistake."
+      },
+      {
+       "text": "The same person again, it is quicker.",
+       "feedback": "Wrong. They may miss the same place again."
+      },
+      {
+       "text": "Nobody; I adjust it now.",
+       "feedback": "Wrong. A large difference would be entered unverified."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Önlem sonrası",
+    "info": "Benzer iki ürünün rafı ayrıldı. Aradan bir ay geçti.",
+    "question": "Sonucu nasıl değerlendirirsin?",
+    "options": [
+     {
+      "text": "Önlem alındı, dosyayı kapatırım.",
+      "feedback": "Yanlış. Sonuç ölçülmedi."
+     },
+     {
+      "text": "Aynı iki ürünün farkını yeniden ölçer, öncekiyle karşılaştırırım.",
+      "feedback": "Doğru. Önlemin işe yaradığı aynı göstergeyle anlaşılır."
+     },
+     {
+      "text": "Bu kez başka ürünleri ölçerim.",
+      "feedback": "Yanlış. Önlemin etkisi görülemez."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "After the measure",
+     "info": "The shelves of two similar products were separated. A month has passed.",
+     "question": "How do you judge the result?",
+     "options": [
+      {
+       "text": "The measure was taken, so I close the file.",
+       "feedback": "Wrong. The result was not measured."
+      },
+      {
+       "text": "I measure the difference of the same two products again and compare.",
+       "feedback": "Right. Only the same indicator shows whether the measure worked."
+      },
+      {
+       "text": "I measure other products this time.",
+       "feedback": "Wrong. The effect of the measure cannot be seen."
       }
      ]
     }
@@ -11960,6 +14729,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Palette hata",
+    "info": "Örnek kontrolde paletten 5 koli okuttun, 1’inin mağazası yanlış.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "O koliyi düzeltir, paleti yollarım.",
+      "feedback": "Yanlış. Kalan kolilerde aynı hata gidebilir."
+     },
+     {
+      "text": "Beşte dört iyi der, geçerim.",
+      "feedback": "Yanlış. Yanlış giden koliyi geri almak daha pahalıdır."
+     },
+     {
+      "text": "Paletin tamamını kontrol ettiririm.",
+      "feedback": "Doğru. Örnekte hata çıktıysa diğerlerinde de olabilir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Error on a pallet",
+     "info": "In a sample check you scanned 5 cases of a pallet; 1 had the wrong store.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I correct that case and send the pallet.",
+       "feedback": "Wrong. The other cases may carry the same error."
+      },
+      {
+       "text": "Four of five is good, so I move on.",
+       "feedback": "Wrong. Getting a misrouted case back costs more."
+      },
+      {
+       "text": "I have the whole pallet checked.",
+       "feedback": "Right. An error in the sample may exist in the others too."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yanıt gelmiyor",
+    "info": "Mağaza B’nin hat sorumlusu eksik koli sorusuna iki saattir yanıt vermedi. Kararlaştırılan süre 30 dakika.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Vekilini arar, dört bilgiyi yazılı gönderir ve saati not ederim.",
+      "feedback": "Doğru. Süre aşılınca yedek kişiye geçilir, iz kalır."
+     },
+     {
+      "text": "Yarına kadar beklerim.",
+      "feedback": "Yanlış. Koli bulunması zorlaşır."
+     },
+     {
+      "text": "Koliyi teslim edilmiş sayarım.",
+      "feedback": "Yanlış. Eksik ürün kimsenin sorumluluğunda kalmaz."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "No answer",
+     "info": "The route owner of Store B has not answered about a missing case for two hours. The agreed time is 30 minutes.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I call the deputy, send the four details in writing and note the time.",
+       "feedback": "Right. When time runs out you turn to the backup and leave a trace."
+      },
+      {
+       "text": "I wait until tomorrow.",
+       "feedback": "Wrong. The case becomes harder to find."
+      },
+      {
+       "text": "I count it as delivered.",
+       "feedback": "Wrong. Nobody would be responsible for the missing goods."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Hızlı ama hatalı",
+    "info": "Aktarma süresi 5 saatten 2 saate indi. Doğru yönlendirme yüzde 99’dan 94’e düştü.",
+    "question": "Nasıl yorumlarsın?",
+    "options": [
+     {
+      "text": "Başarılı, süre yarıdan aza indi.",
+      "feedback": "Yanlış. Yanlış giden koli kazanılan zamanı geri alır."
+     },
+     {
+      "text": "Hız doğruluğu bozmuş; hataların hangi hatta olduğuna bakarım.",
+      "feedback": "Doğru. İki gösterge birlikte okunur."
+     },
+     {
+      "text": "Doğruluk oranını rapordan çıkarırım.",
+      "feedback": "Yanlış. Sorun görünmez olur."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Fast but wrong",
+     "info": "The transfer time fell from 5 hours to 2. Correct routing fell from 99 to 94 percent.",
+     "question": "How do you read this?",
+     "options": [
+      {
+       "text": "A success; the time is less than half.",
+       "feedback": "Wrong. Misrouted cases eat up the time gained."
+      },
+      {
+       "text": "Speed has hurt accuracy; I look at which route the errors are on.",
+       "feedback": "Right. The two indicators are read together."
+      },
+      {
+       "text": "I leave the accuracy rate out of the report.",
+       "feedback": "Wrong. The problem becomes invisible."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Öncelikli kontrol",
+    "info": "Beş sevkiyattan yalnızca ikisini tam kontrol edebilirsin: soğuk et, kırtasiye, bebek maması, su, peçete.",
+    "question": "Hangilerini seçersin?",
+    "options": [
+     {
+      "text": "Su ve peçete, koliler büyük.",
+      "feedback": "Yanlış. Koli büyüklüğü riski göstermez."
+     },
+     {
+      "text": "En önce gelen ikisini.",
+      "feedback": "Yanlış. Geliş sırası riski göstermez."
+     },
+     {
+      "text": "Soğuk et ve bebek maması.",
+      "feedback": "Doğru. Hatanın etkisi en yüksek olanlar her zaman kontrol edilir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Priority check",
+     "info": "You can fully check only two of five deliveries: chilled meat, stationery, baby food, water, napkins.",
+     "question": "Which do you choose?",
+     "options": [
+      {
+       "text": "Water and napkins, the cases are big.",
+       "feedback": "Wrong. Case size says nothing about risk."
+      },
+      {
+       "text": "The first two that arrive.",
+       "feedback": "Wrong. The order of arrival says nothing about risk."
+      },
+      {
+       "text": "Chilled meat and baby food.",
+       "feedback": "Right. Those with the greatest effect of an error are always checked."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -12566,6 +15491,162 @@
       {
        "text": "I have the caps tightened and shelve it.",
        "feedback": "Wrong. Nobody knows whether an opened product is safe."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yetki dışı talep",
+    "info": "Bir talep, başka bir şubedeki blokajlı ürünün açılmasını istiyor. O şube senin yetkinde değil.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Ürünün ayrı durmasını ister, talebi yetkili kişiye yazılı iletirim.",
+      "feedback": "Doğru. Güvene al, ilet, devri yaz."
+     },
+     {
+      "text": "Yardımcı olmak için onaylarım.",
+      "feedback": "Yanlış. Yetkisiz karar geçersiz ve risklidir."
+     },
+     {
+      "text": "Talebi yanıtsız bırakırım.",
+      "feedback": "Yanlış. Kimse üstlenmez, ürün açıkta kalır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Outside your authority",
+     "info": "A request asks to release a blocked product in another branch. That branch is not under your authority.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I ask for the product to stay apart and pass the request on in writing.",
+       "feedback": "Right. Make safe, pass on, record the handover."
+      },
+      {
+       "text": "I approve to be helpful.",
+       "feedback": "Wrong. An unauthorised decision is invalid and risky."
+      },
+      {
+       "text": "I leave it unanswered.",
+       "feedback": "Wrong. Nobody takes charge and the product stays exposed."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İmha kararı",
+    "info": "180 adet ürünün imhası önüne geldi. Sayım tek kişi tarafından yapılmış.",
+    "question": "Nasıl karar verirsin?",
+    "options": [
+     {
+      "text": "Hemen onaylarım.",
+      "feedback": "Yanlış. Yanlış sayı veya lot sonradan düzeltilemez."
+     },
+     {
+      "text": "İkinci sayım ve ikinci bir yetkilinin görüşünü isterim.",
+      "feedback": "Doğru. Geri alınamaz kararda ikinci göz gerekir."
+     },
+     {
+      "text": "Yarısını imha ettiririm.",
+      "feedback": "Yanlış. Belirsizlik ortadan kalkmaz."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Disposal decision",
+     "info": "The disposal of 180 items is waiting for you. One person did the count.",
+     "question": "How do you decide?",
+     "options": [
+      {
+       "text": "I approve at once.",
+       "feedback": "Wrong. A wrong number or batch cannot be corrected later."
+      },
+      {
+       "text": "I ask for a second count and a second authorised opinion.",
+       "feedback": "Right. A decision that cannot be undone needs a second pair of eyes."
+      },
+      {
+       "text": "I have half of them disposed of.",
+       "feedback": "Wrong. The uncertainty remains."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kısa gerekçe",
+    "info": "Karar notuna “Uygun” yazmak üzeresin. 6 yoğurt, STT yarın, ayırma talebi.",
+    "question": "Daha iyi not hangisi?",
+    "options": [
+     {
+      "text": "“Uygun.”",
+      "feedback": "Yanlış. Personel neyi, ne zamana kadar yapacağını bilemez."
+     },
+     {
+      "text": "“Gereğini yapın.”",
+      "feedback": "Yanlış. Gereğin ne olduğu yazmıyor."
+     },
+     {
+      "text": "“STT yarın; 6 adet bugün 18.00’e kadar ayrılsın, sonucu yaz.”",
+      "feedback": "Doğru. Neden, karar, süre ve sıradaki adım var."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Short reason",
+     "info": "You are about to write “Fine” as the decision note. 6 yoghurts, use-by tomorrow, request to separate.",
+     "question": "Which note is better?",
+     "options": [
+      {
+       "text": "“Fine.”",
+       "feedback": "Wrong. Staff cannot tell what to do by when."
+      },
+      {
+       "text": "“Do what is necessary.”",
+       "feedback": "Wrong. It does not say what is necessary."
+      },
+      {
+       "text": "“Use-by tomorrow; separate 6 items by 18:00 today and record the result.”",
+       "feedback": "Right. It has the reason, decision, deadline and next step."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Benzer iki talep",
+    "info": "Pazartesi ezik konserve için iade verdin. Bugün aynı durumda başka bir personel aynı talebi açtı.",
+    "question": "Nasıl karar verirsin?",
+    "options": [
+     {
+      "text": "Koşullar aynıysa aynı kararı verir, farklıysa nedenini yazarım.",
+      "feedback": "Doğru. Tutarlı karar ekibe kuralı öğretir."
+     },
+     {
+      "text": "Bu kez reddederim, değişiklik olsun.",
+      "feedback": "Yanlış. Ekip kuralı anlayamaz."
+     },
+     {
+      "text": "Kişiye göre karar veririm.",
+      "feedback": "Yanlış. Adil ve denetlenebilir olmaz."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Two similar requests",
+     "info": "On Monday you approved a return for dented tins. Today another staff member opens the same request in the same situation.",
+     "question": "How do you decide?",
+     "options": [
+      {
+       "text": "The same way if the facts match; if not, I write why.",
+       "feedback": "Right. Consistent decisions teach the team the rule."
+      },
+      {
+       "text": "I reject it this time, for a change.",
+       "feedback": "Wrong. The team cannot understand the rule."
+      },
+      {
+       "text": "It depends on the person.",
+       "feedback": "Wrong. That is neither fair nor auditable."
       }
      ]
     }
@@ -13216,6 +16297,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Tam talep",
+    "info": "Ürün, lot, adet, gerekçe ve fotoğraf tamam. Gerekçede küçük bir yazım hatası var.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Yazım hatası için geri gönderirim.",
+      "feedback": "Yanlış. Ürün anlamsız bir nedenle bekler."
+     },
+     {
+      "text": "Onaylar, uygulanacak işlemi ve saati yazarım.",
+      "feedback": "Doğru. Kararı etkileyen eksik yok; ürün boşuna beklemez."
+     },
+     {
+      "text": "Not yazmadan onaylarım.",
+      "feedback": "Yanlış. Kimin ne zaman uygulayacağı belli olmaz."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Complete request",
+     "info": "Product, batch, quantity, reason and photo are complete. The reason has a small spelling mistake.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I send it back for the spelling.",
+       "feedback": "Wrong. The product waits for no good reason."
+      },
+      {
+       "text": "I approve and write the action and the time.",
+       "feedback": "Right. Nothing that affects the decision is missing, so the product need not wait."
+      },
+      {
+       "text": "I approve without a note.",
+       "feedback": "Wrong. Nobody knows who does what by when."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yapıcı ret",
+    "info": "Personel, STT’si geçmiş 4 sütün indirimle satılmasını öneriyor.",
+    "question": "Reddi nasıl yazarsın?",
+    "options": [
+     {
+      "text": "“Uygun değil.”",
+      "feedback": "Yanlış. Ürüne ne olacağı bilinmez."
+     },
+     {
+      "text": "“Böyle talep mi olur?”",
+      "feedback": "Yanlış. Ekip bir sonraki riski bildirmekten çekinir."
+     },
+     {
+      "text": "“STT geçti, satılamaz. 4 adedi ayırın, kaydı açıp bana bildirin.”",
+      "feedback": "Doğru. Neden, ürünün yeri ve sıradaki adım açık."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Constructive rejection",
+     "info": "A staff member suggests selling 4 milks past their use-by date at a discount.",
+     "question": "How do you write the rejection?",
+     "options": [
+      {
+       "text": "“Not suitable.”",
+       "feedback": "Wrong. Nobody knows what happens to the product."
+      },
+      {
+       "text": "“What kind of request is this?”",
+       "feedback": "Wrong. The team will hesitate to report the next risk."
+      },
+      {
+       "text": "“Use-by date passed, cannot be sold. Separate the 4 items, open a record and tell me.”",
+       "feedback": "Right. Reason, place of the product and next step are clear."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Tek eksik",
+    "info": "Stok farkı talebinde sistem 60, sayım 52. Deponun sayılıp sayılmadığı yazmıyor.",
+    "question": "Ne istersin?",
+    "options": [
+     {
+      "text": "“Depoyu da sayın, sonucu 15.00’e kadar yazın.”",
+      "feedback": "Doğru. Kararı değiştirecek tek bilgi ve süre belli."
+     },
+     {
+      "text": "“Tekrar kontrol edin.”",
+      "feedback": "Yanlış. Personel neye bakacağını bilemez."
+     },
+     {
+      "text": "Her şeyi baştan yazmasını.",
+      "feedback": "Yanlış. Tamam olan bilgiler için zaman harcanır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "One thing missing",
+     "info": "A stock request says system 60, count 52. It does not say whether the stockroom was counted.",
+     "question": "What do you ask for?",
+     "options": [
+      {
+       "text": "“Count the stockroom too and write the result by 15:00.”",
+       "feedback": "Right. The one deciding detail and the deadline are clear."
+      },
+      {
+       "text": "“Check again.”",
+       "feedback": "Wrong. Staff cannot tell what to look at."
+      },
+      {
+       "text": "That everything be written again.",
+       "feedback": "Wrong. Time is spent on details that were complete."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Toplu onay",
+    "info": "Listede 12 talep var. Sistem hepsini birden seçmene izin veriyor, ikisinde blokaj uyarısı görünüyor.",
+    "question": "Nasıl ilerlersin?",
+    "options": [
+     {
+      "text": "Hepsini seçip onaylarım.",
+      "feedback": "Yanlış. Blokajlı ürün satışa dönebilir."
+     },
+     {
+      "text": "Blokajlı ikisini önce ve tek tek açarım.",
+      "feedback": "Doğru. Riskli talep toplu işlemde gözden kaçar."
+     },
+     {
+      "text": "Hepsini birden reddederim.",
+      "feedback": "Yanlış. Uygun on talep de gecikir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Bulk approval",
+     "info": "The list holds 12 requests. You can select them all at once; two show a block warning.",
+     "question": "How do you go on?",
+     "options": [
+      {
+       "text": "I select all and approve.",
+       "feedback": "Wrong. A blocked product could return to sale."
+      },
+      {
+       "text": "I open the two blocked ones first, one by one.",
+       "feedback": "Right. A risky request is easily missed in a bulk action."
+      },
+      {
+       "text": "I reject them all.",
+       "feedback": "Wrong. Ten suitable requests would be delayed too."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -13827,6 +17064,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Örnek seçimi",
+    "info": "300 kaydın 30’unu inceleyeceksin.",
+    "question": "Örneği nasıl seçersin?",
+    "options": [
+     {
+      "text": "İlk 30 kaydı alırım.",
+      "feedback": "Yanlış. Tek güne veya tek kişiye denk gelebilir."
+     },
+     {
+      "text": "Sorunsuz görünenleri seçerim.",
+      "feedback": "Yanlış. Sonuç baştan belli olur."
+     },
+     {
+      "text": "Tarih, reyon ve kişiye göre karışık seçer, yöntemi yazarım.",
+      "feedback": "Doğru. Karışık örnek bütünü temsil eder ve yöntem tekrarlanabilir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Choosing a sample",
+     "info": "You will review 30 of 300 records.",
+     "question": "How do you choose them?",
+     "options": [
+      {
+       "text": "I take the first 30.",
+       "feedback": "Wrong. They may all be from one day or one person."
+      },
+      {
+       "text": "I choose those that look fine.",
+       "feedback": "Wrong. The result would be decided in advance."
+      },
+      {
+       "text": "I mix dates, departments and people and write down the method.",
+       "feedback": "Right. A mixed sample represents the whole and can be repeated."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kapatma kanıtı",
+    "info": "“Lot yazılmıyor” bulgusu için sorumlu, “personel uyarıldı, kapatılsın” diyor.",
+    "question": "Ne istersin?",
+    "options": [
+     {
+      "text": "Son iki haftadan lotu dolu kayıt örnekleri.",
+      "feedback": "Doğru. Bulgu, düzeldiği kanıtlanınca kapanır."
+     },
+     {
+      "text": "Hiçbir şey, kapatırım.",
+      "feedback": "Yanlış. Uyarı, sorunun bittiğini göstermez."
+     },
+     {
+      "text": "Personelin savunmasını.",
+      "feedback": "Yanlış. Savunma kayıtların düzeldiğini kanıtlamaz."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Evidence for closing",
+     "info": "For the finding “batch not recorded” the person in charge says: “Staff were warned, please close it.”",
+     "question": "What do you ask for?",
+     "options": [
+      {
+       "text": "Sample records from the last two weeks with the batch filled in.",
+       "feedback": "Right. A finding closes when there is proof that it is solved."
+      },
+      {
+       "text": "Nothing, I close it.",
+       "feedback": "Wrong. A warning does not show that the problem is over."
+      },
+      {
+       "text": "A written statement from the staff.",
+       "feedback": "Wrong. It does not prove that the records improved."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Hata oranı",
+    "info": "40 kayıt incelendi, 6’sında eksik var. Hedef en çok yüzde 5.",
+    "question": "Sıradaki adım ne?",
+    "options": [
+     {
+      "text": "Yüzde 6 yazarım.",
+      "feedback": "Yanlış. Adet ile oran karışmış."
+     },
+     {
+      "text": "Oranı yüzde 15 olarak yazar, örneği büyütürüm.",
+      "feedback": "Doğru. 6 / 40 = yüzde 15; hedefin üstünde, kapsam genişletilir."
+     },
+     {
+      "text": "34’ü doğru, bulgu yok derim.",
+      "feedback": "Yanlış. Hedef üç kat aşılmış."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Error rate",
+     "info": "40 records were reviewed and 6 are incomplete. The target is at most 5 percent.",
+     "question": "What is the next step?",
+     "options": [
+      {
+       "text": "I write 6 percent.",
+       "feedback": "Wrong. That confuses the number with the rate."
+      },
+      {
+       "text": "I report 15 percent and enlarge the sample.",
+       "feedback": "Right. 6 / 40 = 15 percent; above the target, so widen the scope."
+      },
+      {
+       "text": "34 are right, so there is no finding.",
+       "feedback": "Wrong. The target is exceeded three times over."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Rapor taslağı",
+    "info": "Raporda 9 sayfa açıklama var; dönem ve veri kaynağı yazmıyor.",
+    "question": "Nasıl düzeltirsin?",
+    "options": [
+     {
+      "text": "Daha çok ayrıntı eklerim.",
+      "feedback": "Yanlış. Asıl sonuç kaybolur."
+     },
+     {
+      "text": "Olduğu gibi gönderirim.",
+      "feedback": "Yanlış. Dönemi bilinmeyen sayı kullanılamaz."
+     },
+     {
+      "text": "Bir sayfaya indirir, dönem ile kaynağı ve bulgu tablosunu eklerim.",
+      "feedback": "Doğru. Okuyan sonucu ve dayanağını hemen görür."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Draft report",
+     "info": "The report has 9 pages of explanation; period and data source are missing.",
+     "question": "How do you improve it?",
+     "options": [
+      {
+       "text": "I add more detail.",
+       "feedback": "Wrong. The main result gets lost."
+      },
+      {
+       "text": "I send it as it is.",
+       "feedback": "Wrong. A number without a period cannot be used."
+      },
+      {
+       "text": "I cut it to one page and add the period, the source and a table of findings.",
+       "feedback": "Right. Readers see the result and its basis at once."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -14433,6 +17826,162 @@
       {
        "text": "I raise the approval time to 6 hours again.",
        "feedback": "Hasty. First find out which decisions were reversed and why."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İki mağaza",
+    "info": "A: 200 işlemde 10 hata · B: 50 işlemde 5 hata.",
+    "question": "Hangisinin hata oranı daha yüksek?",
+    "options": [
+     {
+      "text": "B; yüzde 10’a karşı A yüzde 5.",
+      "feedback": "Doğru. Büyüklüğü farklı mağazalar oranla karşılaştırılır."
+     },
+     {
+      "text": "A; hata sayısı daha çok.",
+      "feedback": "Yanlış. A dört kat fazla işlem yapmış."
+     },
+     {
+      "text": "İkisi eşit.",
+      "feedback": "Yanlış. Oranlar yüzde 5 ve yüzde 10."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Two stores",
+     "info": "A: 10 errors in 200 actions · B: 5 errors in 50 actions.",
+     "question": "Which has the higher error rate?",
+     "options": [
+      {
+       "text": "B, with 10 percent against 5 percent for A.",
+       "feedback": "Right. Stores of different size are compared by rate."
+      },
+      {
+       "text": "A, it has more errors.",
+       "feedback": "Wrong. A carried out four times as many actions."
+      },
+      {
+       "text": "They are equal.",
+       "feedback": "Wrong. The rates are 5 and 10 percent."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yanıltan grafik",
+    "info": "Grafikte kayıp ikiye katlanmış görünüyor. Dikey eksen 98’den başlıyor: 99’dan 100’e çıkış.",
+    "question": "Nasıl yorumlarsın?",
+    "options": [
+     {
+      "text": "Kayıp iki katına çıkmış derim.",
+      "feedback": "Yanlış. Bunu çizim düşündürüyor, sayılar değil."
+     },
+     {
+      "text": "Artış yaklaşık yüzde 1; eksene bakmadan sonuç çıkarmam.",
+      "feedback": "Doğru. Sıfırdan başlamayan eksen farkı büyütür."
+     },
+     {
+      "text": "Grafiği yok sayarım.",
+      "feedback": "Yanlış. Sayılar doğru; yalnızca dikkatle okunmalı."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Misleading chart",
+     "info": "A chart makes the loss look doubled. The vertical axis starts at 98: the rise is from 99 to 100.",
+     "question": "How do you read it?",
+     "options": [
+      {
+       "text": "The loss has doubled.",
+       "feedback": "Wrong. The drawing suggests that, not the numbers."
+      },
+      {
+       "text": "The rise is about 1 percent; I check the axis before drawing conclusions.",
+       "feedback": "Right. An axis that does not start at zero enlarges the difference."
+      },
+      {
+       "text": "I ignore the chart.",
+       "feedback": "Wrong. The numbers are right; they only need careful reading."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Bayram haftası",
+    "info": "Bayram haftasında SKT kaydı yüzde 60 arttı. Önceki haftayla karşılaştırılıyor.",
+    "question": "Doğru karşılaştırma hangisi?",
+    "options": [
+     {
+      "text": "Önceki haftayla, en yakını o.",
+      "feedback": "Yanlış. Normal hafta ile bayram haftası benzer değildir."
+     },
+     {
+      "text": "Karşılaştırma gerekmez, sorun büyük.",
+      "feedback": "Yanlış. Artış satıştan kaynaklanmış olabilir."
+     },
+     {
+      "text": "Geçen yılın bayram haftasıyla ve satış miktarına oranla.",
+      "feedback": "Doğru. Benzer dönem ve oran, gerçek değişimi gösterir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Holiday week",
+     "info": "Expiry records rose by 60 percent in the holiday week, compared with the week before.",
+     "question": "Which comparison is right?",
+     "options": [
+      {
+       "text": "With the week before, it is the nearest.",
+       "feedback": "Wrong. A normal week is not like a holiday week."
+      },
+      {
+       "text": "No comparison is needed, the problem is big.",
+       "feedback": "Wrong. The rise may come from higher sales."
+      },
+      {
+       "text": "With last year’s holiday week and relative to sales.",
+       "feedback": "Right. A similar period and a rate show the real change."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İyileştirme planı",
+    "info": "Geri dönen taleplerin çoğunda birim eksik. Plan yazıyorsun.",
+    "question": "Hangi plan işe yarar?",
+    "options": [
+     {
+      "text": "“Deniz, formda birim örneği gösterecek; 30 Haziran’a kadar yüzde 12’den 5’e.”",
+      "feedback": "Doğru. Önlem, sorumlu, sayı ve tarih var."
+     },
+     {
+      "text": "“Herkes daha dikkatli olacak.”",
+      "feedback": "Yanlış. Ölçülemez ve sorumlusu yok."
+     },
+     {
+      "text": "“Talepler azaltılacak.”",
+      "feedback": "Yanlış. Hata değil, bildirim azalır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Improvement plan",
+     "info": "In most returned requests the unit is missing. You are writing a plan.",
+     "question": "Which plan works?",
+     "options": [
+      {
+       "text": "“Deniz will show a unit example in the form; from 12 to 5 percent by 30 June.”",
+       "feedback": "Right. It has a measure, a person, a number and a date."
+      },
+      {
+       "text": "“Everyone will be more careful.”",
+       "feedback": "Wrong. It cannot be measured and nobody is in charge."
+      },
+      {
+       "text": "“There will be fewer requests.”",
+       "feedback": "Wrong. That reduces reporting, not errors."
       }
      ]
     }
@@ -15085,6 +18634,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Risk sırası",
+    "info": "A) Yazıcı sık bozuluyor, iş 5 dakika aksıyor · B) Alerjen etiketi nadiren yanlış basılıyor.",
+    "question": "Önce hangisi?",
+    "options": [
+     {
+      "text": "A; daha sık oluyor.",
+      "feedback": "Yanlış. Sık ama etkisi küçük."
+     },
+     {
+      "text": "B; olasılık düşük olsa da insan sağlığını etkiler.",
+      "feedback": "Doğru. Sağlık etkisi her zaman üstte yer alır."
+     },
+     {
+      "text": "İkisi de beklesin.",
+      "feedback": "Yanlış. Yanlış alerjen bilgisi ağır sonuç doğurabilir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Ranking risks",
+     "info": "A) The printer often fails and delays work by 5 minutes · B) Allergen labels are rarely misprinted.",
+     "question": "Which comes first?",
+     "options": [
+      {
+       "text": "A; it happens more often.",
+       "feedback": "Wrong. It is frequent but the effect is small."
+      },
+      {
+       "text": "B; it is unlikely but affects people’s health.",
+       "feedback": "Right. An effect on health always ranks at the top."
+      },
+      {
+       "text": "Both can wait.",
+       "feedback": "Wrong. Wrong allergen information can have serious results."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Kritik bildirim",
+    "info": "Bir müşteri üründe cam parçası buldu. Merkezi arıyorsun.",
+    "question": "Ne söylersin?",
+    "options": [
+     {
+      "text": "“Cam çıktı, acele edin.”",
+      "feedback": "Yanlış. Hangi ürünün toplanacağı bilinmez."
+     },
+     {
+      "text": "Önce müşterinin kimliğini araştırırım.",
+      "feedback": "Yanlış. Aynı lot satılmaya devam eder."
+     },
+     {
+      "text": "Ürün, lot, yer ve saat, kalan adet, alınan önlem.",
+      "feedback": "Doğru. Beş bilgi karar verilmesini hızlandırır; sonra yazıya dökülür."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Critical report",
+     "info": "A customer found a piece of glass in a product. You are calling head office.",
+     "question": "What do you say?",
+     "options": [
+      {
+       "text": "“There was glass, hurry up.”",
+       "feedback": "Wrong. Nobody knows which product to withdraw."
+      },
+      {
+       "text": "I first look into who the customer is.",
+       "feedback": "Wrong. The same batch stays on sale."
+      },
+      {
+       "text": "Product, batch, place and time, quantity left, action taken.",
+       "feedback": "Right. These five details speed up the decision; then put it in writing."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Güçlü önlem",
+    "info": "Soğutucu kapısı sık açık unutuluyor. Üç öneri var.",
+    "question": "Önce hangisini denersin?",
+    "options": [
+     {
+      "text": "Kendiliğinden kapanan kapı taktırmak.",
+      "feedback": "Doğru. Hatayı engelleyen önlem hatırlatmadan güçlüdür."
+     },
+     {
+      "text": "“Kapıyı kapat” yazısı asmak.",
+      "feedback": "Yanlış. Hatırlatma en zayıf önlemdir; zamanla görülmez."
+     },
+     {
+      "text": "Açık bırakana ceza vermek.",
+      "feedback": "Yanlış. Unutmayı önlemez, bildirimi azaltır."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Strong measure",
+     "info": "The chiller door is often left open. There are three suggestions.",
+     "question": "Which do you try first?",
+     "options": [
+      {
+       "text": "Fitting a door that closes by itself.",
+       "feedback": "Right. A measure that prevents the error is stronger than a reminder."
+      },
+      {
+       "text": "A sign saying “Close the door”.",
+       "feedback": "Wrong. A reminder is the weakest measure; people stop seeing it."
+      },
+      {
+       "text": "A penalty for leaving it open.",
+       "feedback": "Wrong. It does not prevent forgetting, it reduces reporting."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Elektrik kesintisi",
+    "info": "Mağazada elektrik gitti. Üç kişi aynı anda farklı talimat veriyor.",
+    "question": "İlk ne yaparsın?",
+    "options": [
+     {
+      "text": "Ben de dördüncü talimatı veririm.",
+      "feedback": "Yanlış. Karışıklık artar."
+     },
+     {
+      "text": "Tek sorumlu belirler; insanlar, sonra soğuk ürünler diye sıraya koyarım.",
+      "feedback": "Doğru. Krizde tek ses ve öncelik sırası gerekir."
+     },
+     {
+      "text": "Önce rapor yazarım.",
+      "feedback": "Yanlış. Kayıt önemli, ama güvenlikten sonra gelir."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Power cut",
+     "info": "The power went out in the store. Three people are giving different instructions at once.",
+     "question": "What do you do first?",
+     "options": [
+      {
+       "text": "I give a fourth instruction.",
+       "feedback": "Wrong. That adds to the confusion."
+      },
+      {
+       "text": "I name one person in charge and set the order: people, then chilled products.",
+       "feedback": "Right. A crisis needs one voice and clear priorities."
+      },
+      {
+       "text": "I write the report first.",
+       "feedback": "Wrong. Records matter, but after safety."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -15693,6 +19398,162 @@
       {
        "text": "I remove the training of those who did not pass.",
        "feedback": "Wrong. The need does not disappear."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Geri bildirim",
+    "info": "Bir personelin son üç kaydında lot eksik.",
+    "question": "Nasıl konuşursun?",
+    "options": [
+     {
+      "text": "“Çok dikkatsizsin.”",
+      "feedback": "Yanlış. Kişiyi yargılar, ne değişeceğini söylemez."
+     },
+     {
+      "text": "Ekip önünde örnek gösteririm.",
+      "feedback": "Yanlış. Güven kırılır, hatalar gizlenir."
+     },
+     {
+      "text": "“Son üç kayıtta lot yoktu, ürün izlenemedi. Seni zorlayan ne?”",
+      "feedback": "Doğru. Gözlem ve etki söylenir, sonra dinlenir."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Feedback",
+     "info": "The batch is missing in a staff member’s last three records.",
+     "question": "How do you talk to them?",
+     "options": [
+      {
+       "text": "“You are very careless.”",
+       "feedback": "Wrong. It judges the person and does not say what to change."
+      },
+      {
+       "text": "I use them as an example in front of the team.",
+       "feedback": "Wrong. Trust breaks and mistakes get hidden."
+      },
+      {
+       "text": "“The last three records had no batch, so we could not trace them. What makes it hard?”",
+       "feedback": "Right. State what you saw and its effect, then listen."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yeni başlayan",
+    "info": "Yeni personel pazartesi başlıyor, ilk görevi reyonda SKT kontrolü.",
+    "question": "Eğitimi nasıl atarsın?",
+    "options": [
+     {
+      "text": "Önce giriş, barkod ve SKT; her birinden sonra rafta uygulama.",
+      "feedback": "Doğru. İşe göre ve sırayla atanan eğitim kullanılır."
+     },
+     {
+      "text": "12 eğitimin hepsini ilk güne.",
+      "feedback": "Yanlış. Hiçbiri yerine oturmaz, kişi bırakabilir."
+     },
+     {
+      "text": "Eğitim atamam, işte öğrenir.",
+      "feedback": "Yanlış. İlk hatalar gerçek ürünlerde olur."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "New starter",
+     "info": "A new staff member starts on Monday; the first job is expiry checks on the shop floor.",
+     "question": "How do you assign training?",
+     "options": [
+      {
+       "text": "First introduction, barcode and expiry; practice on the shelf after each.",
+       "feedback": "Right. Training that follows the job, in order, gets used."
+      },
+      {
+       "text": "All 12 courses on the first day.",
+       "feedback": "Wrong. Nothing sinks in and the person may give up."
+      },
+      {
+       "text": "None; they learn on the job.",
+       "feedback": "Wrong. The first mistakes would be made on real products."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Yarım kalan eğitim",
+    "info": "Beş kişi eğitimi yarıda bıraktı. Hepsi akşam vardiyasında.",
+    "question": "İlk adımın ne?",
+    "options": [
+     {
+      "text": "Son tarihi öne çekerim.",
+      "feedback": "Yanlış. Engel kalkmaz, baskı artar."
+     },
+     {
+      "text": "Neyin engellediğini sorar, vardiyada zaman ve cihaz ayarlarım.",
+      "feedback": "Doğru. Ortak nokta, sorunun kişilerde değil koşulda olduğunu düşündürür."
+     },
+     {
+      "text": "Eğitimi tamamlandı sayarım.",
+      "feedback": "Yanlış. Kayıt gerçeği göstermez."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Unfinished training",
+     "info": "Five people stopped halfway through their training. All work the evening shift.",
+     "question": "What is your first step?",
+     "options": [
+      {
+       "text": "I bring the deadline forward.",
+       "feedback": "Wrong. The obstacle stays and the pressure grows."
+      },
+      {
+       "text": "I ask what gets in the way and arrange time and a device during the shift.",
+       "feedback": "Right. What they share suggests the conditions are the problem, not the people."
+      },
+      {
+       "text": "I mark the training as completed.",
+       "feedback": "Wrong. The record would not be true."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Sınavı geçti",
+    "info": "Personel sınavdan 100 aldı ama rafta ürünleri yanlış sıralıyor.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "100 aldı, yeter.",
+      "feedback": "Yanlış. Sahadaki hata sürer."
+     },
+     {
+      "text": "Aynı sınavı tekrar ettiririm.",
+      "feedback": "Yanlış. Bilgi eksik değil, uygulama eksik."
+     },
+     {
+      "text": "Rafta birlikte uygular, birkaç gün sonra yeniden bakarım.",
+      "feedback": "Doğru. Bilmek ile yapmak farklıdır; uygulama alışkanlık kazandırır."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Passed the exam",
+     "info": "A staff member scored 100 in the exam but arranges products wrongly on the shelf.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "100 is enough.",
+       "feedback": "Wrong. The mistake on the shop floor continues."
+      },
+      {
+       "text": "I make them repeat the same exam.",
+       "feedback": "Wrong. The knowledge is there; the practice is missing."
+      },
+      {
+       "text": "We practise together at the shelf and I look again a few days later.",
+       "feedback": "Right. Knowing and doing differ; practice builds the habit."
       }
      ]
     }
@@ -16345,6 +20206,162 @@
       }
      ]
     }
+   },
+   {
+    "item": "Geçici yetki",
+    "info": "Bir personel iki hafta yöneticinin yerine bakacak.",
+    "question": "Yetkiyi nasıl verirsin?",
+    "options": [
+     {
+      "text": "Kendi hesabına, bitiş tarihi yazılı geçici yetki veririm.",
+      "feedback": "Doğru. Süre baştan bellidir, sonra unutulmaz."
+     },
+     {
+      "text": "Süresiz yönetici yaparım.",
+      "feedback": "Yanlış. Gereksiz yetki açık kalır."
+     },
+     {
+      "text": "Yöneticinin şifresini veririm.",
+      "feedback": "Yanlış. Kimin karar verdiği bilinmez."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Temporary access",
+     "info": "A staff member will stand in for the manager for two weeks.",
+     "question": "How do you give access?",
+     "options": [
+      {
+       "text": "Temporary rights on their own account, with a written end date.",
+       "feedback": "Right. The end is fixed from the start and not forgotten."
+      },
+      {
+       "text": "I make them a manager without a time limit.",
+       "feedback": "Wrong. Access that is no longer needed stays open."
+      },
+      {
+       "text": "I give them the manager’s password.",
+       "feedback": "Wrong. Nobody can tell who decided."
+      }
+     ]
+    }
+   },
+   {
+    "item": "İndirilen rapor",
+    "info": "Personel adları ve puanları olan raporu indirdin. Toplantı bitti.",
+    "question": "Dosyayı ne yaparsın?",
+    "options": [
+     {
+      "text": "Ortak bilgisayarın masaüstünde bırakırım.",
+      "feedback": "Yanlış. Herkes açabilir."
+     },
+     {
+      "text": "Gerekmiyorsa silerim; gerekiyorsa yetkili alanda tutarım.",
+      "feedback": "Doğru. İndirdiğin dosya senin sorumluluğundadır."
+     },
+     {
+      "text": "Ekip grubuna gönderirim.",
+      "feedback": "Yanlış. Kişisel veriler gereksiz kişilere ulaşır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "Downloaded report",
+     "info": "You downloaded a report with staff names and scores. The meeting is over.",
+     "question": "What do you do with the file?",
+     "options": [
+      {
+       "text": "I leave it on the shared computer’s desktop.",
+       "feedback": "Wrong. Anyone could open it."
+      },
+      {
+       "text": "I delete it if it is not needed, or keep it in a restricted place.",
+       "feedback": "Right. A file you download is your responsibility."
+      },
+      {
+       "text": "I send it to the team group.",
+       "feedback": "Wrong. Personal data would reach people who do not need it."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Ortak hesap",
+    "info": "Depoda dört kişi “depo1” hesabını kullanıyor. Yanlış bir teslim kaydı var.",
+    "question": "Ne yaparsın?",
+    "options": [
+     {
+      "text": "Şifreyi değiştirip dördüne de veririm.",
+      "feedback": "Yanlış. İşlemi kimin yaptığı yine görünmez."
+     },
+     {
+      "text": "Dördünü de sorumlu tutarım.",
+      "feedback": "Yanlış. Kanıtsız sorumluluk adil olmaz."
+     },
+     {
+      "text": "Her kişiye ayrı hesap açtırır, ortak hesabı kapattırırım.",
+      "feedback": "Doğru. Kişisel hesap olmadan işlemin sahibi bilinemez."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "Shared account",
+     "info": "Four people in the warehouse use the account “depo1”. There is a wrong delivery record.",
+     "question": "What do you do?",
+     "options": [
+      {
+       "text": "I change the password and give it to all four.",
+       "feedback": "Wrong. It still does not show who did it."
+      },
+      {
+       "text": "I hold all four responsible.",
+       "feedback": "Wrong. Blame without evidence is not fair."
+      },
+      {
+       "text": "I have separate accounts opened for each and the shared one closed.",
+       "feedback": "Right. Without personal accounts nobody knows who acted."
+      }
+     ]
+    }
+   },
+   {
+    "item": "Şüpheli bağlantı",
+    "info": "Personel, gelen bir mesajdaki bağlantıya girip şifresini yazdığını söyledi.",
+    "question": "İlk adımın ne?",
+    "options": [
+     {
+      "text": "Erişimi durdurtur, şifreyi değiştirtir, mesajı kanıt olarak saklatırım.",
+      "feedback": "Doğru. Durdur, kanıtı koru, sonra bildir."
+     },
+     {
+      "text": "Mesajı sildirir, kapatırım.",
+      "feedback": "Yanlış. Kanıt yok olur, hesap açık kalır."
+     },
+     {
+      "text": "Personele kızar, beklerim.",
+      "feedback": "Yanlış. Saldırgan zaman kazanır, ekip sonrakini söylemez."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "Suspicious link",
+     "info": "A staff member says they followed a link in a message and typed in their password.",
+     "question": "What is your first step?",
+     "options": [
+      {
+       "text": "I have access stopped and the password changed, and the message kept as evidence.",
+       "feedback": "Right. Stop, keep the evidence, then report."
+      },
+      {
+       "text": "I have the message deleted and close it.",
+       "feedback": "Wrong. The evidence is gone and the account stays open."
+      },
+      {
+       "text": "I tell them off and wait.",
+       "feedback": "Wrong. The attacker gains time and the team will hide the next one."
+      }
+     ]
+    }
    }
   ],
   "questions": [
@@ -16989,6 +21006,45 @@
     }
    },
    {
+    "item": "09.30 · Talep 5",
+    "info": "Yoğurt, 30 adet · 3 gün kaldı · günde 6 satılıyor.",
+    "question": "Kaç adet için önlem planlarsın?",
+    "options": [
+     {
+      "text": "18 adet.",
+      "feedback": "Yanlış. Bu, satılması beklenen miktar."
+     },
+     {
+      "text": "12 adet.",
+      "feedback": "Doğru. 30 − (3 × 6) = 12 adet satılamadan kalabilir."
+     },
+     {
+      "text": "30 adet.",
+      "feedback": "Yanlış. Satılacak 18 adet sayılmamış."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "09:30 · Request 5",
+     "info": "Yoghurt, 30 items · 3 days left · 6 sold per day.",
+     "question": "For how many do you plan a measure?",
+     "options": [
+      {
+       "text": "18 items.",
+       "feedback": "Wrong. That is what you expect to sell."
+      },
+      {
+       "text": "12 items.",
+       "feedback": "Right. 30 − (3 × 6) = 12 items may be left unsold."
+      },
+      {
+       "text": "30 items.",
+       "feedback": "Wrong. The 18 expected sales are left out."
+      }
+     ]
+    }
+   },
+   {
     "item": "11.00 · Talep 9",
     "info": "Peynir, sistem 30, sayım 22. Sayım bir kez, yalnızca rafta yapılmış.",
     "question": "Kararın?",
@@ -17028,6 +21084,45 @@
     }
    },
    {
+    "item": "12.15 · Sevkiyat",
+    "info": "Depo çıkışı 20 koli, araçtan inen 20, mağaza kaydı 18.",
+    "question": "Farkı nerede ararsın?",
+    "options": [
+     {
+      "text": "Depo yüklemesinde.",
+      "feedback": "Yanlış. Araçtan 20 koli indi; yükleme doğru."
+     },
+     {
+      "text": "Aramam, 2 eksik işlerim.",
+      "feedback": "Yanlış. Koliler mağazada kaydedilmeyi bekliyor olabilir."
+     },
+     {
+      "text": "Mağaza girişinde ve mal kabul alanında.",
+      "feedback": "Doğru. İlk uyumsuzluk son devirde ortaya çıkmış."
+     }
+    ],
+    "answer": 2,
+    "en": {
+     "item": "12:15 · Delivery",
+     "info": "20 cases left the warehouse, 20 came off the vehicle, the store recorded 18.",
+     "question": "Where do you look for the difference?",
+     "options": [
+      {
+       "text": "At warehouse loading.",
+       "feedback": "Wrong. 20 cases came off the vehicle, so loading was right."
+      },
+      {
+       "text": "I do not look; I enter 2 missing.",
+       "feedback": "Wrong. The cases may be waiting in the store to be recorded."
+      },
+      {
+       "text": "At the store entrance and in goods receipt.",
+       "feedback": "Right. The first mismatch appears at the last handover."
+      }
+     ]
+    }
+   },
+   {
     "item": "14.20 · Telefon",
     "info": "Merkezden olduğunu söyleyen biri blokajlı lotun açılmasını istiyor.",
     "question": "Ne yaparsın?",
@@ -17062,6 +21157,84 @@
       {
        "text": "I hang up and tell nobody.",
        "feedback": "Wrong. If it is true it causes a delay; if not, it is a security incident."
+      }
+     ]
+    }
+   },
+   {
+    "item": "15.30 · Talep 14",
+    "info": "İade talebini sabah sen açmıştın. Şimdi onay sırasında.",
+    "question": "Kararın?",
+    "options": [
+     {
+      "text": "Başka bir yetkiliye yönlendiririm.",
+      "feedback": "Doğru. Kendi talebini onaylamak bağımsız kontrolü kaldırır."
+     },
+     {
+      "text": "Onaylarım, bilgiler doğru.",
+      "feedback": "Yanlış. Doğru olsa da denetlenebilir değildir."
+     },
+     {
+      "text": "Silip personele açtırırım.",
+      "feedback": "Yanlış. Kaydın sahibi gizlenir."
+     }
+    ],
+    "answer": 0,
+    "en": {
+     "item": "15:30 · Request 14",
+     "info": "You opened this return request yourself in the morning. Now it is waiting for approval.",
+     "question": "What do you decide?",
+     "options": [
+      {
+       "text": "I pass it to another authorised person.",
+       "feedback": "Right. Approving your own request removes the independent check."
+      },
+      {
+       "text": "I approve, the details are right.",
+       "feedback": "Wrong. Even if right, it cannot be audited."
+      },
+      {
+       "text": "I delete it and have staff open it.",
+       "feedback": "Wrong. That hides who opened it."
+      }
+     ]
+    }
+   },
+   {
+    "item": "16.40 · Soğutucu",
+    "info": "Süt dolabı 11 °C gösteriyor, kapı contası yırtık, içeride 45 ürün var.",
+    "question": "İlk kararın?",
+    "options": [
+     {
+      "text": "Contayı değiştirir, ürünleri içeride bırakırım.",
+      "feedback": "Yanlış. Ürünlerin ne kadar ısındığı bilinmiyor."
+     },
+     {
+      "text": "Ürünleri ayırtır, saati ve sıcaklığı yazıp ilgili birime bildiririm.",
+      "feedback": "Doğru. Önce güvene alınır, sonra neden giderilir."
+     },
+     {
+      "text": "Akşam sayımını beklerim.",
+      "feedback": "Yanlış. Ürünler satışta kalır."
+     }
+    ],
+    "answer": 1,
+    "en": {
+     "item": "16:40 · Chiller",
+     "info": "The milk chiller shows 11 °C, the door seal is torn and 45 products are inside.",
+     "question": "What is your first decision?",
+     "options": [
+      {
+       "text": "I replace the seal and leave the products inside.",
+       "feedback": "Wrong. Nobody knows how warm they became."
+      },
+      {
+       "text": "I have the products set apart, note time and temperature and tell the unit in charge.",
+       "feedback": "Right. Make safe first, then fix the cause."
+      },
+      {
+       "text": "I wait for the evening count.",
+       "feedback": "Wrong. The products stay on sale."
       }
      ]
     }

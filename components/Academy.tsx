@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { awardCourses, awards, badges, completion, courseHref, examRules, isFinished, learnerLevel, lessonsDone, levels, missionIds, points, trackNames, tracks,
+import { awardCourses, awards, badges, completion, courseHref, examRules, isFinished, learnerLevel, lessonsDone, levels, missionIds, points, practiceLeft, simulationLength, trackNames, tracks,
   type Assignment, type CertificateWithQr, type Course, type Exam, type ExamResult, type LeaderRow, type Missions, type Outline, type Progress, type Settings, type Track } from '../lib/academy';
 import type { Language } from '../lib/language';
 import type { LearnerData } from '../server/academy';
@@ -156,6 +156,7 @@ function Dashboard({ all, track, progress, missions, data, settings, name, certi
   const list = badges(all.filter(course => !course.locked), progress, missions);
   const failed = [...new Set((data?.exams ?? []).filter(exam => !exam.passed && !progress[exam.courseId]?.passed).map(exam => exam.courseId))];
   const nextLesson = next ? next.lessons.findIndex((_, index) => !progress[next.id]?.lessons.includes(index)) : -1;
+  const nextStep = !next ? 'exam' : nextLesson >= 0 ? nextLesson + 1 : practiceLeft(next, progress, missions) ?? 'exam';
   const groups = [
     ['Atanan eğitimler', assigned],
     ['Tekrar etmeniz önerilenler', path.filter(course => failed.includes(course.id))],
@@ -177,7 +178,7 @@ function Dashboard({ all, track, progress, missions, data, settings, name, certi
         {next ? <><h2>{next.icon} {next.title}</h2>
           <p>{nextLesson < 0 ? t('Dersler bitti, sınava hazırsın.') : `${t('Ders {step} / {count}', { step: nextLesson + 1, count: next.lessons.length })}: ${next.lessons[nextLesson]}`}</p>
           <Bar value={completion([next], progress)} />
-          <div className={styles.actions}><Link className="button" href={courseHref(next.id, nextLesson < 0 ? 'exam' : nextLesson + 1)}>{t(nextLesson < 0 ? 'Sınava gir' : 'Derse git')}</Link>
+          <div className={styles.actions}><Link className="button" href={courseHref(next.id, nextStep)}>{t(nextStep === 'exam' ? 'Sınava gir' : nextStep === 'games' ? 'Oyunlara git' : nextStep === 'simulation' ? 'Simülasyona git' : 'Derse git')}</Link>
             <Link className={styles.secondary} href="/academy/ai">💬 {t('MU’ya sor')}</Link></div></>
           : <><h2>{t('Programı tamamladınız!')}</h2><div className={styles.actions}><Link className="button" href={`/academy/${tracks[track].slug}/certificates`}>{t('Sertifikalar')}</Link></div></>}
       </section>
@@ -209,24 +210,26 @@ function Simulations({ courses, missions }: { courses: Outline[]; missions: Miss
       <p className={styles.code}>{course.icon} {course.id} · {course.module}</p>
       <h3>{course.locked ? course.title : <Link href={courseHref(course.id, 'simulation')}>{course.title}</Link>}</h3>
       <p>{course.description}</p>
-      <p className={styles.meta}><span>{t('{count} karar adımı', { count: course.simulation })}</span><Stars count={missions[`sim:${course.id}`] ?? 0} /></p>
+      <p className={styles.meta}><span>{t('{count} karar adımı', { count: simulationLength(course.simulation) })}</span><Stars count={missions[`sim:${course.id}`] ?? 0} /></p>
       <span className={styles.cardAction} aria-hidden="true">{course.locked ? `🔒 ${t(lockText[course.role])}` : `${t('Simülasyonu aç')} →`}</span>
     </article>)}</div>
   </>;
 }
 
-function Exams({ courses, progress, settings }: { courses: Outline[]; progress: Progress; settings: Settings }) {
+function Exams({ courses, progress, missions, settings }: { courses: Outline[]; progress: Progress; missions: Missions; settings: Settings }) {
   const t = useTranslate();
   return <>
     <h1>{t('Sınavlar')}</h1>
-    <p className={styles.lead}>{t('Dersler bitince sınav açılır: her seferinde değişen {questions} soru, {minutes} dakika, geçme puanı {pass}. Geçene rozet ve sertifika verilir.',
+    <p className={styles.lead}>{t('Dersler, oyunlar ve simülasyon bitince sınav açılır: her seferinde değişen {questions} soru, {minutes} dakika, geçme puanı {pass}. Geçene rozet ve sertifika verilir.',
       { questions: examRules.questions, minutes: examRules.minutes, pass: settings.pass })}</p>
     <ul className={styles.list}>{courses.map(course => {
       const passed = isFinished(course, progress);
-      const ready = lessonsDone(course, progress);
+      const taught = lessonsDone(course, progress);
+      const left = taught ? practiceLeft(course, progress, missions) : null;
+      const ready = taught && !left;
       return <li key={course.id}><div><strong>{course.title}</strong><span>{course.icon} {course.id} · {course.module}{progress[course.id]?.score ? ` · ${t('En iyi puanınız: {count}', { count: progress[course.id].score })}` : ''}</span></div>
-        <span className={styles.status} data-state={passed ? 'done' : ready ? 'ready' : undefined}>{t(course.locked ? 'Kilitli' : passed ? 'Geçtiniz' : ready ? 'Sınava hazır' : 'Önce dersler')}</span>
-        {course.locked ? <span aria-hidden="true">🔒</span> : <Link href={courseHref(course.id, ready ? 'exam' : undefined)}>{t(passed ? 'Tekrar çöz' : ready ? 'Sınava gir' : 'Derslere git')}</Link>}</li>;
+        <span className={styles.status} data-state={passed ? 'done' : ready ? 'ready' : undefined}>{t(course.locked ? 'Kilitli' : passed ? 'Geçtiniz' : ready ? 'Sınava hazır' : left === 'games' ? 'Önce oyunlar' : left ? 'Önce simülasyon' : 'Önce dersler')}</span>
+        {course.locked ? <span aria-hidden="true">🔒</span> : <Link href={courseHref(course.id, ready ? 'exam' : left ?? undefined)}>{t(passed ? 'Tekrar çöz' : ready ? 'Sınava gir' : left === 'games' ? 'Oyunlara git' : left ? 'Simülasyona git' : 'Derslere git')}</Link>}</li>;
     })}</ul>
   </>;
 }
@@ -383,9 +386,10 @@ export default function Academy({ section, track, language: served, courses: all
   }
   async function saveMission(id: string, stars: number) {
     const updated = { ...missions, [id]: Math.max(missions[id] ?? 0, stars) };
-    setMissions(updated);
+    // Only a saved result counts: the games of a course open its exam.
     if (signedIn) await sendAcademy({ action: 'mission', mission: id, stars });
     else store(missionsKey, updated);
+    setMissions(updated);
   }
   async function savePersonal(id: string, action: string, values: Partial<LearnerData['personal'][string]>, extra: Record<string, unknown>) {
     await sendAcademy({ action, course: id, ...extra });
@@ -400,7 +404,7 @@ export default function Academy({ section, track, language: served, courses: all
       note={note => savePersonal(course.id, 'note', { note }, { note })} feedback={(rating, comment) => savePersonal(course.id, 'feedback', { rating, comment }, { rating, comment })} />
       : <Catalogue key={track} courses={courses} progress={progress} data={learner} track={track} />,
     simulations: () => <Simulations courses={courses} missions={missions} />,
-    exams: () => <Exams courses={courses} progress={progress} settings={settings} />,
+    exams: () => <Exams courses={courses} progress={progress} missions={missions} settings={settings} />,
     certificates: () => <Certificates certificates={certificates} all={all} progress={progress} track={track} signedIn={signedIn} />,
     practice: () => <><h1>{t('Görevler')}</h1>
       <p className={styles.lead}>{t('Oyna, yıldız topla, puanını yükselt. Görevler oyundur; gerçek ürün veya stok kaydı oluşturmaz.')}</p>

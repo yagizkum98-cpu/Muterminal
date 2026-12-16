@@ -1,17 +1,42 @@
 import { useState } from 'react';
-import type { SimulationStep } from '../lib/academy';
-import { Stars } from './AcademyMissions';
+import { simulationLength, type SimulationStep } from '../lib/academy';
+import { shuffled, Stars } from './AcademyMissions';
 import { useTranslate } from './LanguagePicker';
 import styles from './AcademyMissions.module.css';
 
-/** A branching case on sample data: every choice shows its consequence and the right one opens the next step. */
-export default function AcademySimulation({ steps, star, save }: { steps: SimulationStep[]; star: number; save: (stars: number) => Promise<void> }) {
+/** Draws cases of the course, unseen ones first, in their own order and with mixed options. */
+function draw(cases: SimulationStep[], seen: number[]) {
+  const all = shuffled(cases.map((_, index) => index));
+  const fresh = all.filter(index => !seen.includes(index));
+  const indexes = [...fresh, ...all.filter(index => seen.includes(index))].slice(0, simulationLength(cases.length)).sort((a, b) => a - b);
+  return { seen: fresh.length > indexes.length ? [...seen, ...indexes] : indexes, steps: indexes.map((index): SimulationStep => {
+    const order = shuffled(cases[index].options.map((_, option) => option));
+    return { ...cases[index], options: order.map(option => cases[index].options[option]), answer: order.indexOf(cases[index].answer) };
+  }) };
+}
+
+/** Cases on sample data, different at every play: every choice shows its consequence and the right one opens the next step. */
+export default function AcademySimulation({ cases, star, save }: { cases: SimulationStep[]; star: number; save: (stars: number) => Promise<void> }) {
   const t = useTranslate();
+  // Drawn on the button press: random content must not differ between server and browser.
+  const [drawn, setDrawn] = useState<ReturnType<typeof draw> | null>(null);
   const [at, setAt] = useState(0);
   const [tried, setTried] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const [stars, setStars] = useState<number | null>(null);
   const [error, setError] = useState('');
+
+  function restart() {
+    setDrawn(draw(cases, drawn?.seen ?? []));
+    setAt(0);
+    setTried([]);
+    setMisses(0);
+    setStars(null);
+  }
+  if (!drawn) return <div className={styles.missions}>
+    <p>{t('{count} senaryo, {count} karar. Her denemede senaryolar değişir, şıkların yeri karışır.', { count: simulationLength(cases.length) })}</p>
+    <div className={styles.buttons}><button type="button" className="button" onClick={restart}>▶ {t('Simülasyona başla')}</button></div></div>;
+  const { steps } = drawn;
   const step = steps[at];
   const solved = tried.includes(step.answer);
   const latest = tried[tried.length - 1];
@@ -30,13 +55,6 @@ export default function AcademySimulation({ steps, star, save }: { steps: Simula
     setError('');
     try { await save(result); } catch { setError('Sonuç kaydedilemedi. Bağlantınızı kontrol edip tekrar oynayın.'); }
   }
-  function restart() {
-    setAt(0);
-    setTried([]);
-    setMisses(0);
-    setStars(null);
-  }
-
   if (stars !== null) return <div className={styles.missions}><div className={styles.result} role="status"><Stars count={stars} />
     <strong>{t(misses ? 'Simülasyonu tamamladınız' : 'Hatasız tamamladınız!')}</strong>
     <p>{t('{count} yanlış seçim', { count: misses })} · {t('+{count} puan', { count: stars * star })}</p>

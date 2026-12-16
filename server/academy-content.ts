@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { PoolClient } from 'pg';
-import { courseTrack, defaultSettings, examRules, sceneNames, tracks, videoSource, type Course, type CourseDocument, type CourseStatus, type Outline, type Settings, type Track } from '../lib/academy';
+import { courseTrack, defaultSettings, examRules, hasGames, sceneNames, tracks, videoSource, type Course, type CourseDocument, type CourseStatus, type Outline, type Settings, type Track } from '../lib/academy';
 import type { Language } from '../lib/language';
 import content from './academy-courses.json';
 import { query, transaction } from './database';
@@ -51,7 +51,7 @@ export function localized({ id, role, status, document }: StoredCourse, language
 export function outline({ id, role, document }: StoredCourse, language: Language): Outline {
   const { module, icon, level, minutes } = document;
   const { title, description } = pick(document, language);
-  return { id, role, module, icon, level, minutes, title, description, lessons: document.lessons.map(part => pick(part, language).title), simulation: document.simulation.length };
+  return { id, role, module, icon, level, minutes, title, description, lessons: document.lessons.map(part => pick(part, language).title), games: hasGames(document), simulation: document.simulation.length };
 }
 
 /* Checking an edited course. Every message names the part, so the editor can find it. */

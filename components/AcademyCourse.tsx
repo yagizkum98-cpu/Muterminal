@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useRef, useState } from 'react';
-import { completion, courseHref, hasGames, levels, lessonsDone, tracks, type Course, type Exam, type ExamResult, type Frame, type Lesson, type Missions, type Personal, type Progress, type Settings } from '../lib/academy';
+import { completion, courseHref, hasGames, levels, lessonsDone, practiceLeft, tracks, type Course, type Exam, type ExamResult, type Frame, type Lesson, type Missions, type Personal, type Progress, type Settings } from '../lib/academy';
 import styles from './Academy.module.css';
 import AcademyExam from './AcademyExam';
 import AcademyGames from './AcademyGames';
@@ -83,18 +83,20 @@ export default function AcademyCourse({ course, step: opened, progress, missions
   const router = useRouter();
   const top = useRef<HTMLDivElement>(null);
   const entry = progress[course.id];
-  const [chosen, setChosen] = useState<Step | null>(opened === null ? null : opened === 'games' || opened === 'simulation' || opened === 'exam' ? opened : Number(opened) - 1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const firstOpen = course.lessons.findIndex((_, index) => !entry?.lessons.includes(index));
-  const step: Step = chosen ?? (firstOpen < 0 ? 'exam' : firstOpen);
-  const lesson = typeof step === 'number' ? course.lessons[step] : null;
   const preview = course.status !== 'published';
   const games = hasGames(course);
+  const left = practiceLeft({ id: course.id, games, simulation: course.simulation.length }, progress, missions);
+  // Without a step in the address the course opens where the learner left off; saving a result must not move the page.
+  const [step, setStep] = useState<Step>(() => opened === 'games' || opened === 'simulation' || opened === 'exam' ? opened : opened !== null ? Number(opened) - 1
+    : firstOpen >= 0 ? firstOpen : left ?? 'exam');
+  const lesson = typeof step === 'number' ? course.lessons[step] : null;
   const afterGames = course.simulation.length ? 'simulation' : 'exam';
 
   function open(next: Step) {
-    setChosen(next);
+    setStep(next);
     setError('');
     // Keeps the address in step, so a reload or a shared link opens the same part.
     void router.replace(courseHref(course.id, typeof next === 'number' ? next + 1 : next), undefined, { shallow: true, scroll: false });
@@ -133,9 +135,9 @@ export default function AcademyCourse({ course, step: opened, progress, missions
         {course.lessons.map((item, index) => <button key={index} type="button" aria-current={step === index ? 'step' : undefined} onClick={() => open(index)}>
           {entry?.lessons.includes(index) ? '✓ ' : ''}{index + 1}. {item.title}</button>)}
         {games && <button type="button" aria-current={step === 'games' ? 'step' : undefined} onClick={() => open('games')}>
-          {missions[`game:${course.id}`] ? '✓ ' : ''}{t('Oyunlar')}</button>}
+          {missions[`game:${course.id}`] !== undefined ? '✓ ' : ''}{t('Oyunlar')}</button>}
         {course.simulation.length > 0 && <button type="button" aria-current={step === 'simulation' ? 'step' : undefined} onClick={() => open('simulation')}>
-          {missions[`sim:${course.id}`] ? '✓ ' : ''}{t('Simülasyon')}</button>}
+          {missions[`sim:${course.id}`] !== undefined ? '✓ ' : ''}{t('Simülasyon')}</button>}
         <button type="button" aria-current={step === 'exam' ? 'step' : undefined} onClick={() => open('exam')}>{entry?.passed ? '✓ ' : ''}{t('Sınav')}</button>
         <Bar value={completion([course], progress)} />
         <Link href="/academy/ai">💬 {t('Anlamadığını MU’ya sor')}</Link>
@@ -161,15 +163,19 @@ export default function AcademyCourse({ course, step: opened, progress, missions
           {!preview && <button type="button" className="button" disabled={busy} onClick={() => finishLesson(step)}>{t('Dersi tamamla ve ilerle')}</button>}
         </> : step === 'games' ? <>
           <p className={styles.code}>{t('Oyunlar')}</p><h2>{t('Oynayarak pekiştir')}</h2>
+          {!preview && left === 'games' && <p className={styles.notice}>{t('Zorunlu: sınav, üç oyunu bir kez bitirince açılır. Yıldız sayısı sınavı etkilemez.')}</p>}
           <AcademyGames course={course} best={missions[`game:${course.id}`] ?? 0} star={settings.points.star} save={stars => preview ? Promise.resolve() : saveMission(`game:${course.id}`, stars)} />
           <div className={styles.actions}><button type="button" className={styles.secondary} onClick={() => open(afterGames)}>{t(afterGames === 'exam' ? 'Sınava geç' : 'Simülasyona geç')} →</button></div>
         </> : step === 'simulation' ? <>
           <p className={styles.code}>{t('Simülasyon')}</p><h2>{t('Karar sende')}</h2>
-          <AcademySimulation steps={course.simulation} star={settings.points.star} save={stars => preview ? Promise.resolve() : saveMission(`sim:${course.id}`, stars)} />
+          {!preview && !entry?.passed && missions[`sim:${course.id}`] === undefined && <p className={styles.notice}>{t('Zorunlu: sınav, bütün senaryoları cevaplayınca açılır. Her denemede farklı senaryolar gelir, şıkların yeri değişir.')}</p>}
+          <AcademySimulation cases={course.simulation} star={settings.points.star} save={stars => preview ? Promise.resolve() : saveMission(`sim:${course.id}`, stars)} />
           <div className={styles.actions}><button type="button" className={styles.secondary} onClick={() => open('exam')}>{t('Sınava geç')} →</button></div>
         </> : preview ? <p>{t('Sınav yalnızca yayındaki eğitimlerde açılır.')}</p>
           : !lessonsDone(course, progress) ? <><h2>{t('Sınav')}</h2><p>{t('Sınavdan önce tüm dersleri tamamlayın.')}</p>
             <button type="button" className="button" onClick={() => open(Math.max(0, firstOpen))}>{t('Sıradaki dersi aç')}</button></>
+            : left ? <><h2>{t('Sınav')}</h2><p>{t(left === 'games' ? 'Sınavdan önce oyunları tamamlayın.' : 'Sınavdan önce simülasyonu tamamlayın.')}</p>
+              <button type="button" className="button" onClick={() => open(left)}>{t(left === 'games' ? 'Oyunlara git' : 'Simülasyona git')}</button></>
             : <AcademyExam course={course} pass={settings.pass} entry={entry} start={start} submit={submit} />}
         {error && <p className={styles.error} role="alert">{t(error)}</p>}
       </article>
